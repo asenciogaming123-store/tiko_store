@@ -164,30 +164,42 @@
       font-size: 13px;
     }
 
-    .cats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
+  .cats {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
 
-    @media (min-width: 768px) {
-      .cats {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-      }
-    }
+.cats::-webkit-scrollbar {
+  display: none;
+}
 
-    .cat-card {
-      background: #fff;
-      color: var(--text);
-      border-radius: 16px;
-      padding: 12px 8px;
-      text-align: center;
-      cursor: pointer;
-      border: 2px solid transparent;
-      min-width: 0;
-      transition: transform 0.15s;
-    }
+@media (min-width: 768px) {
+  .cats {
+    gap: 12px;
+  }
+}
+
+.cat-card {
+  flex: 0 0 130px;
+  scroll-snap-align: start;
+  background: #fff;
+  color: var(--text);
+  border-radius: 16px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  min-width: 0;
+  transition: transform 0.15s;
+}
 
     .cat-card.active {
       border-color: #111318;
