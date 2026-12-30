@@ -973,6 +973,26 @@
         </article>
       `).join("");
     }
+    function generateWhatsAppMessage(cartItems, customerName, customerPhone, playerId = "") {
+  const hasDigital = cartItems.some((item) => item.isDigital);
+  let message = `مرحباً متجر تيكو، عايز أطلب طلب جديد:\n\n`;
+
+  cartItems.forEach((item, index) => {
+    message += `${index + 1}. *${item.title}*\n`;
+    if (item.color) message += `   - اللون: ${item.color}\n`;
+    message += `   - الكمية: ${item.qty}\n`;
+    message += `   - السعر: ${item.price} ج\n`;
+  });
+
+  if (hasDigital || playerId) {
+    message += `\n🎮 *بيانات شحن الألعاب:*\n`;
+    if (playerId) message += `   - ID الحساب: ${playerId}\n`;
+    message += `   - الدفع: أونلاين فقط (بدون توصيل)\n`;
+  }
+
+  message += `\n👤 *الاسم:* ${customerName}\n📞 *التليفون:* ${customerPhone}`;
+  return `https://wa.me/201121492947?text=${encodeURIComponent(message)}`;
+}
 
     function addToCart(productId, qty = 1, openDrawer = false, goToCheckout = false) {
       const prod = PRODUCTS.find(p => p.id === productId);
