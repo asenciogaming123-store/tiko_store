@@ -1487,15 +1487,19 @@ function renderGamingGrid(gameKey) {
   const grid = document.getElementById("gamingGrid");
   if (!grid) return;
   const items = GAMING_CATALOG[gameKey] || [];
-  grid.innerHTML = items.map(item => {
+  grid.innerHTML = "";
+  items.forEach(item => {
     const modeLabel = item.deliveryMethod === "account" ? "شحن بالأكونت" : "شحن بالـ ID";
-    return 
-      <div class="gaming-card">
-        <span class="gaming-badge">${modeLabel}</span>
-        <div style="font-weight:700;font-size:14px;">${item.title}</div>
-        <div class="gaming-price">${item.price} ج.م</div>
-        <button type="button" class="gaming-order-btn" onclick="openGamingModal('${gameKey}', ${item.id})">
-          اطلب الآن
+    const card = document.createElement("div");
+    card.className = "gaming-card";
+    card.innerHTML =
+      '<span class="gaming-badge">' + modeLabel + '</span>' +
+      '<div style="font-weight:700;font-size:14px;">' + item.title + '</div>' +
+      '<div class="gaming-price">' + item.price + ' ج.م</div>' +
+      '<button type="button" class="gaming-order-btn" onclick="openGamingModal(\'' + gameKey + '\',' + item.id + ')">اطلب الآن</button>';
+    grid.appendChild(card);
+  });
+}
         </button>
       </div>
     ;
