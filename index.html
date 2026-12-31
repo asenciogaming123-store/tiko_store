@@ -733,6 +733,20 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    #gamingSection .gaming-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 10px !important;
+}
+#gamingSection .gaming-tab-btn {
+  flex: 1 1 0 !important;
+  width: auto !important;
+}
+#gamingSection .gaming-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
+  gap: 12px !important;
+}
   </style>
 </head>
 <body>
@@ -1449,9 +1463,8 @@ const GAMING_CATALOG = {
     { id: 209, title: "8,100 شدة ببجي", price: 5500, deliveryMethod: "id" },
     { id: 210, title: "12,000 شدة ببجي", price: 8000, deliveryMethod: "id" },
     { id: 211, title: "16,200 شدة ببجي", price: 10100, deliveryMethod: "id" },
-    // شحن بالأكونت
-    { id: 213, title: "برايم عادي ببجي", price: 60, deliveryMethod: "account" },
-    { id: 214, title: "برايم بلس ببجي", price: 540, deliveryMethod: "account" }
+    { id: 212, title: "برايم عادي ببجي", price: 60, deliveryMethod: "id" },
+    { id: 213, title: "برايم بلس ببجي", price: 540, deliveryMethod: "id" }
   ],
   freefire: [
     { id: 301, title: "50 جوهرة فري فاير", price: 40, deliveryMethod: "id" },
