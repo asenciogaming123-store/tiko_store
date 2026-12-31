@@ -40,11 +40,12 @@
   gap: 12px;
 }
     .gaming-card {
+.gaming-card {
   position: relative;
   background: var(--card, #fff);
   border: 1px solid var(--border, #e5e7eb);
   border-radius: 16px;
-  padding: 14px 12px;
+  padding: 28px 12px 12px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -52,6 +53,7 @@
   justify-content: space-between;
   gap: 8px;
 }
+
 .gaming-thumb {
   width: 52px;
   height: 52px;
@@ -59,10 +61,11 @@
   align-items: center;
   justify-content: center;
 }
+
 .gaming-badge {
   position: absolute;
   top: 8px;
-  right: 8px;
+  inset-inline-start: 8px;
   font-size: 10px;
   background: #f3f4f6;
   color: #374151;
