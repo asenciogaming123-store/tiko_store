@@ -8,6 +8,98 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>تيكو | متجر إكسسوارات الموبايل</title>
   <style>
+    /* قسم شحن الألعاب */
+.gaming-section {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 12px;
+}
+.gaming-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.gaming-tab-btn {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 12px;
+  background: var(--card, #fff);
+  color: var(--text, #16181d);
+  font-weight: 700;
+  cursor: pointer;
+}
+.gaming-tab-btn.active {
+  background: var(--red, #d91c24);
+  color: #fff;
+  border-color: var(--red, #d91c24);
+}
+.gaming-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.gaming-card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gaming-badge {
+  font-size: 11px;
+  background: #f3f4f6;
+  color: #374151;
+  padding: 3px 8px;
+  border-radius: 99px;
+  display: inline-block;
+  margin: 0 auto;
+}
+.gaming-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--red, #d91c24);
+}
+.gaming-order-btn {
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gaming-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+.gaming-modal-box {
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gaming-modal-box input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
     :root {
       --red: #d91c24;
       --red-dark: #b3131a;
@@ -695,7 +787,47 @@
   </div>
 
   <div id="toast" class="toast">تمت الإضافة للسلة</div>
+  <section class="gaming-section" id="gamingSection">
+  <h2 style="margin-bottom:12px;">🎮 شحن الألعاب</h2>
 
+  <div class="gaming-tabs">
+    <button type="button" class="gaming-tab-btn active" onclick="showGameTab('pubg', this)">
+      ببجي موبايل (PUBG)
+    </button>
+    <button type="button" class="gaming-tab-btn" onclick="showGameTab('freefire', this)">
+      فري فاير (Free Fire)
+    </button>
+  </div>
+
+  <div id="gamingGrid" class="gaming-grid"></div>
+</section>
+
+<div id="gamingModal" class="gaming-modal" onclick="if(event.target===this) closeGamingModal()">
+  <div class="gaming-modal-box">
+    <h3 id="modalPkgTitle" style="margin:0;"></h3>
+    <div id="modalPkgPrice" class="gaming-price"></div>
+
+    <input type="text" id="gCustName" placeholder="الاسم (اختياري)" />
+    <input type="tel" id="gCustPhone" placeholder="رقم الموبايل" />
+
+    <div id="gIdField">
+      <input type="text" id="gPlayerId" placeholder="رقم اللاعب (Player ID / UID)" inputmode="numeric" />
+    </div>
+
+    <div id="gAccountField" style="display:none;">
+      <input type="text" id="gAccountInfo" placeholder="ملاحظة / نوع الربط (التفاصيل في الشات)" />
+    </div>
+
+    <small style="color:#6b7280;">منتج رقمي: بدون شحن — الدفع أونلاين (InstaPay / محفظة كاش).</small>
+
+    <button type="button" class="gaming-order-btn" onclick="submitGamingOrder()">
+      إرسال الطلب عبر واتساب
+    </button>
+    <button type="button" onclick="closeGamingModal()" style="padding:8px;border:1px solid #d1d5db;border-radius:10px;background:#fff;cursor:pointer;">
+      إلغاء
+    </button>
+  </div>
+</div>
   <script>
     // ====== إعدادات متجر تيكو ======
     const WHATSAPP_NUMBER = "201121492947";
@@ -1300,5 +1432,121 @@
     updateCartBadge();
     updateShippingBar();
   </script>
+  <script>
+const GAMING_WHATSAPP = "201000000000"; // ← بدّل الرقم ده برقم واتساب متجر تيكو
+
+const GAMING_CATALOG = {
+  pubg: [
+    // شحن بالـ ID
+    { id: 201, title: "60 شدة ببجي", price: 60, deliveryMethod: "id" },
+    { id: 202, title: "180 شدة ببجي", price: 170, deliveryMethod: "id" },
+    { id: 203, title: "325 شدة ببجي", price: 275, deliveryMethod: "id" },
+    { id: 204, title: "385 شدة ببجي", price: 330, deliveryMethod: "id" },
+    { id: 205, title: "660 شدة ببجي", price: 540, deliveryMethod: "id" },
+    { id: 206, title: "720 شدة ببجي", price: 600, deliveryMethod: "id" },
+    { id: 207, title: "1,800 شدة ببجي", price: 1350, deliveryMethod: "id" },
+    { id: 208, title: "3,850 شدة ببجي", price: 2600, deliveryMethod: "id" },
+    { id: 209, title: "8,100 شدة ببجي", price: 5500, deliveryMethod: "id" },
+    { id: 210, title: "12,000 شدة ببجي", price: 8000, deliveryMethod: "id" },
+    { id: 211, title: "16,200 شدة ببجي", price: 10100, deliveryMethod: "id" },
+    // شحن بالأكونت
+    { id: 213, title: "برايم عادي ببجي", price: 60, deliveryMethod: "account" },
+    { id: 214, title: "برايم بلس ببجي", price: 540, deliveryMethod: "account" }
+  ],
+  freefire: [
+    { id: 301, title: "50 جوهرة فري فاير", price: 40, deliveryMethod: "id" },
+    { id: 302, title: "100 جوهرة فري فاير", price: 75, deliveryMethod: "id" },
+    { id: 303, title: "210 جوهرة فري فاير", price: 140, deliveryMethod: "id" },
+    { id: 304, title: "310 جوهرة فري فاير", price: 200, deliveryMethod: "id" },
+    { id: 305, title: "520 جوهرة فري فاير", price: 325, deliveryMethod: "id" },
+    { id: 306, title: "1,060 جوهرة فري فاير", price: 635, deliveryMethod: "id" },
+    { id: 307, title: "2,200 جوهرة فري فاير", price: 1200, deliveryMethod: "id" },
+    { id: 308, title: "العضوية الأسبوعية فري فاير", price: 130, deliveryMethod: "id" },
+    { id: 309, title: "العضوية الشهرية فري فاير", price: 595, deliveryMethod: "id" }
+  ]
+};
+
+let currentGameTab = "pubg";
+let selectedGamingItem = null;
+
+function renderGamingGrid(gameKey) {
+  const grid = document.getElementById("gamingGrid");
+  if (!grid) return;
+  const items = GAMING_CATALOG[gameKey] || [];
+  grid.innerHTML = items.map(item => {
+    const modeLabel = item.deliveryMethod === "account" ? "شحن بالأكونت" : "شحن بالـ ID";
+    return 
+      <div class="gaming-card">
+        <span class="gaming-badge">${modeLabel}</span>
+        <div style="font-weight:700;font-size:14px;">${item.title}</div>
+        <div class="gaming-price">${item.price} ج.م</div>
+        <button type="button" class="gaming-order-btn" onclick="openGamingModal('${gameKey}', ${item.id})">
+          اطلب الآن
+        </button>
+      </div>
+    ;
+  }).join("");
+}
+
+function showGameTab(gameKey, btn) {
+  currentGameTab = gameKey;
+  document.querySelectorAll(".gaming-tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderGamingGrid(gameKey);
+}
+
+function openGamingModal(gameKey, itemId) {
+  const item = (GAMING_CATALOG[gameKey] || []).find(x => x.id === itemId);
+  if (!item) return;
+  selectedGamingItem = item;
+
+  document.getElementById("modalPkgTitle").textContent = item.title;
+  document.getElementById("modalPkgPrice").textContent = item.price + " ج.م";
+
+  const isAccount = item.deliveryMethod === "account";
+  document.getElementById("gIdField").style.display = isAccount ? "none" : "block";
+  document.getElementById("gAccountField").style.display = isAccount ? "block" : "none";
+
+  document.getElementById("gamingModal").style.display = "flex";
+}
+
+function closeGamingModal() {
+  document.getElementById("gamingModal").style.display = "none";
+}
+
+function submitGamingOrder() {
+  if (!selectedGamingItem) return;
+  const name = document.getElementById("gCustName").value.trim();
+  const phone = document.getElementById("gCustPhone").value.trim();
+  const playerId = document.getElementById("gPlayerId").value.trim();
+  const accountInfo = document.getElementById("gAccountInfo").value.trim();
+  const isAccount = selectedGamingItem.deliveryMethod === "account";
+  if (!isAccount && !playerId) {
+    alert("من فضلك اكتب رقم اللاعب (Player ID / UID)");
+    document.getElementById("gPlayerId").focus();
+    return;
+  }
+
+  const lines = [
+    "طلب شحن ألعاب - متجر تيكو",
+    الباقة: ${selectedGamingItem.title},
+    السعر: ${selectedGamingItem.price} ج.م,
+    طريقة الشحن: ${isAccount ? "بالأكونت" : "بالـ ID"},
+    isAccount
+      ? تفاصيل الأكونت: ${accountInfo || "سيتم إرسالها في الشات"}
+      : Player ID / UID: ${playerId},
+    الاسم: ${name || "-"},
+    الموبايل: ${phone || "-"},
+    "الدفع: أونلاين (InstaPay / محفظة كاش) — بدون شحن أو دفع عند الاستلام."
+  ];
+
+  const url = https://wa.me/${GAMING_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))};
+  window.open(url, "_blank", "noopener");
+  closeGamingModal();
+}
+
+// تشغيل التبويب الافتراضي (ببجي) عند فتح الصفحة
+renderGamingGrid("pubg");
+</script>
 </body>
 </html>
