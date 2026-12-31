@@ -1542,18 +1542,18 @@ function submitGamingOrder() {
 
   const lines = [
     "طلب شحن ألعاب - متجر تيكو",
-    الباقة: ${selectedGamingItem.title},
-    السعر: ${selectedGamingItem.price} ج.م,
-    طريقة الشحن: ${isAccount ? "بالأكونت" : "بالـ ID"},
+   "الباقة: " + selectedGamingItem.title,
+    "السعر: " + selectedGamingItem.price + " ج.م",
+    "طريقة الشحن: " + (isAccount ? "بالأكونت" : "بالـ ID"),
     isAccount
-      ? تفاصيل الأكونت: ${accountInfo || "سيتم إرسالها في الشات"}
-      : Player ID / UID: ${playerId},
-    الاسم: ${name || "-"},
-    الموبايل: ${phone || "-"},
+      ? "تفاصيل الأكونت: " + (accountInfo || "سيتم إرسالها في الشات")
+      : "Player ID / UID: " + playerId,
+    "الاسم: " + (name || "-"),
+    "الموبايل: " + (phone || "-"),
     "الدفع: أونلاين (InstaPay / محفظة كاش) — بدون شحن أو دفع عند الاستلام."
   ];
 
-  const url = https://wa.me/${GAMING_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))};
+  const url = "https://wa.me/" + GAMING_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
   window.open(url, "_blank", "noopener");
   closeGamingModal();
 }
