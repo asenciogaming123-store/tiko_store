@@ -38,17 +38,25 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 12px;
-}
-.gaming-card {
+}.gaming-card {
+  position: relative;
   background: var(--card, #fff);
   border: 1px solid var(--border, #e5e7eb);
-  border-radius: 14px;
-  padding: 12px;
+  border-radius: 16px;
+  padding: 14px 12px;
   text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.gaming-thumb {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .gaming-badge {
   font-size: 11px;
@@ -57,7 +65,7 @@
   padding: 3px 8px;
   border-radius: 99px;
   display: inline-block;
-  margin: 0 auto;
+  opacity: 0.9;
 }
 .gaming-price {
   font-size: 16px;
@@ -1481,6 +1489,25 @@ const GAMING_CATALOG = {
 let currentGameTab = "pubg";
 let selectedGamingItem = null;
 
+function getGamingIconSvg(gameKey) {
+  if (gameKey === "freefire") {
+    return (
+      '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+      '<polygon points="24,4 42,18 24,44 6,18" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>' +
+      '<polygon points="24,4 33,18 24,44 15,18" fill="#BAE6FD" opacity="0.75"/>' +
+      '<line x1="6" y1="18" x2="42" y2="18" stroke="#E0F2FE" stroke-width="2"/>' +
+      "</svg>"
+    );
+  }
+  return (
+    '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+    '<rect x="7" y="9" width="34" height="30" rx="7" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>' +
+    '<rect x="12" y="14" width="24" height="20" rx="4" fill="#FEF3C7" opacity="0.35"/>' +
+    '<text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Arial,sans-serif">UC</text>' +
+    "</svg>"
+  );
+}
+
 function renderGamingGrid(gameKey) {
   const grid = document.getElementById("gamingGrid");
   if (!grid) return;
@@ -1491,9 +1518,10 @@ function renderGamingGrid(gameKey) {
     const card = document.createElement("div");
     card.className = "gaming-card";
     card.innerHTML =
-      '<span class="gaming-badge">' + modeLabel + "</span>" +
+      '<div class="gaming-thumb">' + getGamingIconSvg(gameKey) + "</div>" +
       '<div style="font-weight:700;font-size:14px;">' + item.title + "</div>" +
       '<div class="gaming-price">' + item.price + " ج.م</div>" +
+      '<span class="gaming-badge">' + modeLabel + "</span>" +
       '<button type="button" class="gaming-order-btn" onclick="openGamingModal(\'' + gameKey + "'," + item.id + ')">اطلب الآن</button>';
     grid.appendChild(card);
   });
