@@ -1534,26 +1534,29 @@ function submitGamingOrder() {
   const playerId = document.getElementById("gPlayerId").value.trim();
   const accountInfo = document.getElementById("gAccountInfo").value.trim();
   const isAccount = selectedGamingItem.deliveryMethod === "account";
+
   if (!isAccount && !playerId) {
     alert("من فضلك اكتب رقم اللاعب (Player ID / UID)");
     document.getElementById("gPlayerId").focus();
     return;
   }
 
-  const lines = [
-    "طلب شحن ألعاب - متجر تيكو",
-   "الباقة: " + selectedGamingItem.title,
-    "السعر: " + selectedGamingItem.price + " ج.م",
-    "طريقة الشحن: " + (isAccount ? "بالأكونت" : "بالـ ID"),
-    isAccount
-      ? "تفاصيل الأكونت: " + (accountInfo || "سيتم إرسالها في الشات")
-      : "Player ID / UID: " + playerId,
-    "الاسم: " + (name || "-"),
-    "الموبايل: " + (phone || "-"),
-    "الدفع: أونلاين (InstaPay / محفظة كاش) — بدون شحن أو دفع عند الاستلام."
-  ];
+  const parts = [];
+  parts.push("طلب شحن ألعاب - متجر تيكو");
+  parts.push(["الباقة: ", selectedGamingItem.title].join(""));
+  parts.push(["السعر: ", selectedGamingItem.price, " ج.م"].join(""));
+  parts.push(["طريقة الشحن: ", isAccount ? "بالأكونت" : "بالـ ID"].join(""));
+  if (isAccount) {
+    parts.push(["تفاصيل الأكونت: ", accountInfo || "سيتم إرسالها في الشات"].join(""));
+  } else {
+    parts.push(["Player ID / UID: ", playerId].join(""));
+  }
+  parts.push(["الاسم: ", name || "-"].join(""));
+  parts.push(["الموبايل: ", phone || "-"].join(""));
+  parts.push("الدفع: أونلاين (InstaPay / محفظة كاش) - بدون شحن أو دفع عند الاستلام.");
 
-  const url = "https://wa.me/" + GAMING_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+  const waText = encodeURIComponent(parts.join("\n"));
+  const url = ["https://wa.me/", GAMING_WHATSAPP, "?text=", waText].join("");
   window.open(url, "_blank", "noopener");
   closeGamingModal();
 }
