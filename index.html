@@ -7,6 +7,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>تيكو | متجر إكسسوارات الموبايل</title>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#d91c24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تيكو">
   <style>
     /* قسم شحن الألعاب */
 
@@ -783,6 +787,14 @@
       </button>
     </div>
   </header>
+  <section class="gaming-section" id="gamingSection">
+  <h2 style="margin-bottom:12px;">شحن الألعاب</h2>
+  <div class="gaming-tabs">
+    <button type="button" class="gaming-tab-btn active" onclick="showGameTab('pubg', this)">ببجي موبايل (PUBG)</button>
+    <button type="button" class="gaming-tab-btn" onclick="showGameTab('freefire', this)">فري فاير (Free Fire)</button>
+  </div>
+  <div id="gamingGrid" class="gaming-grid"></div>
+</section>
 
   <main class="container">
     <section class="hero-banner">
@@ -817,15 +829,7 @@
   </div>
 
   <div id="toast" class="toast">تمت الإضافة للسلة</div>
-  <section class="gaming-section" id="gamingSection">
-  <h2 style="margin-bottom:12px;">شحن الألعاب</h2>
-  <div class="gaming-tabs">
-    <button type="button" class="gaming-tab-btn active" onclick="showGameTab('pubg', this)">ببجي موبايل (PUBG)</button>
-    <button type="button" class="gaming-tab-btn" onclick="showGameTab('freefire', this)">فري فاير (Free Fire)</button>
-  </div>
-  <div id="gamingGrid" class="gaming-grid"></div>
-</section>
-
+    
 <div id="gamingModal" class="gaming-modal" onclick="if(event.target===this) closeGamingModal()">
   <div class="gaming-modal-box">
     <h3 id="modalPkgTitle" style="margin:0;"></h3>
@@ -1591,6 +1595,14 @@ function submitGamingOrder() {
 }
 
 renderGamingGrid("pubg");
+    <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+
 </script>
 </body>
 </html>
