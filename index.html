@@ -2,139 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta name="description" content="تيكو ستور لإكسسوارات الموبايل، الساعات الذكية، الايربودز، الهاند فري، وشحن شدات ببجي وفري فاير." />
-<meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://asenciogaming123-store.github.io/" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://asenciogaming123-store.github.io/" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>تيكو | متجر إكسسوارات الموبايل</title>
   <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#d91c24">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="تيكو">
+  <meta name="theme-color" content="#d91c24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="تيكو">
   <style>
-    /* قسم شحن الألعاب */
-
-.gaming-section {
-  max-width: 1092px;
-  margin: 14px auto 18px;
-  padding: 18px 16px;
-  background: linear-gradient(135deg, #111318, #1f2430);
-  border-radius: 20px;
-  border: 1px solid #2b3140;
-  color: #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
-
-.gaming-section h2 {
-  margin: 0 0 12px;
-  font-size: 18px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #fff;
-}
-
-.gaming-tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.gaming-tab-btn {
-  flex: 1;
-  padding: 11px 14px;
-  border: 1px solid #353c4d;
-  border-radius: 12px;
-  background: #232834;
-  color: #d1d5db;
-  font-weight: 800;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.gaming-tab-btn.active {
-  background: var(--red, #d91c24);
-  color: #fff;
-  border-color: var(--red, #d91c24);
-  box-shadow: 0 4px 12px rgba(217, 28, 36, 0.35);
-}
-
-.gaming-card {
-  position: relative;
-  background: #fff;
-  color: #16181d;
-  border: none;
-  border-radius: 16px;
-  padding: 28px 12px 12px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.gaming-thumb {
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.gaming-badge {
-  position: absolute;
-  top: 8px;
-  inset-inline-start: 8px;
-  font-size: 10px;
-  background: #f3f4f6;
-  color: #374151;
-  padding: 2px 7px;
-  border-radius: 99px;
-  line-height: 1.2;
-}
-.gaming-price {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--red, #d91c24);
-}
-.gaming-order-btn {
-  background: #16a34a;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  padding: 9px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.gaming-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.55);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 16px;
-}
-.gaming-modal-box {
-  background: #fff;
-  width: 100%;
-  max-width: 400px;
-  border-radius: 16px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.gaming-modal-box input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  box-sizing: border-box;
-}
     :root {
       --red: #d91c24;
       --red-dark: #b3131a;
@@ -280,7 +157,7 @@
       color: #fff;
       border-radius: 20px;
       padding: 18px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-banner h1 {
@@ -294,42 +171,42 @@
       font-size: 13px;
     }
 
-  .cats {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  gap: 10px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding-bottom: 6px;
-}
+    .cats {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
 
-.cats::-webkit-scrollbar {
-  display: none;
-}
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
 
-@media (min-width: 768px) {
-  .cats {
-    gap: 12px;
-  }
-}
+    @media (min-width: 768px) {
+      .cats {
+        gap: 12px;
+      }
+    }
 
-.cat-card {
-  flex: 0 0 130px;
-  scroll-snap-align: start;
-  background: #fff;
-  color: var(--text);
-  border-radius: 16px;
-  padding: 12px 8px;
-  text-align: center;
-  cursor: pointer;
-  border: 2px solid transparent;
-  min-width: 0;
-  transition: transform 0.15s;
-}
+    .cat-card {
+      flex: 0 0 130px;
+      scroll-snap-align: start;
+      background: #fff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      min-width: 0;
+      transition: transform 0.15s;
+    }
 
     .cat-card.active {
       border-color: #111318;
@@ -350,6 +227,212 @@
     .cat-title {
       font-size: 13px;
       font-weight: 800;
+    }
+
+    /* Gaming Launch Button */
+    .gaming-launch-wrap {
+      margin: 0 0 14px;
+    }
+
+    .gaming-launch-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid #2b3140;
+      background: linear-gradient(135deg, #111318, #232834);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease;
+    }
+
+    .gaming-launch-btn:active {
+      transform: scale(0.99);
+    }
+
+    .gaming-launch-btn small {
+      color: #fca5a5;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Gaming Hub Modal */
+    .gaming-section {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9992;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 16px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gaming-section.open {
+      display: flex;
+    }
+
+    .gaming-panel {
+      width: 100%;
+      max-width: 960px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #111318, #1f2430);
+      border: 1px solid #2b3140;
+      border-radius: 20px;
+      padding: 18px 16px;
+      color: #fff;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .gaming-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .gaming-panel-head h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .gaming-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #353c4d;
+      background: #232834;
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .gaming-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gaming-tab-btn {
+      flex: 1 1 150px;
+      padding: 11px 14px;
+      border: 1px solid #353c4d;
+      border-radius: 12px;
+      background: #232834;
+      color: #d1d5db;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gaming-tab-btn.active {
+      background: var(--red, #d91c24);
+      color: #fff;
+      border-color: var(--red, #d91c24);
+      box-shadow: 0 4px 12px rgba(217, 28, 36, 0.35);
+    }
+
+    .gaming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .gaming-card {
+      position: relative;
+      background: #fff;
+      color: #16181d;
+      border: none;
+      border-radius: 16px;
+      padding: 28px 12px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gaming-thumb {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gaming-badge {
+      position: absolute;
+      top: 8px;
+      inset-inline-start: 8px;
+      font-size: 10px;
+      background: #f3f4f6;
+      color: #374151;
+      padding: 2px 7px;
+      border-radius: 99px;
+      line-height: 1.2;
+    }
+
+    .gaming-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--red, #d91c24);
+    }
+
+    .gaming-order-btn {
+      width: 100%;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gaming-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .gaming-modal-box {
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gaming-modal-box input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      box-sizing: border-box;
     }
 
     /* Shipping Progress */
@@ -768,20 +851,6 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-    #gamingSection .gaming-tabs {
-  display: flex !important;
-  flex-direction: row !important;
-  gap: 10px !important;
-}
-#gamingSection .gaming-tab-btn {
-  flex: 1 1 0 !important;
-  width: auto !important;
-}
-#gamingSection .gaming-grid {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
-  gap: 12px !important;
-}
   </style>
 </head>
 <body>
@@ -802,14 +871,6 @@
       </button>
     </div>
   </header>
-  <section class="gaming-section" id="gamingSection">
-  <h2 style="margin-bottom:12px;">شحن الألعاب</h2>
-  <div class="gaming-tabs">
-    <button type="button" class="gaming-tab-btn active" onclick="showGameTab('pubg', this)">ببجي موبايل (PUBG)</button>
-    <button type="button" class="gaming-tab-btn" onclick="showGameTab('freefire', this)">فري فاير (Free Fire)</button>
-  </div>
-  <div id="gamingGrid" class="gaming-grid"></div>
-</section>
 
   <main class="container">
     <section class="hero-banner">
@@ -817,6 +878,13 @@
       <p>استعرض أحدث إكسسوارات الموبايل واطلب مباشرة عبر واتساب</p>
       <div class="cats" id="categoriesContainer"></div>
     </section>
+
+    <div class="gaming-launch-wrap">
+      <button type="button" class="gaming-launch-btn" onclick="openGamingHub()">
+        <span>🎮 شحن الألعاب</span>
+        <small>ببجي • فري فاير • والمزيد</small>
+      </button>
+    </div>
 
     <section class="shipping-box">
       <div class="shipping-text" id="shippingText"></div>
@@ -833,6 +901,46 @@
     <section class="grid" id="productsGrid"></section>
   </main>
 
+  <!-- Gaming Hub Modal -->
+  <section class="gaming-section" id="gamingSection" onclick="if(event.target===this) closeGamingHub()">
+    <div class="gaming-panel">
+      <div class="gaming-panel-head">
+        <h2>🎮 شحن الألعاب</h2>
+        <button type="button" class="gaming-close-btn" onclick="closeGamingHub()" aria-label="إغلاق">×</button>
+      </div>
+      <div class="gaming-tabs"></div>
+      <div id="gamingGrid" class="gaming-grid"></div>
+    </div>
+  </section>
+
+  <!-- Gaming Package Order Modal -->
+  <div id="gamingModal" class="gaming-modal" onclick="if(event.target===this) closeGamingModal()">
+    <div class="gaming-modal-box">
+      <h3 id="modalPkgTitle" style="margin:0;"></h3>
+      <div id="modalPkgPrice" class="gaming-price"></div>
+
+      <input type="text" id="gCustName" placeholder="الاسم (اختياري)" />
+      <input type="tel" id="gCustPhone" placeholder="رقم الموبايل" />
+
+      <div id="gIdField">
+        <input type="text" id="gPlayerId" placeholder="رقم اللاعب (Player ID / UID)" inputmode="numeric" />
+      </div>
+
+      <div id="gAccountField" style="display:none;">
+        <input type="text" id="gAccountInfo" placeholder="ملاحظة / نوع الربط (التفاصيل في الشات)" />
+      </div>
+
+      <small style="color:#6b7280;">منتج رقمي: بدون شحن — الدفع أونلاين (InstaPay / محفظة كاش).</small>
+
+      <button type="button" class="gaming-order-btn" onclick="submitGamingOrder()">
+        إرسال الطلب عبر واتساب
+      </button>
+      <button type="button" onclick="closeGamingModal()" style="padding:8px;border:1px solid #d1d5db;border-radius:10px;background:#fff;cursor:pointer;">
+        إلغاء
+      </button>
+    </div>
+  </div>
+
   <!-- Product Details Modal + Related Products -->
   <div class="overlay center" id="productModal" onclick="closeOnBackdrop(event, 'productModal')">
     <div class="sheet" id="productModalContent"></div>
@@ -844,33 +952,7 @@
   </div>
 
   <div id="toast" class="toast">تمت الإضافة للسلة</div>
-    
-<div id="gamingModal" class="gaming-modal" onclick="if(event.target===this) closeGamingModal()">
-  <div class="gaming-modal-box">
-    <h3 id="modalPkgTitle" style="margin:0;"></h3>
-    <div id="modalPkgPrice" class="gaming-price"></div>
 
-    <input type="text" id="gCustName" placeholder="الاسم (اختياري)" />
-    <input type="tel" id="gCustPhone" placeholder="رقم الموبايل" />
-
-    <div id="gIdField">
-      <input type="text" id="gPlayerId" placeholder="رقم اللاعب (Player ID / UID)" inputmode="numeric" />
-    </div>
-
-    <div id="gAccountField" style="display:none;">
-      <input type="text" id="gAccountInfo" placeholder="ملاحظة / نوع الربط (التفاصيل في الشات)" />
-    </div>
-
-    <small style="color:#6b7280;">منتج رقمي: بدون شحن — الدفع أونلاين (InstaPay / محفظة كاش).</small>
-
-    <button type="button" class="gaming-order-btn" onclick="submitGamingOrder()">
-      إرسال الطلب عبر واتساب
-    </button>
-    <button type="button" onclick="closeGamingModal()" style="padding:8px;border:1px solid #d1d5db;border-radius:10px;background:#fff;cursor:pointer;">
-      إلغاء
-    </button>
-  </div>
-</div>
   <script>
     // ====== إعدادات متجر تيكو ======
     const WHATSAPP_NUMBER = "201121492947";
@@ -878,139 +960,138 @@
     const FREE_SHIPPING_GOAL = 1200;
 
     const CATEGORIES = [
-  { id: "all", name: "الكل", icon: "🏪" },
-  { id: "audio", name: "هاند فري ", icon: "🎧" },
-  { id: "cables", name: " كابلات شحن ", icon: "🔌" },
-  { id: "lighting", name: "الإضاءات", icon: "💡" },
-  { id: "chargers", name: "الشواحن", icon: "⚡" },
-      { id: "speakers", name: "سبيكر", icon: "🔊" }, 
-        { id: "smartwatches", name: "ساعات ذكية", icon: "⌚" },
-  { id: "airpods", name: "ايربودز", icon: "🎧" },
-  { id: "powerbanks", name: "باور بنك", icon: "🔋" }
-];
+      { id: "all", name: "الكل", icon: "🏪" },
+      { id: "audio", name: "هاند فري ", icon: "🎧" },
+      { id: "cables", name: " كابلات شحن ", icon: "🔌" },
+      { id: "lighting", name: "الإضاءات", icon: "💡" },
+      { id: "chargers", name: "الشواحن", icon: "⚡" },
+      { id: "speakers", name: "سبيكر", icon: "🔊" },
+      { id: "smartwatches", name: "ساعات ذكية", icon: "⌚" },
+      { id: "airpods", name: "ايربودز", icon: "🎧" },
+      { id: "powerbanks", name: "باور بنك", icon: "🔋" }
+    ];
 
     const PRODUCTS = [
       {
-  "id": 1,
-  "cat": "chargers",
-  "title": "شاحن جداري سريع ANKAR 20W PD + كابل Type-C",
-  "price": 310,
-  "oldPrice": 450,
-  "discount": "31% خصم",
-  "img": "1798481739760.jpg",
-  "desc": "شاحن جداري سريع ANKAR بقدرة 20W PD وحجم مدمج عملي للاستخدام اليومي والسفر، مزوّد بأنظمة حماية متعددة ضد الحرارة الزائدة وارتفاع التيار. يأتي مع كابل Type-C ودليل الاستخدام، ومناسب لشحن أجهزة iPhone وiPad وiPod والأجهزة المتوافقة."
-    }, 
-      {  
-  "id": 2,
-  "cat": "smartwatches",
-  "title": "ساعة ذكية ULTRA (7 في 1) شاشة 2.01 بوصة",
-  "price": 570,
-  "oldPrice": 650,
-  "discount": "12% خصم",
-  "img": "1798455614308.jpg",
-  "desc": "ساعة ذكية ULTRA بشاشة كبيرة 2.01 بوصة، تأتي مع طقم 7 أساور (استرابات) بألوان وتصميمات متنوعة لتناسب كل إطلالاتك اليومية والرياضية. تدعم الإشعارات، متابعة الأنشطة، وتغيير الواجهات، وتأتي في علبة أنيقة مع كابل الشحن اللاسلكي الخاص بها."
-},
+        "id": 1,
+        "cat": "chargers",
+        "title": "شاحن جداري سريع ANKAR 20W PD + كابل Type-C",
+        "price": 310,
+        "oldPrice": 450,
+        "discount": "31% خصم",
+        "img": "1798481739760.jpg",
+        "desc": "شاحن جداري سريع ANKAR بقدرة 20W PD وحجم مدمج عملي للاستخدام اليومي والسفر، مزوّد بأنظمة حماية متعددة ضد الحرارة الزائدة وارتفاع التيار. يأتي مع كابل Type-C ودليل الاستخدام، ومناسب لشحن أجهزة iPhone وiPad وiPod والأجهزة المتوافقة."
+      },
       {
-  "id": 3,
-  "cat": "speakers",
-  "title": "صب بلوتوث SODA NFD-388 مع إضاءة RGB وحامل هاتف",
-  "price": 380,
-  "oldPrice": 440,
-  "discount": "14% خصم",
-  "img": "1798484444455.jpg",
-  "desc": "سماعة بلوتوث محمولة SODA موديل NFD-388 بتصميم عصري وإضاءة RGB ملونة، مزوّدة بحامل مدمج للموبايل وحزام يد لسهولة الحمل والتنقل. تأتي مع كابل شحن ودليل الاستخدام، ومناسبة للاستخدام اليومي والخروجات."
-}, 
-
+        "id": 2,
+        "cat": "smartwatches",
+        "title": "ساعة ذكية ULTRA (7 في 1) شاشة 2.01 بوصة",
+        "price": 570,
+        "oldPrice": 650,
+        "discount": "12% خصم",
+        "img": "1798455614308.jpg",
+        "desc": "ساعة ذكية ULTRA بشاشة كبيرة 2.01 بوصة، تأتي مع طقم 7 أساور (استرابات) بألوان وتصميمات متنوعة لتناسب كل إطلالاتك اليومية والرياضية. تدعم الإشعارات، متابعة الأنشطة، وتغيير الواجهات، وتأتي في علبة أنيقة مع كابل الشحن اللاسلكي الخاص بها."
+      },
       {
-  "id": 4,
-  "cat": "airpods",
-  "title": "سماعة لاسلكية AirPods Pro تدعم عزل الضوضاء ANC",
-  "price": 425,
-  "oldPrice": 590,
-  "discount": "28% خصم",
-  "img": "1798485270256.jpg",
-  "desc": "سماعة بلوتوث لاسلكية بتصميم AirPods Pro مزوّدة بخاصية عزل الضوضاء النشط (ANC) وعلبة شحن مدمجة. تأتي مع كابل شحن، وسائد أذن سيليكون بمقاسات متعددة، ودليل الاستخدام."
-}, 
+        "id": 3,
+        "cat": "speakers",
+        "title": "صب بلوتوث SODA NFD-388 مع إضاءة RGB وحامل هاتف",
+        "price": 380,
+        "oldPrice": 440,
+        "discount": "14% خصم",
+        "img": "1798484444455.jpg",
+        "desc": "سماعة بلوتوث محمولة SODA موديل NFD-388 بتصميم عصري وإضاءة RGB ملونة، مزوّدة بحامل مدمج للموبايل وحزام يد لسهولة الحمل والتنقل. تأتي مع كابل شحن ودليل الاستخدام، ومناسبة للاستخدام اليومي والخروجات."
+      },
       {
-  "id": 5,
-  "cat": "cables",
-  "title": "كابل شحن ANKER USB-C إلى USB-C بقوة 100W بطول 1 متر (3.3ft)",
-  "price": 155,
-  "oldPrice": 210,
-  "discount": "26% خصم",
-  "img": "1798487291202.jpg",
-  "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع بقدرة 100W (USB-C 2.0) وطول 100 سم، مناسب للشحن السريع للأجهزة المتوافقة مع Type-C."
-}, 
+        "id": 4,
+        "cat": "airpods",
+        "title": "سماعة لاسلكية AirPods Pro تدعم عزل الضوضاء ANC",
+        "price": 425,
+        "oldPrice": 590,
+        "discount": "28% خصم",
+        "img": "1798485270256.jpg",
+        "desc": "سماعة بلوتوث لاسلكية بتصميم AirPods Pro مزوّدة بخاصية عزل الضوضاء النشط (ANC) وعلبة شحن مدمجة. تأتي مع كابل شحن، وسائد أذن سيليكون بمقاسات متعددة، ودليل الاستخدام."
+      },
       {
-  "id": 6,
-  "cat": "cables",
-  "title": "كابل شحن ANKER PowerLine Select+ USB-C إلى Lightning بطول 1 متر (3.3ft)",
-  "price": 155,
-  "oldPrice": 210,
-  "discount": "26% خصم",
-  "img": "1798488205643.jpg",
-  "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع من USB-C إلى Lightning بطول 100 سم، متوافق مع أجهزة iPhone وiPad وiPod."
-}, 
+        "id": 5,
+        "cat": "cables",
+        "title": "كابل شحن ANKER USB-C إلى USB-C بقوة 100W بطول 1 متر (3.3ft)",
+        "price": 155,
+        "oldPrice": 210,
+        "discount": "26% خصم",
+        "img": "1798487291202.jpg",
+        "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع بقدرة 100W (USB-C 2.0) وطول 100 سم، مناسب للشحن السريع للأجهزة المتوافقة مع Type-C."
+      },
       {
-  "id": 7,
-  "cat": "phones",
-  "title": "Nokia 105 - هاتف أساسي",
-  "price": 525,
-  "oldPrice": 610,
-  "discount": "خصم %14",
-  "img": "1798439516462.jpg",
-  "desc": "هاتف Nokia 105 عملي وخفيف للمكالمات والرسائل اليومية، بتصميم مدمج وأزرار واضحة وسهلة الاستخدام، مناسب كخط احتياطي أو للاستخدام البسيط. يأتي مع بطارية قابلة للإزالة، شاحن، ودليل التشغيل السريع."
-}, 
+        "id": 6,
+        "cat": "cables",
+        "title": "كابل شحن ANKER PowerLine Select+ USB-C إلى Lightning بطول 1 متر (3.3ft)",
+        "price": 155,
+        "oldPrice": 210,
+        "discount": "26% خصم",
+        "img": "1798488205643.jpg",
+        "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع من USB-C إلى Lightning بطول 100 سم، متوافق مع أجهزة iPhone وiPad وiPod."
+      },
       {
-  "id": 8,
-  "cat": "speakers",
-  "title": "سماعة بلوتوث محمولة i-conx I1500 بإضاءة RGB",
-  "price": 590,
-  "oldPrice": 760,
-  "discount": "22% خصم",
-  "img": "1798488876532.jpg",
-  "desc": "سماعة بلوتوث لاسلكية i-conx موديل I1500 بتصميم أسطواني وإضاءة RGB متعددة الألوان، مزودة بحزام يد وأزرار تحكم علوية وتأتي مع كابل شحن."
-}, 
+        "id": 7,
+        "cat": "phones",
+        "title": "Nokia 105 - هاتف أساسي",
+        "price": 525,
+        "oldPrice": 610,
+        "discount": "خصم %14",
+        "img": "1798439516462.jpg",
+        "desc": "هاتف Nokia 105 عملي وخفيف للمكالمات والرسائل اليومية، بتصميم مدمج وأزرار واضحة وسهلة الاستخدام، مناسب كخط احتياطي أو للاستخدام البسيط. يأتي مع بطارية قابلة للإزالة، شاحن، ودليل التشغيل السريع."
+      },
       {
-  "id": 9,
-  "cat": "chargers",
-  "title": "شاحن حائط Peter Power 2.1A بمنفذ USB-A + كابل Lightning",
-  "price": 120,
-  "oldPrice": 155,
-  "discount": "23% خصم",
-  "img": "1798489354646.jpg",
-  "desc": "رأس شحن جداري Peter Power بقدرة 2.1A ومنفذ USB-A واحد مع كابل شحن متوافق مع أجهزة Lightning، مناسب للشحن اليومي الآمن."
-}, 
+        "id": 8,
+        "cat": "speakers",
+        "title": "سماعة بلوتوث محمولة i-conx I1500 بإضاءة RGB",
+        "price": 590,
+        "oldPrice": 760,
+        "discount": "22% خصم",
+        "img": "1798488876532.jpg",
+        "desc": "سماعة بلوتوث لاسلكية i-conx موديل I1500 بتصميم أسطواني وإضاءة RGB متعددة الألوان، مزودة بحزام يد وأزرار تحكم علوية وتأتي مع كابل شحن."
+      },
       {
-  "id": 10,
-  "cat": "accessories",
-  "title": "موبايل نوكيا Nokia 106 (أزرق فاتح) مع شاحن وكابل وبطارية",
-  "price": 525,
-  "oldPrice": 620,
-  "discount": "15% خصم",
-  "img": "1798489750163.jpg",
-  "desc": "هاتف Nokia 106 كلاسيكي للأزرار باللون الأزرق الفاتح، مناسب للمكالمات والاعتمادية العالية، ويأتي مع شاحن جداري وكابل شحن وبطارية قابلة للإزالة وحامل عرض ودليل الاستخدام."
-}, 
+        "id": 9,
+        "cat": "chargers",
+        "title": "شاحن حائط Peter Power 2.1A بمنفذ USB-A + كابل Lightning",
+        "price": 120,
+        "oldPrice": 155,
+        "discount": "23% خصم",
+        "img": "1798489354646.jpg",
+        "desc": "رأس شحن جداري Peter Power بقدرة 2.1A ومنفذ USB-A واحد مع كابل شحن متوافق مع أجهزة Lightning، مناسب للشحن اليومي الآمن."
+      },
       {
-  "id": 11,
-  "cat": "audio",
-  "title": "هاند فري ايفون 7 ANKER بلوتوث جودة عالية",
-  "price": 175,
-  "oldPrice": 220,
-  "discount": "20% خصم",
-  "img": "1798490026120.jpg",
-  "desc": "هاند فري ايفون 7 من ANKER إصدار بلوتوث بجودة صوت عالية، مزود بريموت تحكم وعلبة حفظ شفافة."
-}, 
+        "id": 10,
+        "cat": "accessories",
+        "title": "موبايل نوكيا Nokia 106 (أزرق فاتح) مع شاحن وكابل وبطارية",
+        "price": 525,
+        "oldPrice": 620,
+        "discount": "15% خصم",
+        "img": "1798489750163.jpg",
+        "desc": "هاتف Nokia 106 كلاسيكي للأزرار باللون الأزرق الفاتح، مناسب للمكالمات والاعتمادية العالية، ويأتي مع شاحن جداري وكابل شحن وبطارية قابلة للإزالة وحامل عرض ودليل الاستخدام."
+      },
       {
-  "id": 12,
-  "cat": "audio",
-  "title": "هاند فري VOCO Model 18 سلكية Hi-Fi Stereo Sound",
-  "price": 90,
-  "oldPrice": 125,
-  "discount": "28% خصم",
-  "img": "1798490717938.jpg",
-  "desc": "سماعة أذن سلكية VOCO موديل 18 بموصل 3.5mm وصوت ستيريو نقي، مزودة بمايك وريموت تحكم مدمج على الكابل، مناسبة للمكالمات والموسيقى."
-}
+        "id": 11,
+        "cat": "audio",
+        "title": "هاند فري ايفون 7 ANKER بلوتوث جودة عالية",
+        "price": 175,
+        "oldPrice": 220,
+        "discount": "20% خصم",
+        "img": "1798490026120.jpg",
+        "desc": "هاند فري ايفون 7 من ANKER إصدار بلوتوث بجودة صوت عالية، مزود بريموت تحكم وعلبة حفظ شفافة."
+      },
+      {
+        "id": 12,
+        "cat": "audio",
+        "title": "هاند فري VOCO Model 18 سلكية Hi-Fi Stereo Sound",
+        "price": 90,
+        "oldPrice": 125,
+        "discount": "28% خصم",
+        "img": "1798490717938.jpg",
+        "desc": "سماعة أذن سلكية VOCO موديل 18 بموصل 3.5mm وصوت ستيريو نقي، مزودة بمايك وريموت تحكم مدمج على الكابل، مناسبة للمكالمات والموسيقى."
+      }
     ];
 
     const SHIPPING_BY_GOV = {
@@ -1027,7 +1108,6 @@
     let modalQty = 1;
     let toastTimer = null;
 
-    // تحميل السلة بأمان
     let cart = [];
     try {
       const parsed = JSON.parse(localStorage.getItem("tiko_cart") || "[]");
@@ -1151,26 +1231,27 @@
         </article>
       `).join("");
     }
+
     function generateWhatsAppMessage(cartItems, customerName, customerPhone, playerId = "") {
-  const hasDigital = cartItems.some((item) => item.isDigital);
-  let message = `مرحباً متجر تيكو، عايز أطلب طلب جديد:\n\n`;
+      const hasDigital = cartItems.some((item) => item.isDigital);
+      let message = `مرحباً متجر تيكو، عايز أطلب طلب جديد:\n\n`;
 
-  cartItems.forEach((item, index) => {
-    message += `${index + 1}. *${item.title}*\n`;
-    if (item.color) message += `   - اللون: ${item.color}\n`;
-    message += `   - الكمية: ${item.qty}\n`;
-    message += `   - السعر: ${item.price} ج\n`;
-  });
+      cartItems.forEach((item, index) => {
+        message += `${index + 1}. *${item.title}*\n`;
+        if (item.color) message += `   - اللون: ${item.color}\n`;
+        message += `   - الكمية: ${item.qty}\n`;
+        message += `   - السعر: ${item.price} ج\n`;
+      });
 
-  if (hasDigital || playerId) {
-    message += `\n🎮 *بيانات شحن الألعاب:*\n`;
-    if (playerId) message += `   - ID الحساب: ${playerId}\n`;
-    message += `   - الدفع: أونلاين فقط (بدون توصيل)\n`;
-  }
+      if (hasDigital || playerId) {
+        message += `\n🎮 *بيانات شحن الألعاب:*\n`;
+        if (playerId) message += `   - ID الحساب: ${playerId}\n`;
+        message += `   - الدفع: أونلاين فقط (بدون توصيل)\n`;
+      }
 
-  message += `\n👤 *الاسم:* ${customerName}\n📞 *التليفون:* ${customerPhone}`;
-  return `https://wa.me/201121492947?text=${encodeURIComponent(message)}`;
-}
+      message += `\n👤 *الاسم:* ${customerName}\n📞 *التليفون:* ${customerPhone}`;
+      return `https://wa.me/201121492947?text=${encodeURIComponent(message)}`;
+    }
 
     function addToCart(productId, qty = 1, openDrawer = false, goToCheckout = false) {
       const prod = PRODUCTS.find(p => p.id === productId);
@@ -1475,148 +1556,180 @@
     updateCartBadge();
     updateShippingBar();
   </script>
+
   <script>
-const GAMING_WHATSAPP = "201121492947";
+    const GAMING_WHATSAPP = "201121492947";
 
-const GAMING_CATALOG = {
-  pubg: [
-    { id: 201, title: "60 شدة ببجي", price: 60, deliveryMethod: "id" },
-    { id: 202, title: "180 شدة ببجي", price: 170, deliveryMethod: "id" },
-    { id: 203, title: "325 شدة ببجي", price: 275, deliveryMethod: "id" },
-    { id: 204, title: "385 شدة ببجي", price: 330, deliveryMethod: "id" },
-    { id: 205, title: "660 شدة ببجي", price: 540, deliveryMethod: "id" },
-    { id: 206, title: "720 شدة ببجي", price: 600, deliveryMethod: "id" },
-    { id: 207, title: "1,800 شدة ببجي", price: 1350, deliveryMethod: "id" },
-    { id: 208, title: "3,850 شدة ببجي", price: 2600, deliveryMethod: "id" },
-    { id: 209, title: "8,100 شدة ببجي", price: 5500, deliveryMethod: "id" },
-    { id: 210, title: "12,000 شدة ببجي", price: 8000, deliveryMethod: "id" },
-    { id: 211, title: "16,200 شدة ببجي", price: 10100, deliveryMethod: "id" },
-    { id: 212, title: "برايم عادي ببجي", price: 60, deliveryMethod: "id" },
-    { id: 213, title: "برايم بلس ببجي", price: 540, deliveryMethod: "id" }
-  ],
-  freefire: [
-    { id: 301, title: "50 جوهرة فري فاير", price: 40, deliveryMethod: "id" },
-    { id: 302, title: "100 جوهرة فري فاير", price: 75, deliveryMethod: "id" },
-    { id: 303, title: "210 جوهرة فري فاير", price: 140, deliveryMethod: "id" },
-    { id: 304, title: "310 جوهرة فري فاير", price: 200, deliveryMethod: "id" },
-    { id: 305, title: "520 جوهرة فري فاير", price: 325, deliveryMethod: "id" },
-    { id: 306, title: "1,060 جوهرة فري فاير", price: 635, deliveryMethod: "id" },
-    { id: 307, title: "2,200 جوهرة فري فاير", price: 1200, deliveryMethod: "id" },
-    { id: 308, title: "العضوية الأسبوعية فري فاير", price: 130, deliveryMethod: "id" },
-    { id: 309, title: "العضوية الشهرية فري فاير", price: 595, deliveryMethod: "id" }
-  ]
-};
+    const GAME_LABELS = {
+      pubg: "ببجي موبايل (PUBG)",
+      freefire: "فري فاير (Free Fire)"
+    };
 
-let currentGameTab = "pubg";
-let selectedGamingItem = null;
+    const GAMING_CATALOG = {
+      pubg: [
+        { id: 201, title: "60 شدة ببجي", price: 60, deliveryMethod: "id" },
+        { id: 202, title: "180 شدة ببجي", price: 170, deliveryMethod: "id" },
+        { id: 203, title: "325 شدة ببجي", price: 275, deliveryMethod: "id" },
+        { id: 204, title: "385 شدة ببجي", price: 330, deliveryMethod: "id" },
+        { id: 205, title: "660 شدة ببجي", price: 540, deliveryMethod: "id" },
+        { id: 206, title: "720 شدة ببجي", price: 600, deliveryMethod: "id" },
+        { id: 207, title: "1,800 شدة ببجي", price: 1350, deliveryMethod: "id" },
+        { id: 208, title: "3,850 شدة ببجي", price: 2600, deliveryMethod: "id" },
+        { id: 209, title: "8,100 شدة ببجي", price: 5500, deliveryMethod: "id" },
+        { id: 210, title: "12,000 شدة ببجي", price: 8000, deliveryMethod: "id" },
+        { id: 211, title: "16,200 شدة ببجي", price: 10100, deliveryMethod: "id" },
+        { id: 212, title: "برايم عادي ببجي", price: 60, deliveryMethod: "id" },
+        { id: 213, title: "برايم بلس ببجي", price: 540, deliveryMethod: "id" }
+      ],
+      freefire: [
+        { id: 301, title: "50 جوهرة فري فاير", price: 40, deliveryMethod: "id" },
+        { id: 302, title: "100 جوهرة فري فاير", price: 75, deliveryMethod: "id" },
+        { id: 303, title: "210 جوهرة فري فاير", price: 140, deliveryMethod: "id" },
+        { id: 304, title: "310 جوهرة فري فاير", price: 200, deliveryMethod: "id" },
+        { id: 305, title: "520 جوهرة فري فاير", price: 325, deliveryMethod: "id" },
+        { id: 306, title: "1,060 جوهرة فري فاير", price: 635, deliveryMethod: "id" },
+        { id: 307, title: "2,200 جوهرة فري فاير", price: 1200, deliveryMethod: "id" },
+        { id: 308, title: "العضوية الأسبوعية فري فاير", price: 130, deliveryMethod: "id" },
+        { id: 309, title: "العضوية الشهرية فري فاير", price: 595, deliveryMethod: "id" }
+      ]
+    };
 
-function getGamingIconSvg(gameKey) {
-  if (gameKey === "freefire") {
-    return (
-      '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
-      '<polygon points="24,4 42,18 24,44 6,18" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>' +
-      '<polygon points="24,4 33,18 24,44 15,18" fill="#BAE6FD" opacity="0.75"/>' +
-      '<line x1="6" y1="18" x2="42" y2="18" stroke="#E0F2FE" stroke-width="2"/>' +
-      "</svg>"
-    );
-  }
-  return (
-    '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
-    '<rect x="7" y="9" width="34" height="30" rx="7" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>' +
-    '<rect x="12" y="14" width="24" height="20" rx="4" fill="#FEF3C7" opacity="0.35"/>' +
-    '<text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Arial,sans-serif">UC</text>' +
-    "</svg>"
-  );
-}
+    let currentGameTab = "pubg";
+    let selectedGamingItem = null;
 
-function renderGamingGrid(gameKey) {
-  const grid = document.getElementById("gamingGrid");
-  if (!grid) return;
-  const items = GAMING_CATALOG[gameKey] || [];
-  grid.innerHTML = "";
-  items.forEach(function (item) {
-    const modeLabel = item.deliveryMethod === "account" ? "شحن بالأكونت" : "شحن بالـ ID";
-    const card = document.createElement("div");
-    card.className = "gaming-card";
-    card.innerHTML =
-      '<div class="gaming-thumb">' + getGamingIconSvg(gameKey) + "</div>" +
-      '<div style="font-weight:700;font-size:14px;">' + item.title + "</div>" +
-      '<div class="gaming-price">' + item.price + " ج.م</div>" +
-      '<span class="gaming-badge">' + modeLabel + "</span>" +
-      '<button type="button" class="gaming-order-btn" onclick="openGamingModal(\'' + gameKey + "'," + item.id + ')">اطلب الآن</button>';
-    grid.appendChild(card);
-  });
-}
+    function getGamingIconSvg(gameKey) {
+      if (gameKey === "freefire") {
+        return (
+          '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+          '<polygon points="24,4 42,18 24,44 6,18" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>' +
+          '<polygon points="24,4 33,18 24,44 15,18" fill="#BAE6FD" opacity="0.75"/>' +
+          '<line x1="6" y1="18" x2="42" y2="18" stroke="#E0F2FE" stroke-width="2"/>' +
+          "</svg>"
+        );
+      }
+      return (
+        '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+        '<rect x="7" y="9" width="34" height="30" rx="7" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>' +
+        '<rect x="12" y="14" width="24" height="20" rx="4" fill="#FEF3C7" opacity="0.35"/>' +
+        '<text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Arial,sans-serif">UC</text>' +
+        "</svg>"
+      );
+    }
 
-function showGameTab(gameKey, btn) {
-  currentGameTab = gameKey;
-  document.querySelectorAll(".gaming-tab-btn").forEach(function (b) {
-    b.classList.remove("active");
-  });
-  if (btn) btn.classList.add("active");
-  renderGamingGrid(gameKey);
-}
+    function renderGamingTabs() {
+      const tabsWrap = document.querySelector("#gamingSection .gaming-tabs");
+      if (!tabsWrap) return;
+      const keys = Object.keys(GAMING_CATALOG);
+      if (!keys.includes(currentGameTab)) currentGameTab = keys[0] || "pubg";
+      tabsWrap.innerHTML = keys.map(function (key) {
+        const active = key === currentGameTab ? "active" : "";
+        const label = GAME_LABELS[key] || key;
+        return '<button type="button" class="gaming-tab-btn ' + active + '" onclick="showGameTab(\'' + key + '\', this)">' + label + "</button>";
+      }).join("");
+    }
 
-function openGamingModal(gameKey, itemId) {
-  const item = (GAMING_CATALOG[gameKey] || []).find(function (x) {
-    return x.id === itemId;
-  });
-  if (!item) return;
-  selectedGamingItem = item;
+    function openGamingHub() {
+      const sec = document.getElementById("gamingSection");
+      if (!sec) return;
+      renderGamingTabs();
+      renderGamingGrid(currentGameTab);
+      sec.classList.add("open");
+    }
 
-  document.getElementById("modalPkgTitle").textContent = item.title;
-  document.getElementById("modalPkgPrice").textContent = item.price + " ج.م";
+    function closeGamingHub() {
+      document.getElementById("gamingSection")?.classList.remove("open");
+    }
 
-  const isAccount = item.deliveryMethod === "account";
-  document.getElementById("gIdField").style.display = isAccount ? "none" : "block";
-  document.getElementById("gAccountField").style.display = isAccount ? "block" : "none";
-  document.getElementById("gamingModal").style.display = "flex";
-}
+    function renderGamingGrid(gameKey) {
+      const grid = document.getElementById("gamingGrid");
+      if (!grid) return;
+      const items = GAMING_CATALOG[gameKey] || [];
+      grid.innerHTML = "";
+      items.forEach(function (item) {
+        const modeLabel = item.deliveryMethod === "account" ? "شحن بالأكونت" : "شحن بالـ ID";
+        const card = document.createElement("div");
+        card.className = "gaming-card";
+        card.innerHTML =
+          '<div class="gaming-thumb">' + getGamingIconSvg(gameKey) + "</div>" +
+          '<div style="font-weight:700;font-size:14px;">' + item.title + "</div>" +
+          '<div class="gaming-price">' + item.price + " ج.م</div>" +
+          '<span class="gaming-badge">' + modeLabel + "</span>" +
+          '<button type="button" class="gaming-order-btn" onclick="openGamingModal(\'' + gameKey + "'," + item.id + ')">اطلب الآن</button>';
+        grid.appendChild(card);
+      });
+    }
 
-function closeGamingModal() {
-  document.getElementById("gamingModal").style.display = "none";
-}
+    function showGameTab(gameKey, btn) {
+      currentGameTab = gameKey;
+      document.querySelectorAll(".gaming-tab-btn").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+      renderGamingGrid(gameKey);
+    }
 
-function submitGamingOrder() {
-  if (!selectedGamingItem) return;
-  const name = document.getElementById("gCustName").value.trim();
-  const phone = document.getElementById("gCustPhone").value.trim();
-  const playerId = document.getElementById("gPlayerId").value.trim();
-  const accountInfo = document.getElementById("gAccountInfo").value.trim();
-  const isAccount = selectedGamingItem.deliveryMethod === "account";
+    function openGamingModal(gameKey, itemId) {
+      const item = (GAMING_CATALOG[gameKey] || []).find(function (x) {
+        return x.id === itemId;
+      });
+      if (!item) return;
+      selectedGamingItem = item;
 
-  if (!isAccount && !playerId) {
-    alert("من فضلك اكتب رقم اللاعب (Player ID / UID)");
-    document.getElementById("gPlayerId").focus();
-    return;
-  }
+      document.getElementById("modalPkgTitle").textContent = item.title;
+      document.getElementById("modalPkgPrice").textContent = item.price + " ج.م";
 
-  const parts = [
-    "طلب شحن ألعاب - متجر تيكو",
-    "الباقة: " + selectedGamingItem.title,
-    "السعر: " + selectedGamingItem.price + " ج.م",
-    "طريقة الشحن: " + (isAccount ? "بالأكونت" : "بالـ ID"),
-    isAccount
-      ? "تفاصيل الأكونت: " + (accountInfo || "سيتم إرسالها في الشات")
-      : "Player ID / UID: " + playerId,
-    "الاسم: " + (name || "-"),
-    "الموبايل: " + (phone || "-"),
-    "الدفع: أونلاين (InstaPay / محفظة كاش) - بدون شحن أو دفع عند الاستلام."
-  ];
+      const isAccount = item.deliveryMethod === "account";
+      document.getElementById("gIdField").style.display = isAccount ? "none" : "block";
+      document.getElementById("gAccountField").style.display = isAccount ? "block" : "none";
+      document.getElementById("gamingModal").style.display = "flex";
+    }
 
-  const url = "https://wa.me/" + GAMING_WHATSAPP + "?text=" + encodeURIComponent(parts.join("\n"));
-  window.open(url, "_blank", "noopener");
-  closeGamingModal();
-}
+    function closeGamingModal() {
+      document.getElementById("gamingModal").style.display = "none";
+    }
 
-renderGamingGrid("pubg");
-  
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
-  }
-    
-</script>
+    function submitGamingOrder() {
+      if (!selectedGamingItem) return;
+      const name = document.getElementById("gCustName").value.trim();
+      const phone = document.getElementById("gCustPhone").value.trim();
+      const playerId = document.getElementById("gPlayerId").value.trim();
+      const accountInfo = document.getElementById("gAccountInfo").value.trim();
+      const isAccount = selectedGamingItem.deliveryMethod === "account";
+
+      if (!isAccount && !playerId) {
+        alert("من فضلك اكتب رقم اللاعب (Player ID / UID)");
+        document.getElementById("gPlayerId").focus();
+        return;
+      }
+
+      const parts = [
+        "طلب شحن ألعاب - متجر تيكو",
+        "الباقة: " + selectedGamingItem.title,
+        "السعر: " + selectedGamingItem.price + " ج.م",
+        "طريقة الشحن: " + (isAccount ? "بالأكونت" : "بالـ ID"),
+        isAccount
+          ? "تفاصيل الأكونت: " + (accountInfo || "سيتم إرسالها في الشات")
+          : "Player ID / UID: " + playerId,
+        "الاسم: " + (name || "-"),
+        "الموبايل: " + (phone || "-"),
+        "الدفع: أونلاين (InstaPay / محفظة كاش) - بدون شحن أو دفع عند الاستلام."
+      ];
+
+      const url = "https://wa.me/" + GAMING_WHATSAPP + "?text=" + encodeURIComponent(parts.join("\n"));
+      window.open(url, "_blank", "noopener");
+      closeGamingModal();
+    }
+
+    renderGamingTabs();
+    renderGamingGrid(currentGameTab);
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
