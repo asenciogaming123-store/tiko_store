@@ -862,6 +862,42 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    .overlay.center .sheet,
+#cartModal .sheet {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding-bottom: 32px;
+}
+
+.overlay.center,
+#cartModal.overlay {
+  padding: 0 !important;
+  align-items: stretch !important;
+}
+
+.gaming-section.open {
+  padding: 0 !important;
+  align-items: stretch !important;
+}
+
+.gaming-section.open .gaming-panel {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  padding-bottom: 32px;
+}
+
+body.app-view-open {
+  overflow: hidden !important;
+  overscroll-behavior-y: none;
+}
   </style>
 </head>
 <body>
@@ -1742,5 +1778,96 @@
       });
     }
   </script>
+  <script>
+  (function () {
+    let pushedAppState = false;
+    let handlingPopState = false;
+
+    function isAnyFullViewOpen() {
+      return Boolean(
+        document.getElementById("productModal")?.classList.contains("open") ||
+        document.getElementById("cartModal")?.classList.contains("open") ||
+        document.getElementById("gamingSection")?.classList.contains("open") ||
+        (document.getElementById("gamingModal")?.style.display === "flex")
+      );
+    }
+
+    function syncBodyLock() {
+      const open = isAnyFullViewOpen();
+      document.body.classList.toggle("app-view-open", open);
+      if (open && !pushedAppState) {
+        history.pushState({ tikoView: true }, "", location.href);
+        pushedAppState = true;
+      }
+    }
+
+    function closeAllViewsFromBack() {
+      handlingPopState = true;
+      pushedAppState = false;
+      if (typeof closeGamingModal === "function") closeGamingModal();
+      if (typeof closeGamingHub === "function") closeGamingHub();
+      if (typeof closeModal === "function") {
+        closeModal("productModal");
+        closeModal("cartModal");
+      }
+      syncBodyLock();
+      handlingPopState = false;
+    }
+
+    const origOpenProduct = window.openProduct;
+    if (typeof origOpenProduct === "function") {
+      window.openProduct = function (id) {
+        origOpenProduct(id);
+        syncBodyLock();
+      };
+    }
+
+    const origOpenCart = window.openCart;
+    if (typeof origOpenCart === "function") {
+      window.openCart = function (goToCheckout) {
+        origOpenCart(goToCheckout);
+        syncBodyLock();
+      };
+    }
+
+    const origOpenGamingHub = window.openGamingHub;
+    if (typeof origOpenGamingHub === "function") {
+      window.openGamingHub = function () {
+        origOpenGamingHub();
+        syncBodyLock();
+      };
+    }
+
+    const origCloseModal = window.closeModal;
+    if (typeof origCloseModal === "function") {
+      window.closeModal = function (id) {
+        origCloseModal(id);
+        if (!handlingPopState && pushedAppState && !isAnyFullViewOpen()) {
+          pushedAppState = false;
+          history.back();
+        }
+        syncBodyLock();
+      };
+    }
+
+    const origCloseGamingHub = window.closeGamingHub;
+    if (typeof origCloseGamingHub === "function") {
+      window.closeGamingHub = function () {
+        origCloseGamingHub();
+        if (!handlingPopState && pushedAppState && !isAnyFullViewOpen()) {
+          pushedAppState = false;
+          history.back();
+        }
+        syncBodyLock();
+      };
+    }
+
+    window.addEventListener("popstate", () => {
+      if (isAnyFullViewOpen()) {
+        closeAllViewsFromBack();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
