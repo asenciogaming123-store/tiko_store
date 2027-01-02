@@ -827,7 +827,7 @@
       font-size: 15px;
       cursor: pointer;
       touch-action: manipulation;
-      transition: background 0.15s ease, transform 0.15s ease;
+      will-change: transform;
     }
 
     .tiko-btn-add-cart:hover {
@@ -854,15 +854,20 @@
     }
 
     @keyframes tikoShake {
-      0%, 100% { transform: translateX(0) scale(1); }
-      20% { transform: translateX(-5px) scale(0.99); }
-      40% { transform: translateX(5px) scale(1.01); }
-      60% { transform: translateX(-4px) scale(0.99); }
-      80% { transform: translateX(4px) scale(1); }
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      15%  { transform: translate3d(-9px, 0, 0) rotate(-1.5deg) scale(0.98); }
+      30%  { transform: translate3d(9px, 0, 0) rotate(1.5deg) scale(1.02); }
+      45%  { transform: translate3d(-8px, 0, 0) rotate(-1.2deg) scale(0.99); }
+      60%  { transform: translate3d(8px, 0, 0) rotate(1.2deg) scale(1.01); }
+      75%  { transform: translate3d(-5px, 0, 0) rotate(-0.6deg); }
+      90%  { transform: translate3d(4px, 0, 0) rotate(0.4deg); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .tiko-btn-shake {
-      animation: tikoShake 0.36s ease;
+      animation: tikoShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+      background: #262626 !important;
+      box-shadow: 0 0 0 3px rgba(217, 28, 36, 0.28);
     }
 
     /* Rich Product Description (Vontx-inspired light theme) */
@@ -1000,6 +1005,112 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+    }
+
+    /* Horizontal Shelves inside Product Modal */
+    .tiko-shelves-wrap {
+      margin-top: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .tiko-shelf {
+      background: #f8f9fb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .tiko-shelf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tiko-shelf-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .tiko-shelf-count {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tiko-shelf-track {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .tiko-shelf-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tiko-shelf-card {
+      flex: 0 0 148px;
+      scroll-snap-align: start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tiko-shelf-img {
+      aspect-ratio: 1 / 1;
+      background: #f3f4f6;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tiko-shelf-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tiko-shelf-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .tiko-shelf-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tiko-shelf-price {
+      color: var(--red);
+      font-weight: 900;
+      font-size: 13px;
+      margin-top: auto;
     }
 
     /* Cart Item */
@@ -1945,6 +2056,60 @@
       `;
     }
 
+    function buildProductModalShelves(currentId) {
+      const shelfDefs = [
+        {
+          title: "⚡ عروض وخصومات تيكو",
+          items: PRODUCTS.filter(x => x.id !== currentId && Boolean(x.discount))
+        },
+        {
+          title: "🔋 باور بنك وشواحن سريعة",
+          items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "powerbanks" || x.cat === "chargers"))
+        },
+        {
+          title: "🎧 ايربودز وسماعات رأس وهاند فري",
+          items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "airpods" || x.cat === "headphones" || x.cat === "audio"))
+        },
+        {
+          title: "⌚ ساعات ذكية وسبيكر",
+          items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "smartwatches" || x.cat === "speakers"))
+        },
+        {
+          title: "🔌 كابلات وموبايلات ومستلزمات",
+          items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "cables" || x.cat === "phones" || x.cat === "accessories"))
+        }
+      ];
+
+      const shelvesHtml = shelfDefs
+        .filter(s => s.items.length > 0)
+        .map(s => `
+          <section class="tiko-shelf">
+            <div class="tiko-shelf-head">
+              <h4 class="tiko-shelf-title">${s.title}</h4>
+              <span class="tiko-shelf-count">${s.items.length} منتج</span>
+            </div>
+            <div class="tiko-shelf-track">
+              ${s.items.map(item => `
+                <article class="tiko-shelf-card">
+                  <div class="tiko-shelf-img" onclick="openProduct(${item.id})">
+                    ${item.discount ? `<span class="badge-discount" style="font-size:10px;padding:2px 6px;">${item.discount}</span>` : ""}
+                    <img src="${item.img}" alt="${item.title}" loading="lazy" />
+                  </div>
+                  <div class="tiko-shelf-body">
+                    <div class="tiko-shelf-name" onclick="openProduct(${item.id})">${item.title}</div>
+                    <div class="tiko-shelf-price">${item.price} ج.م</div>
+                    <button type="button" class="btn-primary" style="padding:6px;font-size:11.5px;border-radius:9px;" onclick="addToCart(${item.id}, 1, false, false)">أضف</button>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        `)
+        .join("");
+
+      return `<div class="tiko-shelves-wrap">${shelvesHtml}</div>`;
+    }
+
     function renderCategories() {
       const wrap = document.getElementById("categoriesContainer");
       wrap.innerHTML = CATEGORIES.map(c => `
@@ -2110,6 +2275,8 @@
             </div>
           `).join("")}
         </div>
+
+        ${buildProductModalShelves(p.id)}
       `;
 
       if (modal) {
@@ -2138,16 +2305,20 @@
       if (!currentModalProductId) return;
       const targetBtn = btnEl || document.getElementById("modalAddCartBtn");
 
+      if (targetBtn && targetBtn.dataset.shaking === "1") return;
+
       const finish = () => {
+        if (targetBtn) delete targetBtn.dataset.shaking;
         closeModal("productModal");
         addToCart(currentModalProductId, modalQty, true, goToCheckout);
       };
 
       if (targetBtn && !goToCheckout) {
+        targetBtn.dataset.shaking = "1";
         targetBtn.classList.remove("tiko-btn-shake");
         void targetBtn.offsetWidth;
         targetBtn.classList.add("tiko-btn-shake");
-        setTimeout(finish, 340);
+        setTimeout(finish, 560);
       } else {
         finish();
       }
