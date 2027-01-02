@@ -40,6 +40,7 @@
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
+      overscroll-behavior: none;
       max-width: 100%;
       padding-bottom: 84px;
     }
@@ -554,6 +555,7 @@
       z-index: 9992;
       background: rgba(0, 0, 0, 0.65);
       overflow-y: auto;
+      overscroll-behavior: none;
     }
 
     .gaming-section.open { display: flex; align-items: stretch; }
@@ -567,7 +569,7 @@
       color: #fff;
       transition: transform 0.22s ease, opacity 0.22s ease;
       will-change: transform;
-      overscroll-behavior-y: contain;
+      overscroll-behavior: contain;
     }
 
     .gaming-panel.is-dragging { transition: none !important; }
@@ -589,7 +591,7 @@
       position: relative; background: #fff; color: #16181d; border-radius: 16px;
       padding: 26px 8px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
-    .gaming-thumb { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+    .gaming-thumb { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
     .gaming-badge { position: absolute; top: 8px; inset-inline-start: 8px; font-size: 10px; background: #f3f4f6; color: #374151; padding: 2px 7px; border-radius: 99px; }
     .gaming-price { font-size: 14px; font-weight: 800; color: var(--red); }
     .gaming-order-btn { width: 100%; background: #16a34a; color: #fff; border: 0; border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -607,7 +609,7 @@
       justify-content: center;
       align-items: stretch;
       overflow-x: hidden !important;
-      overscroll-behavior-x: contain;
+      overscroll-behavior: none;
     }
     .overlay.open { display: flex !important; }
     .sheet {
@@ -619,8 +621,7 @@
       max-height: 100dvh;
       overflow-y: auto;
       overflow-x: hidden !important;
-      overscroll-behavior-x: contain;
-      overscroll-behavior-y: contain;
+      overscroll-behavior: contain;
       background: #fff;
       padding: 16px 16px 32px;
       min-width: 0;
@@ -731,7 +732,7 @@
       font-size: 13px; font-weight: 700; z-index: 10000; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    body.app-view-open { overflow: hidden !important; overscroll-behavior-y: none; }
+    body.app-view-open { overflow: hidden !important; overscroll-behavior: none; }
   </style>
 </head>
 <body>
@@ -980,6 +981,7 @@
     let currentModalProductId = null;
     let modalQty = 1;
     let toastTimer = null;
+    let suppressPopstateClose = false;
 
     let cart = [];
     try {
@@ -988,6 +990,27 @@
     } catch (e) {
       localStorage.removeItem("tiko_cart");
       cart = [];
+    }
+
+    function pushModalHistory(modalName) {
+      try {
+        if (!history.state || history.state.tikoModal !== modalName) {
+          history.pushState({ tikoModal: modalName }, "");
+        }
+      } catch (e) {}
+    }
+
+    function hasAnyOpenModal() {
+      return Boolean(
+        document.getElementById("productModal")?.classList.contains("open") ||
+        document.getElementById("cartModal")?.classList.contains("open") ||
+        document.getElementById("accountModal")?.classList.contains("open") ||
+        document.getElementById("gamingSection")?.classList.contains("open")
+      );
+    }
+
+    function syncBodyModalLock() {
+      document.body.classList.toggle("app-view-open", hasAnyOpenModal());
     }
 
     function normalizeSearchText(str) {
@@ -1315,6 +1338,8 @@
       if (modal) { modal.scrollTop = 0; modal.classList.add("open"); }
       content.scrollTop = 0;
       content.scrollLeft = 0;
+      pushModalHistory("productModal");
+      syncBodyModalLock();
     }
 
     function adjustModalQty(delta) {
@@ -1349,11 +1374,14 @@
     }
 
     function openCart(goToCheckout = false) {
-      closeModal("productModal");
-      closeModal("accountModal");
+      closeModal("productModal", true);
+      closeModal("accountModal", true);
+      closeGamingHub(true);
       checkoutView = Boolean(goToCheckout);
       renderCartModal();
       document.getElementById("cartModal")?.classList.add("open");
+      pushModalHistory("cartModal");
+      syncBodyModalLock();
     }
 
     function renderCartModal() {
@@ -1417,7 +1445,9 @@
     }
 
     function openAccountModal() {
-      closeModal("cartModal"); closeModal("productModal");
+      closeModal("cartModal", true);
+      closeModal("productModal", true);
+      closeGamingHub(true);
       const acc = JSON.parse(localStorage.getItem("tiko_user_account") || "null");
       const box = document.getElementById("accountModalContent");
       box.innerHTML = `<div class="sheet-head"><strong>حسابي</strong><button type="button" class="close-btn" onclick="closeModal('accountModal')">×</button></div><div class="field"><label>الاسم</label><input id="accName" type="text" value="${acc?.name || ""}" /></div><div class="field"><label>الموبايل</label><input id="accPhone" type="tel" value="${acc?.phone || ""}" /></div><button type="button" class="btn-primary" id="saveAccBtn">حفظ</button>`;
@@ -1426,33 +1456,134 @@
         showToast("تم الحفظ"); closeModal("accountModal");
       };
       document.getElementById("accountModal").classList.add("open");
+      pushModalHistory("accountModal");
+      syncBodyModalLock();
     }
 
-    function closeModal(id) { document.getElementById(id)?.classList.remove("open"); }
+    function closeModal(id, silent = false) {
+      const el = document.getElementById(id);
+      if (!el || !el.classList.contains("open")) return;
+      el.classList.remove("open");
+      syncBodyModalLock();
+      if (!silent && history.state && history.state.tikoModal === id) {
+        suppressPopstateClose = true;
+        history.back();
+      }
+    }
+
     function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
-    // Gaming Hub
+    // Gaming Hub (الأسعار الكاملة لببجي وفري فاير)
     const GAMING_WHATSAPP = "201121492947";
     const GAMING_CATALOG = {
-      pubg: [{ id: 201, title: "60 شدة ببجي", price: 60 }, { id: 205, title: "660 شدة ببجي", price: 540 }],
-      freefire: [{ id: 301, title: "50 جوهرة فري فاير", price: 40 }, { id: 306, title: "1,060 جوهرة فري فاير", price: 635 }]
+      pubg: [
+        { id: 201, title: "60 شدة ببجي", price: 60, badge: "ID فوري" },
+        { id: 202, title: "120 شدة ببجي", price: 120, badge: "ID فوري" },
+        { id: 203, title: "180 شدة ببجي", price: 175, badge: "ID فوري" },
+        { id: 204, title: "325 شدة ببجي", price: 295, badge: "الأكثر طلباً" },
+        { id: 205, title: "660 شدة ببجي", price: 540, badge: "الأكثر طلباً" },
+        { id: 206, title: "1,800 شدة ببجي", price: 1420, badge: "توفير" },
+        { id: 207, title: "3,850 شدة ببجي", price: 2980, badge: "توفير" },
+        { id: 208, title: "8,100 شدة ببجي", price: 5950, badge: "VIP" }
+      ],
+      freefire: [
+        { id: 301, title: "50 جوهرة فري فاير", price: 40, badge: "ID فوري" },
+        { id: 302, title: "100 جوهرة فري فاير", price: 75, badge: "ID فوري" },
+        { id: 303, title: "210 جوهرة فري فاير", price: 150, badge: "ID فوري" },
+        { id: 304, title: "310 جوهرة فري فاير", price: 215, badge: "الأكثر طلباً" },
+        { id: 305, title: "530 جوهرة فري فاير", price: 345, badge: "الأكثر طلباً" },
+        { id: 306, title: "1,060 جوهرة فري فاير", price: 635, badge: "توفير" },
+        { id: 307, title: "2,180 جوهرة فري فاير", price: 1290, badge: "توفير" }
+      ]
     };
+
     let currentGameTab = "pubg", selectedGamingItem = null;
-    function openGamingHub() { renderGamingTabs(); renderGamingGrid(currentGameTab); document.getElementById("gamingSection").classList.add("open"); }
-    function closeGamingHub() { document.getElementById("gamingSection").classList.remove("open"); }
+
+    function openGamingHub() {
+      closeModal("productModal", true);
+      closeModal("cartModal", true);
+      closeModal("accountModal", true);
+      renderGamingTabs();
+      renderGamingGrid(currentGameTab);
+      document.getElementById("gamingSection").classList.add("open");
+      pushModalHistory("gamingSection");
+      syncBodyModalLock();
+    }
+
+    function closeGamingHub(silent = false) {
+      const el = document.getElementById("gamingSection");
+      if (!el || !el.classList.contains("open")) return;
+      el.classList.remove("open");
+      syncBodyModalLock();
+      if (!silent && history.state && history.state.tikoModal === "gamingSection") {
+        suppressPopstateClose = true;
+        history.back();
+      }
+    }
+
     function renderGamingTabs() {
-      document.querySelector("#gamingSection .gaming-tabs").innerHTML = Object.keys(GAMING_CATALOG).map(k => `<button type="button" class="gaming-tab-btn ${k === currentGameTab ? "active" : ""}" onclick="currentGameTab='${k}';openGamingHub();">${k === "pubg" ? "ببجي" : "فري فاير"}</button>`).join("");
+      document.querySelector("#gamingSection .gaming-tabs").innerHTML = Object.keys(GAMING_CATALOG).map(k => `<button type="button" class="gaming-tab-btn ${k === currentGameTab ? "active" : ""}" onclick="currentGameTab='${k}';renderGamingTabs();renderGamingGrid('${k}');">${k === "pubg" ? "ببجي (UC)" : "فري فاير (Diamonds)"}</button>`).join("");
     }
+
     function renderGamingGrid(k) {
-      document.getElementById("gamingGrid").innerHTML = (GAMING_CATALOG[k] || []).map(item => `<div class="gaming-card"><div class="gaming-thumb">🎮</div><div style="font-weight:700;font-size:13px;">${item.title}</div><div class="gaming-price">${item.price} ج.م</div><button type="button" class="gaming-order-btn" onclick="selectedGamingItem={id:${item.id},title:'${item.title}',price:${item.price}};document.getElementById('modalPkgTitle').textContent='${item.title}';document.getElementById('modalPkgPrice').textContent='${item.price} ج.م';document.getElementById('gamingModal').style.display='flex';">اطلب الآن</button></div>`).join("");
+      const items = GAMING_CATALOG[k] || [];
+      document.getElementById("gamingGrid").innerHTML = items.map(item => `
+        <div class="gaming-card">
+          ${item.badge ? `<span class="gaming-badge">${item.badge}</span>` : ""}
+          <div class="gaming-thumb">${k === "pubg" ? "🎯" : "🔥"}</div>
+          <div style="font-weight:700;font-size:13px;">${item.title}</div>
+          <div class="gaming-price">${item.price} ج.م</div>
+          <button type="button" class="gaming-order-btn" onclick="openGamingOrderModal(${item.id}, '${item.title.replace(/'/g, "\\'")}', ${item.price})">اطلب الآن</button>
+        </div>
+      `).join("");
     }
+
+    function openGamingOrderModal(id, title, price) {
+      selectedGamingItem = { id, title, price };
+      document.getElementById("modalPkgTitle").textContent = title;
+      document.getElementById("modalPkgPrice").textContent = `${price} ج.م`;
+      document.getElementById("gamingModal").style.display = "flex";
+    }
+
     function closeGamingModal() { document.getElementById("gamingModal").style.display = "none"; }
+
     function submitGamingOrder() {
       const id = document.getElementById("gPlayerId").value.trim();
+      const name = document.getElementById("gCustName").value.trim();
+      const phone = document.getElementById("gCustPhone").value.trim();
       if (!id) { alert("اكتب Player ID"); return; }
-      window.open(`https://wa.me/${GAMING_WHATSAPP}?text=${encodeURIComponent(`طلب شحن: ${selectedGamingItem.title}\nID: ${id}`)}`, "_blank");
+      const lines = [
+        `طلب شحن ألعاب - متجر تيكو`,
+        `الباقة: ${selectedGamingItem.title} (${selectedGamingItem.price} ج.م)`,
+        `Player ID: ${id}`,
+        name ? `الاسم: ${name}` : "",
+        phone ? `الموبايل: ${phone}` : ""
+      ].filter(Boolean).join("\n");
+      window.open(`https://wa.me/${GAMING_WHATSAPP}?text=${encodeURIComponent(lines)}`, "_blank");
       closeGamingModal();
     }
+
+    window.addEventListener("popstate", () => {
+      if (suppressPopstateClose) {
+        suppressPopstateClose = false;
+        return;
+      }
+      if (document.getElementById("gamingSection")?.classList.contains("open")) {
+        closeGamingHub(true);
+        return;
+      }
+      if (document.getElementById("cartModal")?.classList.contains("open")) {
+        closeModal("cartModal", true);
+        return;
+      }
+      if (document.getElementById("productModal")?.classList.contains("open")) {
+        closeModal("productModal", true);
+        return;
+      }
+      if (document.getElementById("accountModal")?.classList.contains("open")) {
+        closeModal("accountModal", true);
+      }
+    });
 
     renderCategories();
     renderHomeCategoryShelves();
@@ -1520,7 +1651,7 @@
   </script>
 
   <script>
-    // سحب للأسفل للخروج (Swipe-to-Dismiss) على كل النوافذ
+    // سحب للأسفل للخروج (Swipe-to-Dismiss) على كل النوافذ بدون خروج من الموقع
     (function () {
       const configs = [
         { sheetId: "productModalContent", close: () => closeModal("productModal") },
@@ -1534,37 +1665,55 @@
         const sheet = selector ? root?.querySelector(selector) : root;
         if (!sheet) return;
 
+        let startX = 0;
         let startY = 0;
         let currentY = 0;
         let dragging = false;
+        let lockedVertical = false;
 
         sheet.addEventListener("touchstart", (e) => {
           if (e.touches.length !== 1) return;
           if (sheet.scrollTop > 2) return;
+          startX = e.touches[0].clientX;
           startY = e.touches[0].clientY;
           currentY = 0;
           dragging = true;
+          lockedVertical = false;
           sheet.classList.add("is-dragging");
         }, { passive: true });
 
         sheet.addEventListener("touchmove", (e) => {
           if (!dragging) return;
-          const deltaY = e.touches[0].clientY - startY;
-          if (deltaY <= 0) {
+          const dx = Math.abs(e.touches[0].clientX - startX);
+          const dy = e.touches[0].clientY - startY;
+
+          if (!lockedVertical) {
+            if (dx > dy && dx > 12) {
+              dragging = false;
+              sheet.classList.remove("is-dragging");
+              sheet.style.transform = "";
+              sheet.style.opacity = "";
+              return;
+            }
+            if (dy > 10) lockedVertical = true;
+          }
+
+          if (dy <= 0 || sheet.scrollTop > 0) {
             currentY = 0;
             sheet.style.transform = "";
+            sheet.style.opacity = "";
             return;
           }
-          if (sheet.scrollTop <= 0) {
-            currentY = deltaY;
-            sheet.style.transform = `translate3d(0, ${Math.min(deltaY, 260)}px, 0)`;
-            sheet.style.opacity = String(Math.max(0.55, 1 - deltaY / 520));
-          }
+
+          currentY = dy;
+          sheet.style.transform = `translate3d(0, ${Math.min(dy, 260)}px, 0)`;
+          sheet.style.opacity = String(Math.max(0.55, 1 - dy / 520));
         }, { passive: true });
 
         const endDrag = () => {
           if (!dragging) return;
           dragging = false;
+          lockedVertical = false;
           sheet.classList.remove("is-dragging");
           const shouldClose = currentY > 125;
           sheet.style.transform = "";
