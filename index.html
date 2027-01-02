@@ -183,14 +183,8 @@
       padding: 4px 0;
     }
 
-    .tiko-nav-item.is-active small {
-      color: var(--tiko-red);
-    }
-
-    .tiko-nav-item small {
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
+    .tiko-nav-item.is-active small { color: var(--tiko-red); }
+    .tiko-nav-item small { font-size: 0.72rem; font-weight: 700; }
 
     .tiko-nav-deals {
       color: var(--tiko-red);
@@ -241,18 +235,8 @@
       margin-bottom: 8px;
     }
 
-    .hero-banner h1 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .hero-banner p {
-      margin: 0;
-      opacity: 0.9;
-      font-size: 11px;
-      white-space: nowrap;
-    }
+    .hero-banner h1 { margin: 0; font-size: 15px; font-weight: 800; }
+    .hero-banner p { margin: 0; opacity: 0.9; font-size: 11px; white-space: nowrap; }
 
     .cats {
       display: flex;
@@ -267,13 +251,10 @@
       padding-bottom: 2px;
       scroll-behavior: smooth;
       overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
     }
 
-    .cats.is-auto-scrolling {
-      scroll-behavior: auto;
-      scroll-snap-type: none;
-    }
-
+    .cats.is-auto-scrolling { scroll-behavior: auto; scroll-snap-type: none; }
     .cats::-webkit-scrollbar { display: none; }
 
     .cat-card {
@@ -288,30 +269,20 @@
       border: 1.5px solid transparent;
       min-width: 0;
       transition: transform 0.15s;
+      touch-action: pan-x pan-y;
     }
 
-    .cat-card.active {
-      border-color: #111318;
-      transform: translateY(-1px);
-    }
+    .cat-card.active { border-color: #111318; transform: translateY(-1px); }
 
     .cat-circle {
-      width: 30px;
-      height: 30px;
-      margin: 0 auto 4px;
-      border-radius: 50%;
-      background: #fdecec;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
+      width: 30px; height: 30px; margin: 0 auto 4px;
+      border-radius: 50%; background: #fdecec;
+      display: grid; place-items: center; font-size: 15px;
     }
 
     .cat-title {
-      font-size: 10.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 10.5px; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* Gaming Launch Button */
@@ -333,11 +304,7 @@
       cursor: pointer;
     }
 
-    .gaming-launch-btn small {
-      color: #fca5a5;
-      font-weight: 700;
-      font-size: 11px;
-    }
+    .gaming-launch-btn small { color: #fca5a5; font-weight: 700; font-size: 11px; }
 
     /* Shipping Progress */
     .shipping-box {
@@ -348,28 +315,11 @@
       margin-bottom: 12px;
     }
 
-    .shipping-text {
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      text-align: center;
-    }
+    .shipping-text { font-size: 12px; font-weight: 700; margin-bottom: 6px; text-align: center; }
+    .progress-track { height: 6px; background: #eceff3; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--red); width: 0%; transition: width 0.25s ease; }
 
-    .progress-track {
-      height: 6px;
-      background: #eceff3;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--red);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    /* Home Category Shelves (Top Showcase, Auto-scrolling Left) */
+    /* Home Category Shelves */
     .home-shelves {
       display: grid;
       gap: 12px;
@@ -428,7 +378,8 @@
       white-space: nowrap;
     }
 
-    .home-shelf-track {
+    .home-shelf-track,
+    .tiko-shelf-track {
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
@@ -439,17 +390,14 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       overscroll-behavior-x: contain;
-      touch-action: pan-x;
+      touch-action: pan-x pan-y;
       padding-bottom: 2px;
       scroll-behavior: smooth;
     }
 
-    .home-shelf-track.is-auto-scrolling {
-      scroll-behavior: auto;
-      scroll-snap-type: none;
-    }
-
-    .home-shelf-track::-webkit-scrollbar { display: none; }
+    .home-shelf-track.is-auto-scrolling { scroll-behavior: auto; scroll-snap-type: none; }
+    .home-shelf-track::-webkit-scrollbar,
+    .tiko-shelf-track::-webkit-scrollbar { display: none; }
 
     .home-shelf-card {
       flex: 0 0 138px;
@@ -461,6 +409,7 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      touch-action: pan-x pan-y;
     }
 
     .home-shelf-img {
@@ -469,14 +418,10 @@
       background: #f3f4f6;
       cursor: pointer;
       overflow: hidden;
+      touch-action: pan-x pan-y;
     }
 
-    .home-shelf-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .home-shelf-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .home-shelf-body {
       padding: 7px;
@@ -498,12 +443,7 @@
       overflow: hidden;
     }
 
-    .home-shelf-price {
-      color: var(--red);
-      font-weight: 900;
-      font-size: 12.5px;
-      margin-top: auto;
-    }
+    .home-shelf-price { color: var(--red); font-weight: 900; font-size: 12.5px; margin-top: auto; }
 
     /* Section Header */
     .section-head {
@@ -536,6 +476,7 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      touch-action: pan-y;
     }
 
     .card-img {
@@ -544,9 +485,10 @@
       background: #f3f4f6;
       cursor: pointer;
       overflow: hidden;
+      touch-action: pan-y;
     }
 
-    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; touch-action: pan-y; }
 
     .badge-discount {
       position: absolute;
@@ -613,7 +555,9 @@
       background: rgba(0, 0, 0, 0.65);
       overflow-y: auto;
     }
+
     .gaming-section.open { display: flex; align-items: stretch; }
+
     .gaming-panel {
       width: 100vw;
       height: 100dvh;
@@ -621,7 +565,12 @@
       background: linear-gradient(135deg, #111318, #1f2430);
       padding: 18px 16px 32px;
       color: #fff;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      will-change: transform;
+      overscroll-behavior-y: contain;
     }
+
+    .gaming-panel.is-dragging { transition: none !important; }
     .gaming-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .gaming-panel-head h2 { margin: 0; font-size: 18px; color: #fff; }
     .gaming-close-btn {
@@ -671,10 +620,14 @@
       overflow-y: auto;
       overflow-x: hidden !important;
       overscroll-behavior-x: contain;
+      overscroll-behavior-y: contain;
       background: #fff;
       padding: 16px 16px 32px;
       min-width: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      will-change: transform;
     }
+    .sheet.is-dragging { transition: none !important; }
     .sheet-head {
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
@@ -702,20 +655,23 @@
       width: 100%; height: 46px; background: var(--red); color: #fff; border: 0; border-radius: 12px;
       font-weight: 800; font-size: 15px; cursor: pointer; margin-bottom: 14px;
     }
+
     @keyframes tikoShake {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      15%  { transform: translate3d(-9px, 0, 0) rotate(-1.5deg) scale(0.98); }
-      30%  { transform: translate3d(9px, 0, 0) rotate(1.5deg) scale(1.02); }
-      45%  { transform: translate3d(-8px, 0, 0) rotate(-1.2deg) scale(0.99); }
-      60%  { transform: translate3d(8px, 0, 0) rotate(1.2deg) scale(1.01); }
-      75%  { transform: translate3d(-5px, 0, 0) rotate(-0.6deg); }
-      90%  { transform: translate3d(4px, 0, 0) rotate(0.4deg); }
-      100% { transform: translate3d(0, 0, 0) scale(1); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      12% { transform: translate3d(-12px, 0, 0) scale(0.97); }
+      24% { transform: translate3d(12px, 0, 0) scale(1.03); }
+      36% { transform: translate3d(-11px, 0, 0) scale(0.98); }
+      48% { transform: translate3d(11px, 0, 0) scale(1.02); }
+      60% { transform: translate3d(-8px, 0, 0); }
+      72% { transform: translate3d(8px, 0, 0); }
+      84% { transform: translate3d(-4px, 0, 0); }
     }
+
     .tiko-btn-shake {
-      animation: tikoShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
-      background: #262626 !important;
-      box-shadow: 0 0 0 3px rgba(217, 28, 36, 0.28);
+      animation: tikoShake 0.62s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+      background: var(--red) !important;
+      color: #fff !important;
+      box-shadow: 0 0 0 4px rgba(217, 28, 36, 0.35) !important;
     }
 
     /* Product Specs */
@@ -727,7 +683,6 @@
       font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
     }
     .tiko-spec-label { font-size: 14px; font-weight: 800; color: #111827; margin: 0 0 6px; }
-    .tiko-suitable-bar { background: #f5f6f8; border: 1px solid #e7e9ee; border-radius: 14px; padding: 11px 14px; display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; }
     .tiko-specs-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; background: #fff; }
     .tiko-specs-table tr:nth-child(even) { background: #fafafa; }
     .tiko-specs-table td { padding: 10px 12px; border-bottom: 1px solid #eceef2; }
@@ -745,15 +700,8 @@
     .tiko-shelf-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .tiko-shelf-title { margin: 0; font-size: 14px; font-weight: 800; color: #111827; }
     .tiko-shelf-count { font-size: 11px; color: var(--muted); font-weight: 700; white-space: nowrap; }
-    .tiko-shelf-track {
-      display: flex; flex-direction: row; flex-wrap: nowrap; gap: 10px;
-      overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px;
-      max-width: 100%; overscroll-behavior-x: contain; touch-action: pan-x;
-    }
-    .tiko-shelf-track::-webkit-scrollbar { display: none; }
-    .tiko-shelf-card { flex: 0 0 144px; scroll-snap-align: start; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-    .tiko-shelf-img { aspect-ratio: 1 / 1; background: #f3f4f6; cursor: pointer; overflow: hidden; position: relative; }
+    .tiko-shelf-card { flex: 0 0 144px; scroll-snap-align: start; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; touch-action: pan-x pan-y; }
+    .tiko-shelf-img { aspect-ratio: 1 / 1; background: #f3f4f6; cursor: pointer; overflow: hidden; position: relative; touch-action: pan-x pan-y; }
     .tiko-shelf-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tiko-shelf-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .tiko-shelf-name { font-size: 12px; font-weight: 700; line-height: 1.35; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -835,7 +783,6 @@
       </div>
     </section>
 
-    <!-- أرفف الأقسام الأفقية (تظهر في الأعلى وتلف شمال تلقائياً) -->
     <section class="home-shelves" id="homeCategoryShelves"></section>
 
     <div class="section-head">
@@ -953,7 +900,6 @@
       { id: "phones", name: "موبايلات", icon: "📱" }
     ];
 
-    // تحكم كامل في تقسيمة الأقسام الأفقية (أضف أو عدّل IDs المنتجات هنا بسهولة)
     const HOME_SHELF_CONFIG = [
       { id: "airpods", title: "ايربودز", productIds: [4, 22, 23, 24, 25, 26, 27, 31, 32] },
       { id: "powerbanks", title: "باور بنك", productIds: [13, 15, 16, 17, 18] },
@@ -1180,7 +1126,7 @@
               <div class="tiko-shelf-body">
                 <div class="tiko-shelf-name" onclick="openProduct(${item.id})">${item.title}</div>
                 <div class="tiko-shelf-price">${item.price} ج.م</div>
-                <button type="button" class="btn-primary" style="padding:6px;font-size:11.5px;border-radius:9px;" onclick="addToCart(${item.id}, 1, false, false)">أضف</button>
+                <button type="button" class="btn-primary" style="padding:6px;font-size:11.5px;border-radius:9px;" onclick="addToCart(${item.id}, 1, false, false, this)">أضف</button>
               </div>
             </article>
           `).join("")}</div>
@@ -1218,7 +1164,7 @@
                   <div class="home-shelf-body">
                     <div class="home-shelf-name" onclick="openProduct(${item.id})">${item.title}</div>
                     <div class="home-shelf-price">${item.price} ج.م</div>
-                    <button type="button" class="btn-primary" style="padding:5px;font-size:11px;border-radius:8px;" onclick="addToCart(${item.id}, 1, false, false)">أضف</button>
+                    <button type="button" class="btn-primary" style="padding:5px;font-size:11px;border-radius:8px;" onclick="addToCart(${item.id}, 1, false, false, this)">أضف</button>
                   </div>
                 </article>
               `).join("")}
@@ -1291,15 +1237,24 @@
           <div class="card-body">
             <div class="card-title" onclick="openProduct(${p.id})">${p.title}</div>
             <div class="prices"><span class="price-now">${p.price} ج.م</span>${p.oldPrice ? `<span class="price-old">${p.oldPrice} ج.م</span>` : ""}</div>
-            <button type="button" class="btn-primary" onclick="addToCart(${p.id}, 1, false, false)">أضف للسلة</button>
+            <button type="button" class="btn-primary" onclick="addToCart(${p.id}, 1, false, false, this)">أضف للسلة</button>
           </div>
         </article>
       `).join("");
     }
 
-    function addToCart(productId, qty = 1, openDrawer = false, goToCheckout = false) {
+    function triggerButtonShake(btnEl, duration = 450) {
+      if (!btnEl) return;
+      btnEl.classList.remove("tiko-btn-shake");
+      void btnEl.offsetWidth;
+      btnEl.classList.add("tiko-btn-shake");
+      setTimeout(() => btnEl.classList.remove("tiko-btn-shake"), duration);
+    }
+
+    function addToCart(productId, qty = 1, openDrawer = false, goToCheckout = false, btnEl = null) {
       const prod = PRODUCTS.find(p => p.id === productId);
       if (!prod) return;
+      if (btnEl && !openDrawer) triggerButtonShake(btnEl, 420);
       const existing = cart.find(i => i.id === productId);
       if (existing) existing.qty += qty;
       else cart.push({ id: prod.id, title: prod.title, price: prod.price, img: prod.img, qty });
@@ -1352,7 +1307,7 @@
         <div class="related-title">منتجات مشابهة قد تعجبك</div>
         <div class="related-grid">${related.map(r => `
           <div class="card"><div class="card-img" style="aspect-ratio:4/3;" onclick="openProduct(${r.id})"><img src="${r.img}" alt="${r.title}" loading="lazy" /></div>
-          <div class="card-body" style="padding:9px;"><div class="card-title" style="font-size:12px;" onclick="openProduct(${r.id})">${r.title}</div><div class="price-now" style="font-size:13px;">${r.price} ج.م</div><button type="button" class="btn-primary" style="padding:7px; font-size:12px;" onclick="addToCart(${r.id}, 1, false, false)">أضف</button></div></div>
+          <div class="card-body" style="padding:9px;"><div class="card-title" style="font-size:12px;" onclick="openProduct(${r.id})">${r.title}</div><div class="price-now" style="font-size:13px;">${r.price} ج.م</div><button type="button" class="btn-primary" style="padding:7px; font-size:12px;" onclick="addToCart(${r.id}, 1, false, false, this)">أضف</button></div></div>
         `).join("")}</div>
         ${buildProductModalShelves(p.id)}
       `;
@@ -1372,18 +1327,25 @@
       if (!currentModalProductId) return;
       const targetBtn = btnEl || document.getElementById("modalAddCartBtn");
       if (targetBtn && targetBtn.dataset.shaking === "1") return;
+
       const finish = () => {
-        if (targetBtn) delete targetBtn.dataset.shaking;
+        if (targetBtn) {
+          delete targetBtn.dataset.shaking;
+          targetBtn.classList.remove("tiko-btn-shake");
+        }
         closeModal("productModal");
         addToCart(currentModalProductId, modalQty, true, goToCheckout);
       };
+
       if (targetBtn && !goToCheckout) {
         targetBtn.dataset.shaking = "1";
         targetBtn.classList.remove("tiko-btn-shake");
         void targetBtn.offsetWidth;
         targetBtn.classList.add("tiko-btn-shake");
-        setTimeout(finish, 560);
-      } else { finish(); }
+        setTimeout(finish, 620);
+      } else {
+        finish();
+      }
     }
 
     function openCart(goToCheckout = false) {
@@ -1554,6 +1516,66 @@
       window.addEventListener("tiko:shelvesRendered", initAllTracks);
       window.addEventListener("load", () => setTimeout(initAllTracks, 700));
       initAllTracks();
+    })();
+  </script>
+
+  <script>
+    // سحب للأسفل للخروج (Swipe-to-Dismiss) على كل النوافذ
+    (function () {
+      const configs = [
+        { sheetId: "productModalContent", close: () => closeModal("productModal") },
+        { sheetId: "cartModalContent", close: () => closeModal("cartModal") },
+        { sheetId: "accountModalContent", close: () => closeModal("accountModal") },
+        { sheetId: "gamingSection", selector: ".gaming-panel", close: () => closeGamingHub() }
+      ];
+
+      configs.forEach(({ sheetId, selector, close }) => {
+        const root = document.getElementById(sheetId);
+        const sheet = selector ? root?.querySelector(selector) : root;
+        if (!sheet) return;
+
+        let startY = 0;
+        let currentY = 0;
+        let dragging = false;
+
+        sheet.addEventListener("touchstart", (e) => {
+          if (e.touches.length !== 1) return;
+          if (sheet.scrollTop > 2) return;
+          startY = e.touches[0].clientY;
+          currentY = 0;
+          dragging = true;
+          sheet.classList.add("is-dragging");
+        }, { passive: true });
+
+        sheet.addEventListener("touchmove", (e) => {
+          if (!dragging) return;
+          const deltaY = e.touches[0].clientY - startY;
+          if (deltaY <= 0) {
+            currentY = 0;
+            sheet.style.transform = "";
+            return;
+          }
+          if (sheet.scrollTop <= 0) {
+            currentY = deltaY;
+            sheet.style.transform = `translate3d(0, ${Math.min(deltaY, 260)}px, 0)`;
+            sheet.style.opacity = String(Math.max(0.55, 1 - deltaY / 520));
+          }
+        }, { passive: true });
+
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          sheet.classList.remove("is-dragging");
+          const shouldClose = currentY > 125;
+          sheet.style.transform = "";
+          sheet.style.opacity = "";
+          currentY = 0;
+          if (shouldClose) close();
+        };
+
+        sheet.addEventListener("touchend", endDrag, { passive: true });
+        sheet.addEventListener("touchcancel", endDrag, { passive: true });
+      });
     })();
   </script>
 
