@@ -1,10 +1,9 @@
-const CACHE_NAME = "tiko-store-v1";
+const CACHE_NAME = "tiko-store-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -34,7 +33,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // الصفحات (HTML): شبكة أولاً مع رجوع للكاش عشان التحديثات متتأخرش
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
@@ -48,7 +46,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // باقي الملفات والصور: كاش أولاً ثم تحديث من الشبكة
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
