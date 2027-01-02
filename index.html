@@ -2158,5 +2158,144 @@
       };
     })();
   </script>
+    <script>
+    (function () {
+      const input = document.getElementById("tikoSearchInput");
+      const grid = document.getElementById("productsGrid");
+      if (!input || !grid || typeof PRODUCTS === "undefined") return;
+
+      const SYNONYMS = {
+        "ايريودز": "ايربودز",
+        "ايربود": "ايربودز",
+        "ايربودز": "ايربودز",
+        "airpod": "airpods",
+        "airpods": "airpods",
+        "انكر": "anker",
+        "انكار": "anker",
+        "باوربنك": "باور بنك",
+        "بور بنك": "باور بنك",
+        "هاندفري": "هاند فري",
+        "سماعه": "سماعة",
+        "ساعه": "ساعة",
+        "كابل": "كابل"
+      };
+
+      function normalizeText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[أإآ]/g, "ا")
+          .replace(/ة/g, "ه")
+          .replace(/ى/g, "ي")
+          .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function expandQuery(raw) {
+        const norm = normalizeText(raw);
+        if (!norm) return [];
+        const tokens = norm.split(" ");
+        const terms = new Set([norm, ...tokens]);
+        tokens.forEach((t) => {
+          if (SYNONYMS[t]) terms.add(normalizeText(SYNONYMS[t]));
+          Object.keys(SYNONYMS).forEach((k) => {
+            const nk = normalizeText(k);
+            if (t.length >= 4 && levenshtein(t, nk) <= 2) {
+              terms.add(normalizeText(SYNONYMS[k]));
+            }
+          });
+        });
+        return [...terms];
+      }
+
+      function findSuggestion(raw) {
+        const norm = normalizeText(raw);
+        if (norm.length < 3) return "";
+        const candidates = [
+          "ايربودز", "ساعة ذكية", "شاحن", "كابل", "سبيكر", "هاند فري", "نوكيا", "anker"
+        ];
+        let best = "";
+        let bestScore = Infinity;
+        candidates.forEach((c) => {
+          const d = levenshtein(norm, normalizeText(c));
+          if (d < bestScore && d <= 3) {
+            bestScore = d;
+            best = c;
+          }
+        });
+        return best;
+      }
+
+      const baseRender = window.renderProducts;
+      window.renderProducts = function () {
+        const rawQ = (input.value || "").trim();
+        if (!rawQ) return baseRender();
+
+        const terms = expandQuery(rawQ);
+        const filtered = PRODUCTS.filter((p) => {
+          const matchCat = activeCat === "all" || p.cat === activeCat;
+          const matchDeal = !dealsOnly || Boolean(p.discount);
+          const hay = normalizeText(`${p.title} ${p.desc} ${p.cat}`);
+          const matchSmart = terms.some((t) => hay.includes(t));
+          return matchCat && matchDeal && matchSmart;
+        });
+
+        const catObj = CATEGORIES.find((c) => c.id === activeCat);
+        document.getElementById("productsHeading").textContent = dealsOnly
+          ? "العروض والخصومات"
+          : (catObj ? catObj.name : "المنتجات");
+        document.getElementById("productsCount").textContent = `${filtered.length} منتج`;
+
+        if (filtered.length === 0) {
+          const suggestion = findSuggestion(rawQ);
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align:center; color:var(--muted); padding:28px 0;">
+              <p style="margin:0 0 8px;">لا توجد منتجات مطابقة لـ "${rawQ}".</p>
+              ${suggestion ? `<button type="button" class="btn-outline" style="max-width:260px;margin:0 auto;" id="tikoSuggestBtn">هل تقصد: ${suggestion}؟</button>` : ""}
+            </div>
+          `;
+          document.getElementById("tikoSuggestBtn")?.addEventListener("click", () => {
+            input.value = suggestion;
+            window.renderProducts();
+          });
+          return;
+        }
+
+        grid.innerHTML = filtered.map((p) => `
+          <article class="card">
+            <div class="card-img" onclick="openProduct(${p.id})">
+              ${p.discount ? `<span class="badge-discount">${p.discount}</span>` : ""}
+              <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-title" onclick="openProduct(${p.id})">${p.title}</div>
+              <div class="prices">
+                <span class="price-now">${p.price} ج.م</span>
+                ${p.oldPrice ? `<span class="price-old">${p.oldPrice} ج.م</span>` : ""}
+              </div>
+              <button type="button" class="btn-primary" onclick="addToCart(${p.id}, 1, false, false)">أضف للسلة</button>
+            </div>
+          </article>
+        `).join("");
+      };
+
+      input.addEventListener("input", () => window.renderProducts());
+    })();
+  </script>
 </body>
 </html>
