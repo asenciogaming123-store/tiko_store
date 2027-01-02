@@ -2085,7 +2085,7 @@
 
   <script>
     (function () {
-      let pushedAppState = false;
+      let viewDepth = 0;
       let handlingPopState = false;
 
       function isAnyFullViewOpen() {
@@ -2098,70 +2098,39 @@
         );
       }
 
-      function syncBodyLock() {
+      function syncBodyLock(justOpened = false) {
         const open = isAnyFullViewOpen();
         document.body.classList.toggle("app-view-open", open);
-        if (open && !pushedAppState) {
+
+        if (open && justOpened && !handlingPopState && viewDepth === 0) {
           history.pushState({ tikoView: true }, "", location.href);
-          pushedAppState = true;
+          viewDepth = 1;
+        } else if (!open) {
+          viewDepth = 0;
         }
       }
 
-      function closeAllViewsFromBack() {
-        handlingPopState = true;
-        pushedAppState = false;
-        if (typeof closeGamingModal === "function") closeGamingModal();
-        if (typeof closeGamingHub === "function") closeGamingHub();
-        if (typeof closeModal === "function") {
-          closeModal("productModal");
-          closeModal("cartModal");
-          closeModal("accountModal");
-        }
-        syncBodyLock();
-        handlingPopState = false;
-      }
-
-      const origOpenProduct = window.openProduct;
-      if (typeof origOpenProduct === "function") {
-        window.openProduct = function (id) {
-          origOpenProduct(id);
-          syncBodyLock();
+      function wrapOpen(fnName) {
+        const orig = window[fnName];
+        if (typeof orig !== "function") return;
+        window[fnName] = function (...args) {
+          const wasOpen = isAnyFullViewOpen();
+          const res = orig.apply(this, args);
+          syncBodyLock(!wasOpen);
+          return res;
         };
       }
 
-      const origOpenCart = window.openCart;
-      if (typeof origOpenCart === "function") {
-        window.openCart = function (goToCheckout) {
-          origOpenCart(goToCheckout);
-          syncBodyLock();
-        };
-      }
-
-      const origOpenAccountModal = window.openAccountModal;
-      if (typeof origOpenAccountModal === "function") {
-        window.openAccountModal = function () {
-          origOpenAccountModal();
-          syncBodyLock();
-        };
-      }
-
-      const origOpenGamingHub = window.openGamingHub;
-      if (typeof origOpenGamingHub === "function") {
-        window.openGamingHub = function () {
-          origOpenGamingHub();
-          syncBodyLock();
-        };
-      }
+      wrapOpen("openProduct");
+      wrapOpen("openCart");
+      wrapOpen("openAccountModal");
+      wrapOpen("openGamingHub");
 
       const origCloseModal = window.closeModal;
       if (typeof origCloseModal === "function") {
         window.closeModal = function (id) {
           origCloseModal(id);
-          if (!handlingPopState && pushedAppState && !isAnyFullViewOpen()) {
-            pushedAppState = false;
-            history.back();
-          }
-          syncBodyLock();
+          syncBodyLock(false);
         };
       }
 
@@ -2169,18 +2138,26 @@
       if (typeof origCloseGamingHub === "function") {
         window.closeGamingHub = function () {
           origCloseGamingHub();
-          if (!handlingPopState && pushedAppState && !isAnyFullViewOpen()) {
-            pushedAppState = false;
-            history.back();
-          }
-          syncBodyLock();
+          syncBodyLock(false);
         };
       }
 
       window.addEventListener("popstate", () => {
-        if (isAnyFullViewOpen()) {
-          closeAllViewsFromBack();
+        if (!isAnyFullViewOpen()) {
+          viewDepth = 0;
+          return;
         }
+        handlingPopState = true;
+        if (typeof closeGamingModal === "function") closeGamingModal();
+        if (typeof closeGamingHub === "function") closeGamingHub();
+        if (typeof closeModal === "function") {
+          closeModal("productModal");
+          closeModal("cartModal");
+          closeModal("accountModal");
+        }
+        viewDepth = 0;
+        document.body.classList.remove("app-view-open");
+        handlingPopState = false;
       });
     })();
   </script>
