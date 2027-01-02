@@ -216,6 +216,8 @@
     .tiko-nav-cart-wrap {
       position: relative;
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Main Container */
@@ -765,6 +767,103 @@
       place-items: center;
     }
 
+    /* Rich Product Description (Vontx-inspired light theme) */
+    .tiko-spec-box {
+      margin: 0 0 16px;
+      display: grid;
+      gap: 12px;
+      text-align: right;
+      direction: rtl;
+    }
+
+    .tiko-spec-card {
+      background: #f5f6f8;
+      border: 1px solid #e7e9ee;
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .tiko-spec-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #1f2937;
+    }
+
+    .tiko-check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tiko-spec-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 6px;
+    }
+
+    .tiko-suitable-bar {
+      background: #f5f6f8;
+      border: 1px solid #e7e9ee;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .tiko-specs-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13.5px;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .tiko-specs-table tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .tiko-specs-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eceef2;
+      vertical-align: middle;
+    }
+
+    .tiko-specs-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tiko-specs-table td:first-child {
+      color: #4b5563;
+      font-weight: 700;
+      width: 40%;
+      border-left: 1px solid #eceef2;
+    }
+
+    .tiko-specs-table td:last-child {
+      color: #111827;
+      font-weight: 800;
+    }
+
     /* Quantity Control */
     .qty-box {
       display: inline-flex;
@@ -832,13 +931,22 @@
     }
 
     .trash-btn {
-      background: transparent;
-      border: 0;
-      font-size: 18px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      padding: 4px;
-      color: var(--muted);
+      color: var(--red);
       flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .trash-btn:hover {
+      background: #fee2e2;
     }
 
     /* Checkout & Account Form */
@@ -988,7 +1096,11 @@
       </a>
 
       <button type="button" class="tiko-icon-btn tiko-cart-btn" id="tikoHeaderCart" aria-label="السلة">
-        🛒
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
         <span class="tiko-badge" id="tikoCartCount">0</span>
       </button>
     </div>
@@ -1103,7 +1215,11 @@
 
     <button type="button" class="tiko-nav-item" data-action="cart">
       <span class="tiko-nav-cart-wrap">
-        🛒
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
         <i class="tiko-nav-badge" id="tikoBottomCartCount">0</i>
       </span>
       <small>السلة</small>
@@ -1121,6 +1237,8 @@
     const WALLET_INFO = "01018437638 (Vodafone Cash / InstaPay)";
     const FREE_SHIPPING_GOAL = 1200;
 
+    const TRASH_ICON_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>`;
+
     const CATEGORIES = [
       { id: "all", name: "الكل", icon: "🏪" },
       { id: "audio", name: "هاند فري ", icon: "🎧" },
@@ -1130,6 +1248,7 @@
       { id: "speakers", name: "سبيكر", icon: "🔊" },
       { id: "smartwatches", name: "ساعات ذكية", icon: "⌚" },
       { id: "airpods", name: "ايربودز", icon: "🎧" },
+      { id: "headphones", name: "سماعات رأس", icon: "🎧" },
       { id: "powerbanks", name: "باور بنك", icon: "🔋" }
     ];
 
@@ -1253,8 +1372,8 @@
         "discount": "28% خصم",
         "img": "1798490717938.jpg",
         "desc": "سماعة أذن سلكية VOCO موديل 18 بموصل 3.5mm وصوت ستيريو نقي، مزودة بمايك وريموت تحكم مدمج على الكابل، مناسبة للمكالمات والموسيقى."
-      }, 
-            {
+      },
+      {
         "id": 13,
         "cat": "powerbanks",
         "title": "باور بنك JOYROOM 20000mAh شحن سريع 22.5W (6070) بشاشة LED",
@@ -1332,112 +1451,112 @@
         "img": "1798870939305.jpg",
         "desc": "ساعة ذكية Haino Teko موديل RW-58 بشاشة AMOLED ومقاومة للماء 1ATM تدعم المكالمات عبر البلوتوث، وتأتي في علبة فاخرة مع 3 أساور متنوعة (معدن، جلد، سيليكون) وكابل شحن ودليل الاستخدام."
       },
-      { 
-    id: 22,
-    cat: "airpods",
-    title: "سماعة AirPods Pro لاسلكية بشاشة تحكم ذكية ANC/ENC",
-    price: 590,
-    oldPrice: 700,
-    discount: "خصم 16%",
-    img: "1798874101145.jpg",
-    desc: "سماعة AirPods Pro لاسلكية تدعم إلغاء الضوضاء ANC/ENC والتحكم باللمس مع علبة شحن بشاشة ملونة للتحكم والموسيقى، وتأتي مع كابل Type-C وقطع سيليكون إضافية."
-  },
-  {
-    id: 23,
-    cat: "airpods",
-    title: "سماعة AirPods Pro 3 لاسلكية مع علبة شحن وكابل",
-    price: 425,
-    oldPrice: 590,
-    discount: "خصم 28%",
-    img: "1798874109555.jpg",
-    desc: "سماعة AirPods Pro 3 لاسلكية بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن."
-  },
-  {
-    id: 24,
-    cat: "airpods",
-    title: "سماعة AirPods Pro 2 لاسلكية سوداء مع علبة شحن وكابل وقطع سيليكون",
-    price: 550,
-    oldPrice: 660,
-    discount: "خصم 17%",
-    img: "1798874121012.jpg",
-    desc: "سماعة AirPods Pro 2 لاسلكية باللون الأسود مع علبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن وأطراف سيليكون إضافية بمقاسات مختلفة."
-  },
-  {
-    id: 25,
-    cat: "airpods",
-    title: "سماعة AirPods Pro 2 لاسلكية ANC بيضاء مع علبة شحن وكابل وقطع سيليكون",
-    price: 425,
-    oldPrice: 590,
-    discount: "خصم 28%",
-    img: "1798874126616.jpg",
-    desc: "سماعة AirPods Pro 2 لاسلكية تدعم إلغاء الضوضاء ANC بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن وأطراف سيليكون إضافية."
-  },
-  {
-    id: 26,
-    cat: "airpods",
-    title: "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل",
-    price: 550,
-    oldPrice: 660,
-    discount: "خصم 17%",
-    img: "1798874134752.jpg",
-    desc: "سماعة AirPods Pro 4 لاسلكية بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن."
-  },
-  {
-    id: 27,
-    cat: "airpods",
-    title: "سماعة oraimo SpaceBuds (STW-48) لاسلكية ANC مع علبة شحن وكابل وقطع سيليكون",
-    price: 1950,
-    oldPrice: 2200,
-    discount: "خصم 11%",
-    img: "1798874142354.jpg",
-    desc: "سماعة بلوتوث لاسلكية oraimo موديل SpaceBuds STW-48 بتقنية إلغاء الضوضاء ANC وصوت HavyBass قوي، وتأتي مع علبة شحن دائرية، كابل شحن، أطراف سيليكون إضافية، ودليل المستخدم."
-  },
-  {
-    id: 28,
-    cat: "headphones",
-    title: "سماعة رأس لاسلكية Apple AirPods Max مع حافظة حماية وكابل شحن",
-    price: 780,
-    oldPrice: 1150,
-    discount: "خصم 32%",
-    img: "1798874147507.jpg",
-    desc: "سماعة رأس لاسلكية Apple AirPods Max بتصميم محيطي ووسائد أذن مريحة للاستخدام الطويل، وتأتي مع حافظة حماية وكابل شحن."
-  },
-  {
-    id: 29,
-    cat: "headphones",
-    title: "سماعة رأس لاسلكية P47M Cat Ear بإضاءة RGB قابلة للطي",
-    price: 270,
-    img: "1798874155132.jpg",
-    desc: "سماعة رأس بلوتوث P47M بتصميم أذن القطة مع إضاءة RGB ملونة، قابلة للطي لسهولة التخزين ووسائد أذن مريحة للاستخدام اليومي."
-  },
-  {
-    id: 30,
-    cat: "headphones",
-    title: "سماعة رأس لاسلكية P9 برسومات كرتونية متعددة الألوان",
-    price: 340,
-    img: "1798874165128.jpg",
-    desc: "سماعة رأس بلوتوث موديل P9 بتصميم عصري برسومات كرتونية ملونة ووسائد أذن مريحة للاستخدام اليومي والمكالمات، متوفرة بعدة ألوان."
-  },
-  {
-    id: 31,
-    cat: "airpods",
-    title: "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية بتصميم معدني لامع مع علبة شحن وكابل Type-C",
-    price: 625,
-    oldPrice: 825,
-    discount: "خصم 24%",
-    img: "1798874173717.jpg",
-    desc: "سماعة بلوتوث لاسلكية Haino Teko موديل Golden Pro بتصميم AirPods Pro 2 وتشطيب معدني فضي لامع مع علبة شحن وكابل شحن Type-C للاستخدام اليومي والمكالمات."
-  },
       {
-    id: 32,
-    cat: "airpods",
-    title: "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية ذهبية مع علبة شحن وكابل USB-A إلى Type-C",
-    price: 625,
-    oldPrice: 825,
-    discount: "خصم 24%",
-    img: "1798874178882.jpg",
-    desc: "سماعة بلوتوث لاسلكية Haino Teko موديل Golden Pro بتصميم AirPods Pro 2 وتشطيب معدني ذهبي لامع مع علبة شحن وكابل شحن للاستخدام اليومي والمكالمات."
-  }
+        id: 22,
+        cat: "airpods",
+        title: "سماعة AirPods Pro لاسلكية بشاشة تحكم ذكية ANC/ENC",
+        price: 590,
+        oldPrice: 700,
+        discount: "خصم 16%",
+        img: "1798874101145.jpg",
+        desc: "سماعة AirPods Pro لاسلكية تدعم إلغاء الضوضاء ANC/ENC والتحكم باللمس مع علبة شحن بشاشة ملونة للتحكم والموسيقى، وتأتي مع كابل Type-C وقطع سيليكون إضافية."
+      },
+      {
+        id: 23,
+        cat: "airpods",
+        title: "سماعة AirPods Pro 3 لاسلكية مع علبة شحن وكابل",
+        price: 425,
+        oldPrice: 590,
+        discount: "خصم 28%",
+        img: "1798874109555.jpg",
+        desc: "سماعة AirPods Pro 3 لاسلكية بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن."
+      },
+      {
+        id: 24,
+        cat: "airpods",
+        title: "سماعة AirPods Pro 2 لاسلكية سوداء مع علبة شحن وكابل وقطع سيليكون",
+        price: 550,
+        oldPrice: 660,
+        discount: "خصم 17%",
+        img: "1798874121012.jpg",
+        desc: "سماعة AirPods Pro 2 لاسلكية باللون الأسود مع علبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن وأطراف سيليكون إضافية بمقاسات مختلفة."
+      },
+      {
+        id: 25,
+        cat: "airpods",
+        title: "سماعة AirPods Pro 2 لاسلكية ANC بيضاء مع علبة شحن وكابل وقطع سيليكون",
+        price: 425,
+        oldPrice: 590,
+        discount: "خصم 28%",
+        img: "1798874126616.jpg",
+        desc: "سماعة AirPods Pro 2 لاسلكية تدعم إلغاء الضوضاء ANC بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن وأطراف سيليكون إضافية."
+      },
+      {
+        id: 26,
+        cat: "airpods",
+        title: "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل",
+        price: 550,
+        oldPrice: 660,
+        discount: "خصم 17%",
+        img: "1798874134752.jpg",
+        desc: "سماعة AirPods Pro 4 لاسلكية بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن."
+      },
+      {
+        id: 27,
+        cat: "airpods",
+        title: "سماعة oraimo SpaceBuds (STW-48) لاسلكية ANC مع علبة شحن وكابل وقطع سيليكون",
+        price: 1950,
+        oldPrice: 2200,
+        discount: "خصم 11%",
+        img: "1798874142354.jpg",
+        desc: "سماعة بلوتوث لاسلكية oraimo موديل SpaceBuds STW-48 بتقنية إلغاء الضوضاء ANC وصوت HavyBass قوي، وتأتي مع علبة شحن دائرية، كابل شحن، أطراف سيليكون إضافية، ودليل المستخدم."
+      },
+      {
+        id: 28,
+        cat: "headphones",
+        title: "سماعة رأس لاسلكية Apple AirPods Max مع حافظة حماية وكابل شحن",
+        price: 780,
+        oldPrice: 1150,
+        discount: "خصم 32%",
+        img: "1798874147507.jpg",
+        desc: "سماعة رأس لاسلكية Apple AirPods Max بتصميم محيطي ووسائد أذن مريحة للاستخدام الطويل، وتأتي مع حافظة حماية وكابل شحن."
+      },
+      {
+        id: 29,
+        cat: "headphones",
+        title: "سماعة رأس لاسلكية P47M Cat Ear بإضاءة RGB قابلة للطي",
+        price: 270,
+        img: "1798874155132.jpg",
+        desc: "سماعة رأس بلوتوث P47M بتصميم أذن القطة مع إضاءة RGB ملونة، قابلة للطي لسهولة التخزين ووسائد أذن مريحة للاستخدام اليومي."
+      },
+      {
+        id: 30,
+        cat: "headphones",
+        title: "سماعة رأس لاسلكية P9 برسومات كرتونية متعددة الألوان",
+        price: 340,
+        img: "1798874165128.jpg",
+        desc: "سماعة رأس بلوتوث موديل P9 بتصميم عصري برسومات كرتونية ملونة ووسائد أذن مريحة للاستخدام اليومي والمكالمات، متوفرة بعدة ألوان."
+      },
+      {
+        id: 31,
+        cat: "airpods",
+        title: "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية بتصميم معدني لامع مع علبة شحن وكابل Type-C",
+        price: 625,
+        oldPrice: 825,
+        discount: "خصم 24%",
+        img: "1798874173717.jpg",
+        desc: "سماعة بلوتوث لاسلكية Haino Teko موديل Golden Pro بتصميم AirPods Pro 2 وتشطيب معدني فضي لامع مع علبة شحن وكابل شحن Type-C للاستخدام اليومي والمكالمات."
+      },
+      {
+        id: 32,
+        cat: "airpods",
+        title: "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية ذهبية مع علبة شحن وكابل USB-A إلى Type-C",
+        price: 625,
+        oldPrice: 825,
+        discount: "خصم 24%",
+        img: "1798874178882.jpg",
+        desc: "سماعة بلوتوث لاسلكية Haino Teko موديل Golden Pro بتصميم AirPods Pro 2 وتشطيب معدني ذهبي لامع مع علبة شحن وكابل شحن للاستخدام اليومي والمكالمات."
+      }
     ];
 
     const SHIPPING_BY_GOV = {
@@ -1457,14 +1576,13 @@
       { label: "شاحن", terms: ["شاحن", "شواحن", "charger", "pd", "20w", "peter power"] },
       { label: "كابل", terms: ["كابل", "كابلات", "وصلة", "cable", "type-c", "lightning", "powerline"] },
       { label: "سبيكر", terms: ["سبيكر", "صب", "speaker", "rgb", "soda", "i-conx"] },
-      { label: "نوكيا", terms: ["نوكيا", "nokia", "موبايل", "105", "106"] }, 
+      { label: "نوكيا", terms: ["نوكيا", "nokia", "موبايل", "105", "106"] },
       { label: "JOYROOM", terms: ["جوي روم", "joyroom", "مغناطيسي", "magsafe", "20000", "10000"] },
       { label: "START", terms: ["ستارت", "start", "شاحن سيارة", "car charger", "st-a22"] },
       { label: "Earldom", terms: ["ارلدوم", "earldom", "ليثيوم"] },
       { label: "DADU", terms: ["دادو", "dadu", "40000", "كشاف", "dp-076"] },
       { label: "inkax", terms: ["انكاكس", "inkax"] },
       { label: "Sing-e", terms: ["سينج", "sing-e", "boombox", "zqs-l21"] },
-      { label: "Haino Teko", terms: ["هاينو تيكو", "haino teko", "rw-58", "amoled", "1atm"] },
       { label: "oraimo", terms: ["اورايمو", "أورايمو", "oraimo", "spacebuds", "stw-48", "havybass"] },
       { label: "Apple", terms: ["ابل", "أبل", "apple", "airpods", "ايربودز", "اير ماكس", "max"] },
       { label: "Haino Teko", terms: ["هاينو تيكو", "haino teko", "rw-58", "amoled", "1atm", "golden pro"] }
@@ -1608,6 +1726,59 @@
           : `أنت على بُعد ${remaining} ج.م فقط من الشحن المجاني! 🚚`;
     }
 
+    function buildAutoProductSpecs(p) {
+      const catMeta = {
+        chargers: { type: "شاحن", suitableFor: "الموبايل، التابلت، الشغل، والسفر." },
+        cables: { type: "كابل شحن", suitableFor: "الشحن اليومي، نقل البيانات، والسيارة أو المكتب." },
+        powerbanks: { type: "باور بنك", suitableFor: "السفر، الخروجات الطويلة، والطوارئ اليومية." },
+        smartwatches: { type: "ساعة ذكية", suitableFor: "الرياضة، متابعة الإشعارات، والإطلالات اليومية." },
+        airpods: { type: "سماعة ايربودز لاسلكية", suitableFor: "المكالمات، الموسيقى، الجيمينج، والتنقل اليومي." },
+        headphones: { type: "سماعة رأس لاسلكية", suitableFor: "الاستماع الطويل، المذاكرة، السفر، والألعاب." },
+        audio: { type: "هاند فري", suitableFor: "المكالمات، الموسيقى، والاستخدام اليومي العملي." },
+        speakers: { type: "سبيكر بلوتوث", suitableFor: "الخروجات، التجمعات، والمكتب أو المنزل." },
+        phones: { type: "هاتف أساسي", suitableFor: "المكالمات اليومية وكخط احتياطي عملي." },
+        accessories: { type: "إكسسوار موبايل", suitableFor: "الاستخدام اليومي والهدايا." }
+      };
+
+      const meta = catMeta[p.cat] || { type: "إكسسوار إلكتروني", suitableFor: "الاستخدام اليومي." };
+      const rows = Array.isArray(p.specs) && p.specs.length
+        ? p.specs
+        : [
+            ["النوع", meta.type],
+            ["السعر الحالي", `${p.price} ج.م`],
+            ...(p.oldPrice ? [["قبل الخصم", `${p.oldPrice} ج.م`]] : []),
+            ...(p.discount ? [["العرض", p.discount]] : [])
+          ];
+
+      return `
+        <div class="tiko-spec-box">
+          <div class="tiko-spec-card">
+            <div class="tiko-spec-bullet">
+              <span class="tiko-check-badge">✓</span>
+              <span>${p.desc || p.title}</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="tiko-spec-label">مناسب لـ</div>
+            <div class="tiko-suitable-bar">
+              <span class="tiko-check-badge">✓</span>
+              <span>${p.suitableFor || meta.suitableFor}</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="tiko-spec-label">المواصفات</div>
+            <table class="tiko-specs-table">
+              <tbody>
+                ${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function renderCategories() {
       const wrap = document.getElementById("categoriesContainer");
       wrap.innerHTML = CATEGORIES.map(c => `
@@ -1727,7 +1898,9 @@
       const others = PRODUCTS.filter(item => item.cat !== p.cat && item.id !== p.id);
       const related = [...sameCat, ...others].slice(0, 4);
 
+      const modal = document.getElementById("productModal");
       const content = document.getElementById("productModalContent");
+
       content.innerHTML = `
         <div class="sheet-head">
           <strong>تفاصيل المنتج</strong>
@@ -1740,7 +1913,8 @@
           <span class="price-now" style="font-size:21px;">${p.price} ج.م</span>
           ${p.oldPrice ? `<span class="price-old" style="font-size:14px;">${p.oldPrice} ج.م</span>` : ""}
         </div>
-        <p style="color:var(--muted); font-size:14px; line-height:1.65; margin:0 0 14px;">${p.desc}</p>
+
+        ${buildAutoProductSpecs(p)}
 
         <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
           <div class="qty-box">
@@ -1771,8 +1945,21 @@
         </div>
       `;
 
+      // ضمان فتح المنتج دايماً من أعلى الصفحة
+      if (modal) {
+        modal.scrollTop = 0;
+        modal.classList.add("open");
+      }
       content.scrollTop = 0;
-      document.getElementById("productModal").classList.add("open");
+      content.scrollTo({ top: 0, behavior: "auto" });
+      requestAnimationFrame(() => {
+        if (modal) modal.scrollTop = 0;
+        content.scrollTop = 0;
+      });
+      setTimeout(() => {
+        if (modal) modal.scrollTop = 0;
+        content.scrollTop = 0;
+      }, 60);
     }
 
     function adjustModalQty(delta) {
@@ -1867,7 +2054,7 @@
                   <span>${item.qty}</span>
                   <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
                 </div>
-                <button type="button" class="trash-btn" title="حذف" onclick="removeItem(${item.id})">🗑️</button>
+                <button type="button" class="trash-btn" title="حذف" aria-label="حذف المنتج" onclick="removeItem(${item.id})">${TRASH_ICON_SVG}</button>
               </div>
             </div>
           `).join("")}
