@@ -258,6 +258,12 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       padding-bottom: 6px;
+      scroll-behavior: smooth;
+    }
+
+    .cats.is-auto-scrolling {
+      scroll-behavior: auto;
+      scroll-snap-type: none;
     }
 
     .cats::-webkit-scrollbar {
@@ -765,6 +771,98 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+    }
+
+    /* Modal Action Bar & Shake Animation */
+    .tiko-modal-actions {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+
+    .tiko-qty-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid #111111;
+      border-radius: 12px;
+      background: #fff;
+      height: 46px;
+      min-width: 118px;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .tiko-qty-box button {
+      width: 34px;
+      height: 36px;
+      border: 0;
+      background: transparent;
+      color: #111111;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tiko-qty-box span {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #111111;
+    }
+
+    .tiko-btn-add-cart {
+      flex: 1;
+      height: 46px;
+      background: #111111;
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .tiko-btn-add-cart:hover {
+      background: #222222;
+    }
+
+    .tiko-btn-buy-now {
+      width: 100%;
+      height: 46px;
+      background: var(--red);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      touch-action: manipulation;
+      transition: background 0.15s ease;
+    }
+
+    .tiko-btn-buy-now:hover {
+      background: var(--red-dark);
+    }
+
+    @keyframes tikoShake {
+      0%, 100% { transform: translateX(0) scale(1); }
+      20% { transform: translateX(-5px) scale(0.99); }
+      40% { transform: translateX(5px) scale(1.01); }
+      60% { transform: translateX(-4px) scale(0.99); }
+      80% { transform: translateX(4px) scale(1); }
+    }
+
+    .tiko-btn-shake {
+      animation: tikoShake 0.36s ease;
     }
 
     /* Rich Product Description (Vontx-inspired light theme) */
@@ -1882,7 +1980,8 @@
         const matchDeal = !dealsOnly || Boolean(p.discount);
         if (!rawQ) return matchCat && matchDeal;
 
-        const hay = normalizeSearchText(`${p.title} ${p.desc} ${p.cat}`);
+        const catName = CATEGORIES.find(c => c.id === p.cat)?.name || "";
+        const hay = normalizeSearchText(`${p.title} ${p.desc} ${p.cat} ${catName}`);
         const matchSearch = terms.some((t) => t && hay.includes(t));
         return matchDeal && matchSearch;
       });
@@ -1982,17 +2081,17 @@
           ${p.oldPrice ? `<span class="price-old" style="font-size:14px;">${p.oldPrice} ج.م</span>` : ""}
         </div>
 
-        ${buildAutoProductSpecs(p)}
-
-        <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
-          <div class="qty-box">
-            <button type="button" onclick="adjustModalQty(-1)">-</button>
-            <span id="modalQtyVal">${modalQty}</span>
+        <div class="tiko-modal-actions">
+          <button type="button" id="modalAddCartBtn" class="tiko-btn-add-cart" onclick="addModalToCart(false, this)">أضف إلى السلة</button>
+          <div class="tiko-qty-box">
             <button type="button" onclick="adjustModalQty(1)">+</button>
+            <span id="modalQtyVal">${modalQty}</span>
+            <button type="button" onclick="adjustModalQty(-1)">-</button>
           </div>
-          <button type="button" class="btn-primary" style="flex:1;" onclick="addModalToCart(false)">أضف للسلة</button>
         </div>
-        <button type="button" class="btn-outline" onclick="addModalToCart(true)">إتمام الطلب الآن</button>
+        <button type="button" class="tiko-btn-buy-now" onclick="addModalToCart(true)">شراء الآن</button>
+
+        ${buildAutoProductSpecs(p)}
 
         <div style="margin-top:14px;">${getShippingHTML()}</div>
 
@@ -2035,10 +2134,23 @@
       if (el) el.textContent = modalQty;
     }
 
-    function addModalToCart(goToCheckout) {
+    function addModalToCart(goToCheckout, btnEl = null) {
       if (!currentModalProductId) return;
-      closeModal("productModal");
-      addToCart(currentModalProductId, modalQty, true, goToCheckout);
+      const targetBtn = btnEl || document.getElementById("modalAddCartBtn");
+
+      const finish = () => {
+        closeModal("productModal");
+        addToCart(currentModalProductId, modalQty, true, goToCheckout);
+      };
+
+      if (targetBtn && !goToCheckout) {
+        targetBtn.classList.remove("tiko-btn-shake");
+        void targetBtn.offsetWidth;
+        targetBtn.classList.add("tiko-btn-shake");
+        setTimeout(finish, 340);
+      } else {
+        finish();
+      }
     }
 
     function getSavedAccount() {
@@ -2674,6 +2786,80 @@
           if (el) el.textContent = String(safeCount);
         });
       };
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const catsEl = document.getElementById("categoriesContainer");
+      if (!catsEl) return;
+
+      let timer = null;
+      let pauseTimeout = null;
+      let pausedByUser = false;
+
+      function getStepSize() {
+        const card = catsEl.querySelector(".cat-card");
+        const gap = parseFloat(getComputedStyle(catsEl).gap) || 10;
+        return card ? card.offsetWidth + gap : 140;
+      }
+
+      function isAtEndRTL() {
+        const maxScroll = catsEl.scrollWidth - catsEl.clientWidth;
+        if (maxScroll <= 4) return true;
+        return Math.abs(catsEl.scrollLeft) >= maxScroll - 6;
+      }
+
+      function stepCats() {
+        if (pausedByUser || document.hidden) return;
+        if (catsEl.scrollWidth <= catsEl.clientWidth + 4) return;
+
+        if (isAtEndRTL()) {
+          catsEl.classList.add("is-auto-scrolling");
+          catsEl.scrollTo({ left: 0, behavior: "auto" });
+          requestAnimationFrame(() => catsEl.classList.remove("is-auto-scrolling"));
+          return;
+        }
+
+        const step = getStepSize();
+        const dirFactor = document.dir === "rtl" || getComputedStyle(catsEl).direction === "rtl" ? -1 : 1;
+        catsEl.scrollBy({ left: dirFactor * step, behavior: "smooth" });
+      }
+
+      function startAutoCats() {
+        stopAutoCats();
+        timer = setInterval(stepCats, 2400);
+      }
+
+      function stopAutoCats() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function tempPause(ms = 4500) {
+        pausedByUser = true;
+        clearTimeout(pauseTimeout);
+        pauseTimeout = setTimeout(() => {
+          pausedByUser = false;
+        }, ms);
+      }
+
+      catsEl.addEventListener("pointerdown", () => tempPause(6000), { passive: true });
+      catsEl.addEventListener("touchstart", () => tempPause(6000), { passive: true });
+      catsEl.addEventListener("wheel", () => tempPause(4500), { passive: true });
+      catsEl.addEventListener("mouseenter", () => { pausedByUser = true; });
+      catsEl.addEventListener("mouseleave", () => { pausedByUser = false; });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopAutoCats();
+        else startAutoCats();
+      });
+
+      window.addEventListener("load", () => {
+        setTimeout(startAutoCats, 1200);
+      });
     })();
   </script>
 </body>
