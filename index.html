@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="تيكو">
   <link rel="icon" type="image/jpeg" href="./icon-512.png.jpg">
-<link rel="apple-touch-icon" href="./icon-512.png.jpg">
+  <link rel="apple-touch-icon" href="./icon-512.png.jpg">
   <style>
     :root {
       --red: #d91c24;
@@ -23,6 +23,9 @@
       --muted: #68707d;
       --border: #e5e7eb;
       --radius: 16px;
+      --tiko-red: #d91c24;
+      --tiko-dark: #111111;
+      --tiko-border: #ececef;
     }
 
     * {
@@ -38,6 +41,7 @@
       color: var(--text);
       overflow-x: hidden;
       max-width: 100%;
+      padding-bottom: 84px;
     }
 
     button, input, select, textarea {
@@ -45,105 +49,173 @@
       max-width: 100%;
     }
 
-    /* Top Bar */
-    .topbar {
-      background: #111318;
-      color: #fff;
-      text-align: center;
-      font-size: 12px;
-      padding: 7px 12px;
-      line-height: 1.4;
-    }
-
-    /* Header */
-    header {
+    /* New Tiko Header */
+    .tiko-header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      z-index: 900;
+      background: var(--tiko-dark);
+      padding: 10px 12px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .header-row {
-      max-width: 1120px;
-      margin: 0 auto;
+    .tiko-header-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 20px;
-      color: var(--red);
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--red);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    .search-wrap {
-      flex: 1;
-      min-width: 150px;
-    }
-
-    .search-wrap input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: #f3f4f6;
-      outline: none;
-      font-size: 14px;
-    }
-
-    .search-wrap input:focus {
-      background: #fff;
-      border-color: var(--red);
-    }
-
-    .cart-btn {
-      position: relative;
-      z-index: 5;
-      flex-shrink: 0;
-      background: var(--red);
-      color: #fff;
-      border: 0;
-      border-radius: 999px;
-      padding: 10px 15px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
+    .tiko-brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .cart-count {
-      background: #fff;
-      color: var(--red);
+    .tiko-brand img {
+      width: 34px !important;
+      height: 34px !important;
+      max-width: 34px !important;
+      max-height: 34px !important;
+      border-radius: 9px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .tiko-icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tiko-badge,
+    .tiko-nav-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
       border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 12px;
-      font-weight: 900;
+      background: var(--tiko-red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-style: normal;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tiko-search-box {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 44px;
+    }
+
+    .tiko-search-box button {
+      width: 48px;
+      height: 100%;
+      border: 0;
+      background: var(--tiko-red);
+      color: #fff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tiko-search-box input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 0 12px;
+      font-size: 0.95rem;
+      color: #111;
+      background: transparent;
+      min-width: 0;
+    }
+
+    /* Bottom Navigation */
+    .tiko-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 950;
+      height: 66px;
+      background: #fff;
+      border-top: 1px solid var(--tiko-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .tiko-nav-item {
+      border: 0;
+      background: transparent;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .tiko-nav-item.is-active small {
+      color: var(--tiko-red);
+    }
+
+    .tiko-nav-item small {
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .tiko-nav-deals {
+      color: var(--tiko-red);
+      transform: translateY(-12px);
+    }
+
+    .tiko-deals-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--tiko-red);
+      color: #fff;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(217, 28, 36, 0.35);
+      border: 3px solid #fff;
+    }
+
+    .tiko-nav-cart-wrap {
+      position: relative;
+      display: inline-flex;
     }
 
     /* Main Container */
@@ -265,188 +337,188 @@
     }
 
     /* Gaming Hub Modal */
-.gaming-section {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9992;
-  background: rgba(0, 0, 0, 0.65);
-  padding: 16px;
-  overflow-y: auto;
-  align-items: center;
-  justify-content: center;
-}
+    .gaming-section {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9992;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 16px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
 
-.gaming-section.open {
-  display: flex;
-}
+    .gaming-section.open {
+      display: flex;
+    }
 
-.gaming-panel {
-  width: 100%;
-  max-width: 960px;
-  max-height: 88vh;
-  overflow-y: auto;
-  background: linear-gradient(135deg, #111318, #1f2430);
-  border: 1px solid #2b3140;
-  border-radius: 20px;
-  padding: 18px 16px;
-  color: #fff;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-}
+    .gaming-panel {
+      width: 100%;
+      max-width: 960px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #111318, #1f2430);
+      border: 1px solid #2b3140;
+      border-radius: 20px;
+      padding: 18px 16px;
+      color: #fff;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
 
-.gaming-panel-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
+    .gaming-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
 
-.gaming-panel-head h2 {
-  margin: 0;
-  font-size: 18px;
-  color: #fff;
-}
+    .gaming-panel-head h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #fff;
+    }
 
-.gaming-close-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #353c4d;
-  background: #232834;
-  color: #fff;
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
+    .gaming-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #353c4d;
+      background: #232834;
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
 
-.gaming-tabs {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  gap: 8px !important;
-  margin-bottom: 14px !important;
-}
+    .gaming-tabs {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      gap: 8px !important;
+      margin-bottom: 14px !important;
+    }
 
-.gaming-tab-btn {
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
-  padding: 10px 8px !important;
-  border: 1px solid #353c4d;
-  border-radius: 12px;
-  background: #232834;
-  color: #d1d5db;
-  font-weight: 800;
-  font-size: 12px !important;
-  white-space: nowrap !important;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
+    .gaming-tab-btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      padding: 10px 8px !important;
+      border: 1px solid #353c4d;
+      border-radius: 12px;
+      background: #232834;
+      color: #d1d5db;
+      font-weight: 800;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-.gaming-tab-btn.active {
-  background: var(--red, #d91c24);
-  color: #fff;
-  border-color: var(--red, #d91c24);
-  box-shadow: 0 4px 12px rgba(217, 28, 36, 0.35);
-}
+    .gaming-tab-btn.active {
+      background: var(--red, #d91c24);
+      color: #fff;
+      border-color: var(--red, #d91c24);
+      box-shadow: 0 4px 12px rgba(217, 28, 36, 0.35);
+    }
 
-.gaming-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
-}
+    .gaming-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
 
-@media (min-width: 768px) {
-  .gaming-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 12px !important;
-  }
-}
+    @media (min-width: 768px) {
+      .gaming-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+    }
 
-.gaming-card {
-  position: relative;
-  background: #fff;
-  color: #16181d;
-  border: none;
-  border-radius: 16px;
-  padding: 26px 8px 10px !important;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px !important;
-}
+    .gaming-card {
+      position: relative;
+      background: #fff;
+      color: #16181d;
+      border: none;
+      border-radius: 16px;
+      padding: 26px 8px 10px !important;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px !important;
+    }
 
-.gaming-thumb {
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    .gaming-thumb {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.gaming-badge {
-  position: absolute;
-  top: 8px;
-  inset-inline-start: 8px;
-  font-size: 10px;
-  background: #f3f4f6;
-  color: #374151;
-  padding: 2px 7px;
-  border-radius: 99px;
-  line-height: 1.2;
-}
+    .gaming-badge {
+      position: absolute;
+      top: 8px;
+      inset-inline-start: 8px;
+      font-size: 10px;
+      background: #f3f4f6;
+      color: #374151;
+      padding: 2px 7px;
+      border-radius: 99px;
+      line-height: 1.2;
+    }
 
-.gaming-price {
-  font-size: 14px !important;
-  font-weight: 800;
-  color: var(--red, #d91c24);
-}
+    .gaming-price {
+      font-size: 14px !important;
+      font-weight: 800;
+      color: var(--red, #d91c24);
+    }
 
-.gaming-order-btn {
-  width: 100%;
-  background: #16a34a;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  padding: 8px 6px !important;
-  font-size: 12px !important;
-  font-weight: 700;
-  cursor: pointer;
-}
+    .gaming-order-btn {
+      width: 100%;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 6px !important;
+      font-size: 12px !important;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-.gaming-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 16px;
-}
+    .gaming-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
 
-.gaming-modal-box {
-  background: #fff;
-  color: var(--text);
-  width: 100%;
-  max-width: 400px;
-  border-radius: 16px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+    .gaming-modal-box {
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-.gaming-modal-box input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  box-sizing: border-box;
-}
+    .gaming-modal-box input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
 
     /* Shipping Progress */
     .shipping-box {
@@ -844,7 +916,7 @@
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 82px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #111318;
@@ -864,65 +936,66 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
     .overlay.center .sheet,
-#cartModal .sheet {
-  width: 100vw !important;
-  max-width: 100vw !important;
-  height: 100dvh !important;
-  max-height: 100dvh !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
-  padding-bottom: 32px;
-}
+    #cartModal .sheet {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      padding-bottom: 32px;
+    }
 
-.overlay.center,
-#cartModal.overlay {
-  padding: 0 !important;
-  align-items: stretch !important;
-}
+    .overlay.center,
+    #cartModal.overlay {
+      padding: 0 !important;
+      align-items: stretch !important;
+    }
 
-.gaming-section.open {
-  padding: 0 !important;
-  align-items: stretch !important;
-}
+    .gaming-section.open {
+      padding: 0 !important;
+      align-items: stretch !important;
+    }
 
-.gaming-section.open .gaming-panel {
-  width: 100vw !important;
-  max-width: 100vw !important;
-  height: 100dvh !important;
-  max-height: 100dvh !important;
-  border-radius: 0 !important;
-  border: none !important;
-  padding-bottom: 32px;
-}
+    .gaming-section.open .gaming-panel {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      padding-bottom: 32px;
+    }
 
-body.app-view-open {
-  overflow: hidden !important;
-  overscroll-behavior-y: none;
-}
+    body.app-view-open {
+      overflow: hidden !important;
+      overscroll-behavior-y: none;
+    }
   </style>
 </head>
 <body>
- <header class="tiko-header" dir="rtl">
-  <div class="tiko-header-top">
-    <button type="button" class="tiko-icon-btn" id="tikoMenuBtn" aria-label="القائمة">☰</button>
+  <header class="tiko-header" dir="rtl">
+    <div class="tiko-header-top">
+      <button type="button" class="tiko-icon-btn" id="tikoMenuBtn" aria-label="القائمة">☰</button>
 
-    <a href="./" class="tiko-brand" aria-label="متجر تيكو">
-      <img src="./icon-512.png.jpg" alt="تيكو">
-      <span>تيكو</span>
-    </a>
+      <a href="./" class="tiko-brand" aria-label="متجر تيكو">
+        <img src="./icon-512.png.jpg" alt="تيكو" width="34" height="34">
+        <span>تيكو</span>
+      </a>
 
-    <button type="button" class="tiko-icon-btn tiko-cart-btn" id="tikoHeaderCart" aria-label="السلة">
-      🛒
-      <span class="tiko-badge" id="tikoCartCount">0</span>
-    </button>
-  </div>
+      <button type="button" class="tiko-icon-btn tiko-cart-btn" id="tikoHeaderCart" aria-label="السلة">
+        🛒
+        <span class="tiko-badge" id="tikoCartCount">0</span>
+      </button>
+    </div>
 
-  <form class="tiko-search-box" id="tikoSearchForm">
-    <button type="submit" aria-label="بحث">🔍</button>
-    <input type="search" id="tikoSearchInput" placeholder="ابحث عن باور بنك، سماعة، ساعة..." autocomplete="off">
-  </form>
-</header>
+    <form class="tiko-search-box" id="tikoSearchForm">
+      <button type="submit" aria-label="بحث">🔍</button>
+      <input type="search" id="tikoSearchInput" placeholder="ابحث عن باور بنك، سماعة، ساعة..." autocomplete="off">
+    </form>
+  </header>
 
   <main class="container">
     <section class="hero-banner">
@@ -1004,6 +1077,36 @@ body.app-view-open {
   </div>
 
   <div id="toast" class="toast">تمت الإضافة للسلة</div>
+
+  <nav class="tiko-bottom-nav" dir="rtl" aria-label="اختصارات سريعة">
+    <button type="button" class="tiko-nav-item" data-action="search">
+      <span>🔍</span>
+      <small>بحث</small>
+    </button>
+
+    <button type="button" class="tiko-nav-item" data-action="categories">
+      <span>⊞</span>
+      <small>الأقسام</small>
+    </button>
+
+    <button type="button" class="tiko-nav-item tiko-nav-deals" data-action="deals">
+      <span class="tiko-deals-circle">⚡</span>
+      <small>العروض</small>
+    </button>
+
+    <button type="button" class="tiko-nav-item" data-action="cart">
+      <span class="tiko-nav-cart-wrap">
+        🛒
+        <i class="tiko-nav-badge" id="tikoBottomCartCount">0</i>
+      </span>
+      <small>السلة</small>
+    </button>
+
+    <button type="button" class="tiko-nav-item" data-action="account">
+      <span>👤</span>
+      <small>حسابي</small>
+    </button>
+  </nav>
 
   <script>
     // ====== إعدادات متجر تيكو ======
@@ -1190,7 +1293,10 @@ body.app-view-open {
 
     function updateCartBadge() {
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").textContent = totalQty;
+      const topBadge = document.getElementById("tikoCartCount");
+      const bottomBadge = document.getElementById("tikoBottomCartCount");
+      if (topBadge) topBadge.textContent = String(totalQty);
+      if (bottomBadge) bottomBadge.textContent = String(totalQty);
     }
 
     function getSubtotal() {
@@ -1243,13 +1349,14 @@ body.app-view-open {
 
     function resetFilters() {
       activeCat = "all";
-      document.getElementById("searchInput").value = "";
+      const sInput = document.getElementById("tikoSearchInput");
+      if (sInput) sInput.value = "";
       renderCategories();
       renderProducts();
     }
 
     function renderProducts() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const q = (document.getElementById("tikoSearchInput")?.value || "").trim().toLowerCase();
       const filtered = PRODUCTS.filter(p => {
         const matchCat = activeCat === "all" || p.cat === activeCat;
         const matchSearch = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
@@ -1282,27 +1389,6 @@ body.app-view-open {
           </div>
         </article>
       `).join("");
-    }
-
-    function generateWhatsAppMessage(cartItems, customerName, customerPhone, playerId = "") {
-      const hasDigital = cartItems.some((item) => item.isDigital);
-      let message = `مرحباً متجر تيكو، عايز أطلب طلب جديد:\n\n`;
-
-      cartItems.forEach((item, index) => {
-        message += `${index + 1}. *${item.title}*\n`;
-        if (item.color) message += `   - اللون: ${item.color}\n`;
-        message += `   - الكمية: ${item.qty}\n`;
-        message += `   - السعر: ${item.price} ج\n`;
-      });
-
-      if (hasDigital || playerId) {
-        message += `\n🎮 *بيانات شحن الألعاب:*\n`;
-        if (playerId) message += `   - ID الحساب: ${playerId}\n`;
-        message += `   - الدفع: أونلاين فقط (بدون توصيل)\n`;
-      }
-
-      message += `\n👤 *الاسم:* ${customerName}\n📞 *التليفون:* ${customerPhone}`;
-      return `https://wa.me/201121492947?text=${encodeURIComponent(message)}`;
     }
 
     function addToCart(productId, qty = 1, openDrawer = false, goToCheckout = false) {
@@ -1600,7 +1686,6 @@ body.app-view-open {
       if (e.target.id === id) closeModal(id);
     }
 
-    // التشغيل المبدئي
     closeModal("cartModal");
     closeModal("productModal");
     renderCategories();
@@ -1783,96 +1868,157 @@ body.app-view-open {
       });
     }
   </script>
+
   <script>
-  (function () {
-    let pushedAppState = false;
-    let handlingPopState = false;
+    (function () {
+      let pushedAppState = false;
+      let handlingPopState = false;
 
-    function isAnyFullViewOpen() {
-      return Boolean(
-        document.getElementById("productModal")?.classList.contains("open") ||
-        document.getElementById("cartModal")?.classList.contains("open") ||
-        document.getElementById("gamingSection")?.classList.contains("open") ||
-        (document.getElementById("gamingModal")?.style.display === "flex")
-      );
-    }
-
-    function syncBodyLock() {
-      const open = isAnyFullViewOpen();
-      document.body.classList.toggle("app-view-open", open);
-      if (open && !pushedAppState) {
-        history.pushState({ tikoView: true }, "", location.href);
-        pushedAppState = true;
+      function isAnyFullViewOpen() {
+        return Boolean(
+          document.getElementById("productModal")?.classList.contains("open") ||
+          document.getElementById("cartModal")?.classList.contains("open") ||
+          document.getElementById("gamingSection")?.classList.contains("open") ||
+          (document.getElementById("gamingModal")?.style.display === "flex")
+        );
       }
-    }
 
-    function closeAllViewsFromBack() {
-      handlingPopState = true;
-      pushedAppState = false;
-      if (typeof closeGamingModal === "function") closeGamingModal();
-      if (typeof closeGamingHub === "function") closeGamingHub();
-      if (typeof closeModal === "function") {
-        closeModal("productModal");
-        closeModal("cartModal");
+      function syncBodyLock() {
+        const open = isAnyFullViewOpen();
+        document.body.classList.toggle("app-view-open", open);
+        if (open && !pushedAppState) {
+          history.pushState({ tikoView: true }, "", location.href);
+          pushedAppState = true;
+        }
       }
-      syncBodyLock();
-      handlingPopState = false;
-    }
 
-    const origOpenProduct = window.openProduct;
-    if (typeof origOpenProduct === "function") {
-      window.openProduct = function (id) {
-        origOpenProduct(id);
-        syncBodyLock();
-      };
-    }
-
-    const origOpenCart = window.openCart;
-    if (typeof origOpenCart === "function") {
-      window.openCart = function (goToCheckout) {
-        origOpenCart(goToCheckout);
-        syncBodyLock();
-      };
-    }
-
-    const origOpenGamingHub = window.openGamingHub;
-    if (typeof origOpenGamingHub === "function") {
-      window.openGamingHub = function () {
-        origOpenGamingHub();
-        syncBodyLock();
-      };
-    }
-
-    const origCloseModal = window.closeModal;
-    if (typeof origCloseModal === "function") {
-      window.closeModal = function (id) {
-        origCloseModal(id);
-        if (!handlingPopState && pushedAppState && !isAnyFullViewOpen()) {
-          pushedAppState = false;
-          history.back();
+      function closeAllViewsFromBack() {
+        handlingPopState = true;
+        pushedAppState = false;
+        if (typeof closeGamingModal === "function") closeGamingModal();
+        if (typeof closeGamingHub === "function") closeGamingHub();
+        if (typeof closeModal === "function") {
+          closeModal("productModal");
+          closeModal("cartModal");
         }
         syncBodyLock();
-      };
-    }
-
-    const origCloseGamingHub = window.closeGamingHub;
-    if (typeof origCloseGamingHub === "function") {
-      window.closeGamingHub = function () {
-        origCloseGamingHub();
-        if (!handlingPopState && pushedAppState && !isAnyFullViewOpen()) {
-          pushedAppState = false;
-          history.back();
-        }
-        syncBodyLock();
-      };
-    }
-
-    window.addEventListener("popstate", () => {
-      if (isAnyFullViewOpen()) {
-        closeAllViewsFromBack();
+        handlingPopState = false;
       }
-    });
-  })();
-</script>
+
+      const origOpenProduct = window.openProduct;
+      if (typeof origOpenProduct === "function") {
+        window.openProduct = function (id) {
+          origOpenProduct(id);
+          syncBodyLock();
+        };
+      }
+
+      const origOpenCart = window.openCart;
+      if (typeof origOpenCart === "function") {
+        window.openCart = function (goToCheckout) {
+          origOpenCart(goToCheckout);
+          syncBodyLock();
+        };
+      }
+
+      const origOpenGamingHub = window.openGamingHub;
+      if (typeof origOpenGamingHub === "function") {
+        window.openGamingHub = function () {
+          origOpenGamingHub();
+          syncBodyLock();
+        };
+      }
+
+      const origCloseModal = window.closeModal;
+      if (typeof origCloseModal === "function") {
+        window.closeModal = function (id) {
+          origCloseModal(id);
+          if (!handlingPopState && pushedAppState && !isAnyFullViewOpen()) {
+            pushedAppState = false;
+            history.back();
+          }
+          syncBodyLock();
+        };
+      }
+
+      const origCloseGamingHub = window.closeGamingHub;
+      if (typeof origCloseGamingHub === "function") {
+        window.closeGamingHub = function () {
+          origCloseGamingHub();
+          if (!handlingPopState && pushedAppState && !isAnyFullViewOpen()) {
+            pushedAppState = false;
+            history.back();
+          }
+          syncBodyLock();
+        };
+      }
+
+      window.addEventListener("popstate", () => {
+        if (isAnyFullViewOpen()) {
+          closeAllViewsFromBack();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const input = document.getElementById("tikoSearchInput");
+      const form = document.getElementById("tikoSearchForm");
+      const menuBtn = document.getElementById("tikoMenuBtn");
+      const headerCartBtn = document.getElementById("tikoHeaderCart");
+
+      function runSearch() {
+        if (typeof renderProducts === "function") renderProducts();
+        document.getElementById("productsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runSearch();
+      });
+
+      input?.addEventListener("input", () => {
+        if (typeof renderProducts === "function") renderProducts();
+      });
+
+      menuBtn?.addEventListener("click", () => {
+        document.getElementById("categoriesContainer")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      headerCartBtn?.addEventListener("click", () => {
+        if (typeof openCart === "function") openCart(false);
+      });
+
+      document.querySelectorAll(".tiko-nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.action;
+          document.querySelectorAll(".tiko-nav-item").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+
+          if (action === "search") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            setTimeout(() => input?.focus(), 250);
+          } else if (action === "categories") {
+            document.getElementById("categoriesContainer")?.scrollIntoView({ behavior: "smooth" });
+          } else if (action === "deals") {
+            if (typeof openGamingHub === "function") openGamingHub();
+          } else if (action === "cart") {
+            if (typeof openCart === "function") openCart(false);
+          } else if (action === "account") {
+            window.open("https://wa.me/201121492947", "_blank", "noopener");
+          }
+        });
+      });
+
+      window.syncTikoCartBadge = function (count) {
+        const safeCount = Number(count) || 0;
+        ["tikoCartCount", "tikoBottomCartCount"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(safeCount);
+        });
+      };
+    })();
+  </script>
 </body>
 </html>
