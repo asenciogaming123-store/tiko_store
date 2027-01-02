@@ -556,6 +556,8 @@
       justify-content: space-between;
       align-items: center;
       margin: 16px 0 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .section-head h2 {
@@ -839,7 +841,7 @@
       flex-shrink: 0;
     }
 
-    /* Checkout Form */
+    /* Checkout & Account Form */
     .field {
       margin-bottom: 12px;
     }
@@ -1076,6 +1078,11 @@
     <div class="sheet" id="cartModalContent"></div>
   </div>
 
+  <!-- Account Modal -->
+  <div class="overlay center" id="accountModal" onclick="closeOnBackdrop(event, 'accountModal')">
+    <div class="sheet" id="accountModalContent"></div>
+  </div>
+
   <div id="toast" class="toast">تمت الإضافة للسلة</div>
 
   <nav class="tiko-bottom-nav" dir="rtl" aria-label="اختصارات سريعة">
@@ -1258,6 +1265,7 @@
     };
 
     let activeCat = "all";
+    let dealsOnly = false;
     let checkoutView = false;
     let currentModalProductId = null;
     let modalQty = 1;
@@ -1343,12 +1351,14 @@
 
     function selectCategory(catId) {
       activeCat = catId;
+      dealsOnly = false;
       renderCategories();
       renderProducts();
     }
 
     function resetFilters() {
       activeCat = "all";
+      dealsOnly = false;
       const sInput = document.getElementById("tikoSearchInput");
       if (sInput) sInput.value = "";
       renderCategories();
@@ -1359,17 +1369,20 @@
       const q = (document.getElementById("tikoSearchInput")?.value || "").trim().toLowerCase();
       const filtered = PRODUCTS.filter(p => {
         const matchCat = activeCat === "all" || p.cat === activeCat;
+        const matchDeal = !dealsOnly || Boolean(p.discount);
         const matchSearch = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
-        return matchCat && matchSearch;
+        return matchCat && matchDeal && matchSearch;
       });
 
       const catObj = CATEGORIES.find(c => c.id === activeCat);
-      document.getElementById("productsHeading").textContent = catObj ? catObj.name : "المنتجات";
+      document.getElementById("productsHeading").textContent = dealsOnly
+        ? "العروض والخصومات"
+        : (catObj ? catObj.name : "المنتجات");
       document.getElementById("productsCount").textContent = `${filtered.length} منتج`;
 
       const grid = document.getElementById("productsGrid");
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; color:var(--muted); padding:28px 0;">لا توجد منتجات مطابقة لبحثك.</p>`;
+        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; color:var(--muted); padding:28px 0;">${dealsOnly ? "لا توجد عروض متاحة حالياً." : "لا توجد منتجات مطابقة لبحثك."}</p>`;
         return;
       }
 
@@ -1487,14 +1500,40 @@
       addToCart(currentModalProductId, modalQty, true, goToCheckout);
     }
 
+    function getSavedAccount() {
+      try {
+        return JSON.parse(localStorage.getItem("tiko_user_account") || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function fillCheckoutFromAccount() {
+      const acc = getSavedAccount();
+      if (!acc) return;
+      const nameEl = document.getElementById("custName");
+      const phoneEl = document.getElementById("custPhone");
+      const govEl = document.getElementById("custGov");
+      const areaEl = document.getElementById("custArea");
+      if (nameEl && !nameEl.value && acc.name) nameEl.value = acc.name;
+      if (phoneEl && !phoneEl.value && acc.phone) phoneEl.value = acc.phone;
+      if (govEl && acc.gov && SHIPPING_BY_GOV[acc.gov]) {
+        govEl.value = acc.gov;
+        if (typeof updateCheckoutTotal === "function") updateCheckoutTotal();
+      }
+      if (areaEl && !areaEl.value && acc.area) areaEl.value = acc.area;
+    }
+
     function openCart(goToCheckout = false) {
       try {
         closeModal("productModal");
+        closeModal("accountModal");
         if (!Array.isArray(cart)) cart = [];
         checkoutView = Boolean(goToCheckout);
         renderCartModal();
         const modal = document.getElementById("cartModal");
         if (modal) modal.classList.add("open");
+        setTimeout(fillCheckoutFromAccount, 40);
       } catch (err) {
         localStorage.removeItem("tiko_cart");
         cart = [];
@@ -1549,7 +1588,7 @@
             <div class="summary-row"><span>إجمالي المنتجات</span><strong>${subtotal} ج.م</strong></div>
             <div class="summary-row"><span>الشحن التقديري</span><span>${shipping === 0 ? "مجاني" : shipping + " ج.م"}</span></div>
           </div>
-          <button type="button" class="btn-primary" onclick="checkoutView = true; renderCartModal();">إتمام الشراء</button>
+          <button type="button" class="btn-primary" onclick="checkoutView = true; renderCartModal(); setTimeout(fillCheckoutFromAccount, 30);">إتمام الشراء</button>
         `;
         wrap.scrollTop = 0;
         return;
@@ -1678,6 +1717,87 @@
       window.open(url, "_blank");
     }
 
+    function openAccountModal() {
+      closeModal("cartModal");
+      closeModal("productModal");
+      const acc = getSavedAccount();
+      const modal = document.getElementById("accountModal");
+      const box = document.getElementById("accountModalContent");
+      if (!modal || !box) return;
+
+      const govOptions = Object.keys(SHIPPING_BY_GOV)
+        .map(g => `<option value="${g}" ${acc?.gov === g ? "selected" : ""}>${g}</option>`)
+        .join("");
+
+      box.innerHTML = `
+        <div class="sheet-head">
+          <strong>${acc ? "حسابي في تيكو" : "تسجيل الدخول / إنشاء حساب"}</strong>
+          <button type="button" class="close-btn" onclick="closeModal('accountModal')">×</button>
+        </div>
+
+        <div class="field">
+          <label>الاسم بالكامل *</label>
+          <input id="accName" type="text" placeholder="مثال: عبد الرحمن" value="${acc?.name || ""}" />
+        </div>
+        <div class="field">
+          <label>رقم التليفون أو البريد الإلكتروني *</label>
+          <input id="accContact" type="text" placeholder="01xxxxxxxxx أو name@example.com" value="${acc?.contact || ""}" />
+        </div>
+        <div class="field">
+          <label>المحافظة الافتراضية</label>
+          <select id="accGov">${govOptions}</select>
+        </div>
+        <div class="field">
+          <label>العنوان الافتراضي</label>
+          <input id="accArea" type="text" placeholder="مثال: حدائق أكتوبر..." value="${acc?.area || ""}" />
+        </div>
+
+        <button type="button" class="btn-primary" id="saveAccountBtn">حفظ بيانات الحساب</button>
+        ${acc ? `<button type="button" class="btn-outline" id="logoutAccountBtn" style="margin-top:8px;">تسجيل الخروج</button>` : ""}
+
+        <div class="wallet-note" style="margin-top:12px;">
+          يتم حفظ بياناتك على جهازك الحالي لتعبئة بيانات الطلب تلقائياً. للتواصل المباشر:
+          <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">واتساب تيكو</a>
+        </div>
+      `;
+
+      document.getElementById("saveAccountBtn")?.addEventListener("click", () => {
+        const name = (document.getElementById("accName")?.value || "").trim();
+        const contact = (document.getElementById("accContact")?.value || "").trim();
+        const gov = document.getElementById("accGov")?.value || "القاهرة";
+        const area = (document.getElementById("accArea")?.value || "").trim();
+
+        const cleanContactPhone = contact.replace(/\D/g, "");
+        const isPhone = /^01[0125]\d{8}$/.test(cleanContactPhone);
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+
+        if (!name || (!isPhone && !isEmail)) {
+          alert("اكتب الاسم ورقم موبايل مصري صحيح أو بريد إلكتروني صحيح.");
+          return;
+        }
+
+        const payload = {
+          name,
+          contact,
+          phone: isPhone ? cleanContactPhone : "",
+          email: isEmail ? contact : "",
+          gov,
+          area
+        };
+        localStorage.setItem("tiko_user_account", JSON.stringify(payload));
+        showToast("تم حفظ بيانات حسابك");
+        closeModal("accountModal");
+      });
+
+      document.getElementById("logoutAccountBtn")?.addEventListener("click", () => {
+        localStorage.removeItem("tiko_user_account");
+        showToast("تم تسجيل الخروج");
+        closeModal("accountModal");
+      });
+
+      modal.classList.add("open");
+    }
+
     function closeModal(id) {
       document.getElementById(id)?.classList.remove("open");
     }
@@ -1688,6 +1808,7 @@
 
     closeModal("cartModal");
     closeModal("productModal");
+    closeModal("accountModal");
     renderCategories();
     renderProducts();
     updateCartBadge();
@@ -1878,6 +1999,7 @@
         return Boolean(
           document.getElementById("productModal")?.classList.contains("open") ||
           document.getElementById("cartModal")?.classList.contains("open") ||
+          document.getElementById("accountModal")?.classList.contains("open") ||
           document.getElementById("gamingSection")?.classList.contains("open") ||
           (document.getElementById("gamingModal")?.style.display === "flex")
         );
@@ -1900,6 +2022,7 @@
         if (typeof closeModal === "function") {
           closeModal("productModal");
           closeModal("cartModal");
+          closeModal("accountModal");
         }
         syncBodyLock();
         handlingPopState = false;
@@ -1917,6 +2040,14 @@
       if (typeof origOpenCart === "function") {
         window.openCart = function (goToCheckout) {
           origOpenCart(goToCheckout);
+          syncBodyLock();
+        };
+      }
+
+      const origOpenAccountModal = window.openAccountModal;
+      if (typeof origOpenAccountModal === "function") {
+        window.openAccountModal = function () {
+          origOpenAccountModal();
           syncBodyLock();
         };
       }
@@ -1969,6 +2100,7 @@
       const headerCartBtn = document.getElementById("tikoHeaderCart");
 
       function runSearch() {
+        dealsOnly = false;
         if (typeof renderProducts === "function") renderProducts();
         document.getElementById("productsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -1997,16 +2129,22 @@
           btn.classList.add("is-active");
 
           if (action === "search") {
+            dealsOnly = false;
+            renderProducts();
             window.scrollTo({ top: 0, behavior: "smooth" });
             setTimeout(() => input?.focus(), 250);
           } else if (action === "categories") {
+            dealsOnly = false;
+            renderProducts();
             document.getElementById("categoriesContainer")?.scrollIntoView({ behavior: "smooth" });
           } else if (action === "deals") {
-            if (typeof openGamingHub === "function") openGamingHub();
+            dealsOnly = true;
+            renderProducts();
+            document.querySelector(".section-head")?.scrollIntoView({ behavior: "smooth", block: "start" });
           } else if (action === "cart") {
             if (typeof openCart === "function") openCart(false);
           } else if (action === "account") {
-            window.open("https://wa.me/201121492947", "_blank", "noopener");
+            if (typeof openAccountModal === "function") openAccountModal();
           }
         });
       });
