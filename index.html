@@ -49,7 +49,7 @@
       max-width: 100%;
     }
 
-    /* New Tiko Header */
+    /* Header */
     .tiko-header {
       position: sticky;
       top: 0;
@@ -82,8 +82,6 @@
     .tiko-brand img {
       width: 34px !important;
       height: 34px !important;
-      max-width: 34px !important;
-      max-height: 34px !important;
       border-radius: 9px;
       object-fit: cover;
       display: block;
@@ -220,45 +218,55 @@
       justify-content: center;
     }
 
-    /* Main Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px;
     }
 
-    /* Hero Banner & Categories */
+    /* Compact Categories Strip */
     .hero-banner {
       background: linear-gradient(135deg, var(--red), #9f1219);
       color: #fff;
-      border-radius: 20px;
-      padding: 18px 14px;
-      margin-bottom: 14px;
+      border-radius: 16px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .hero-banner h1 {
-      margin: 0 0 6px;
-      font-size: 21px;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
     }
 
     .hero-banner p {
-      margin: 0 0 14px;
-      opacity: 0.92;
-      font-size: 13px;
+      margin: 0;
+      opacity: 0.9;
+      font-size: 11px;
+      white-space: nowrap;
     }
 
     .cats {
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
-      gap: 10px;
+      gap: 7px;
       overflow-x: auto;
       overflow-y: hidden;
-      scroll-snap-type: x mandatory;
+      scroll-snap-type: x proximity;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding-bottom: 6px;
+      padding-bottom: 2px;
       scroll-behavior: smooth;
+      overscroll-behavior-x: contain;
     }
 
     .cats.is-auto-scrolling {
@@ -266,55 +274,48 @@
       scroll-snap-type: none;
     }
 
-    .cats::-webkit-scrollbar {
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      .cats {
-        gap: 12px;
-      }
-    }
+    .cats::-webkit-scrollbar { display: none; }
 
     .cat-card {
-      flex: 0 0 130px;
+      flex: 0 0 82px;
       scroll-snap-align: start;
       background: #fff;
       color: var(--text);
-      border-radius: 16px;
-      padding: 12px 8px;
+      border-radius: 12px;
+      padding: 7px 5px;
       text-align: center;
       cursor: pointer;
-      border: 2px solid transparent;
+      border: 1.5px solid transparent;
       min-width: 0;
       transition: transform 0.15s;
     }
 
     .cat-card.active {
       border-color: #111318;
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .cat-circle {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 8px;
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 4px;
       border-radius: 50%;
       background: #fdecec;
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: 15px;
     }
 
     .cat-title {
-      font-size: 13px;
+      font-size: 10.5px;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Gaming Launch Button */
-    .gaming-launch-wrap {
-      margin: 0 0 14px;
-    }
+    .gaming-launch-wrap { margin: 0 0 10px; }
 
     .gaming-launch-btn {
       width: 100%;
@@ -322,230 +323,40 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 14px 18px;
-      border-radius: 16px;
+      padding: 11px 14px;
+      border-radius: 14px;
       border: 1px solid #2b3140;
       background: linear-gradient(135deg, #111318, #232834);
       color: #fff;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-      transition: transform 0.15s ease;
-    }
-
-    .gaming-launch-btn:active {
-      transform: scale(0.99);
     }
 
     .gaming-launch-btn small {
       color: #fca5a5;
       font-weight: 700;
-      font-size: 12px;
-    }
-
-    /* Gaming Hub Modal */
-    .gaming-section {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9992;
-      background: rgba(0, 0, 0, 0.65);
-      padding: 16px;
-      overflow-y: auto;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gaming-section.open {
-      display: flex;
-    }
-
-    .gaming-panel {
-      width: 100%;
-      max-width: 960px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: linear-gradient(135deg, #111318, #1f2430);
-      border: 1px solid #2b3140;
-      border-radius: 20px;
-      padding: 18px 16px;
-      color: #fff;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .gaming-panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .gaming-panel-head h2 {
-      margin: 0;
-      font-size: 18px;
-      color: #fff;
-    }
-
-    .gaming-close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid #353c4d;
-      background: #232834;
-      color: #fff;
-      font-size: 22px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .gaming-tabs {
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: nowrap !important;
-      gap: 8px !important;
-      margin-bottom: 14px !important;
-    }
-
-    .gaming-tab-btn {
-      flex: 1 1 0 !important;
-      min-width: 0 !important;
-      padding: 10px 8px !important;
-      border: 1px solid #353c4d;
-      border-radius: 12px;
-      background: #232834;
-      color: #d1d5db;
-      font-weight: 800;
-      font-size: 12px !important;
-      white-space: nowrap !important;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .gaming-tab-btn.active {
-      background: var(--red, #d91c24);
-      color: #fff;
-      border-color: var(--red, #d91c24);
-      box-shadow: 0 4px 12px rgba(217, 28, 36, 0.35);
-    }
-
-    .gaming-grid {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 10px !important;
-    }
-
-    @media (min-width: 768px) {
-      .gaming-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-      }
-    }
-
-    .gaming-card {
-      position: relative;
-      background: #fff;
-      color: #16181d;
-      border: none;
-      border-radius: 16px;
-      padding: 26px 8px 10px !important;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px !important;
-    }
-
-    .gaming-thumb {
-      width: 52px;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gaming-badge {
-      position: absolute;
-      top: 8px;
-      inset-inline-start: 8px;
-      font-size: 10px;
-      background: #f3f4f6;
-      color: #374151;
-      padding: 2px 7px;
-      border-radius: 99px;
-      line-height: 1.2;
-    }
-
-    .gaming-price {
-      font-size: 14px !important;
-      font-weight: 800;
-      color: var(--red, #d91c24);
-    }
-
-    .gaming-order-btn {
-      width: 100%;
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 6px !important;
-      font-size: 12px !important;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .gaming-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 16px;
-    }
-
-    .gaming-modal-box {
-      background: #fff;
-      color: var(--text);
-      width: 100%;
-      max-width: 400px;
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .gaming-modal-box input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      box-sizing: border-box;
+      font-size: 11px;
     }
 
     /* Shipping Progress */
     .shipping-box {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
     }
 
     .shipping-text {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       text-align: center;
     }
 
     .progress-track {
-      height: 8px;
+      height: 6px;
       background: #eceff3;
       border-radius: 999px;
       overflow: hidden;
@@ -558,20 +369,153 @@
       transition: width 0.25s ease;
     }
 
+    /* Home Category Shelves (Top Showcase, Auto-scrolling Left) */
+    .home-shelves {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .home-shelf {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 10px 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .home-shelf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .home-shelf-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .home-shelf-title::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 4px;
+      background: var(--red);
+      display: inline-block;
+    }
+
+    .home-shelf-more {
+      border: 0;
+      background: #fef2f2;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .home-shelf-track {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 9px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+      padding-bottom: 2px;
+      scroll-behavior: smooth;
+    }
+
+    .home-shelf-track.is-auto-scrolling {
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+    }
+
+    .home-shelf-track::-webkit-scrollbar { display: none; }
+
+    .home-shelf-card {
+      flex: 0 0 138px;
+      scroll-snap-align: start;
+      background: #fafafa;
+      border: 1px solid #eceef2;
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .home-shelf-img {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #f3f4f6;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .home-shelf-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .home-shelf-body {
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      background: #fff;
+    }
+
+    .home-shelf-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .home-shelf-price {
+      color: var(--red);
+      font-weight: 900;
+      font-size: 12.5px;
+      margin-top: auto;
+    }
+
     /* Section Header */
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 16px 0 12px;
+      margin: 14px 0 10px;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .section-head h2 {
-      margin: 0;
-      font-size: 18px;
-    }
+    .section-head h2 { margin: 0; font-size: 17px; }
 
     /* Products Grid */
     .grid {
@@ -581,10 +525,7 @@
     }
 
     @media (min-width: 768px) {
-      .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-      }
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     }
 
     .card {
@@ -605,12 +546,7 @@
       overflow: hidden;
     }
 
-    .card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .badge-discount {
       position: absolute;
@@ -618,21 +554,13 @@
       right: 8px;
       background: var(--red);
       color: #fff;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
-    .card-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      min-width: 0;
-    }
-
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
     .card-title {
       font-size: 13px;
       font-weight: 700;
@@ -644,43 +572,24 @@
       overflow: hidden;
     }
 
-    .prices {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: auto;
-      flex-wrap: wrap;
-    }
+    .prices { display: flex; align-items: center; gap: 6px; margin-top: auto; flex-wrap: wrap; }
+    .price-now { color: var(--red); font-weight: 900; font-size: 15px; }
+    .price-old { color: var(--muted); text-decoration: line-through; font-size: 12px; }
 
-    .price-now {
-      color: var(--red);
-      font-weight: 900;
-      font-size: 15px;
-    }
-
-    .price-old {
-      color: var(--muted);
-      text-decoration: line-through;
-      font-size: 12px;
-    }
-
-    /* Buttons */
     .btn-primary {
       width: 100%;
       background: var(--red);
       color: #fff;
       border: 0;
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       touch-action: manipulation;
     }
 
-    .btn-primary:hover {
-      background: var(--red-dark);
-    }
+    .btn-primary:hover { background: var(--red-dark); }
 
     .btn-outline {
       width: 100%;
@@ -695,7 +604,51 @@
       touch-action: manipulation;
     }
 
-    /* Modals & Cart Drawer */
+    /* Gaming Hub */
+    .gaming-section {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9992;
+      background: rgba(0, 0, 0, 0.65);
+      overflow-y: auto;
+    }
+    .gaming-section.open { display: flex; align-items: stretch; }
+    .gaming-panel {
+      width: 100vw;
+      height: 100dvh;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #111318, #1f2430);
+      padding: 18px 16px 32px;
+      color: #fff;
+    }
+    .gaming-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .gaming-panel-head h2 { margin: 0; font-size: 18px; color: #fff; }
+    .gaming-close-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid #353c4d;
+      background: #232834; color: #fff; font-size: 22px; cursor: pointer; display: grid; place-items: center;
+    }
+    .gaming-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .gaming-tab-btn {
+      flex: 1; padding: 10px 8px; border: 1px solid #353c4d; border-radius: 12px;
+      background: #232834; color: #d1d5db; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .gaming-tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+    .gaming-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 768px) { .gaming-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+    .gaming-card {
+      position: relative; background: #fff; color: #16181d; border-radius: 16px;
+      padding: 26px 8px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .gaming-thumb { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+    .gaming-badge { position: absolute; top: 8px; inset-inline-start: 8px; font-size: 10px; background: #f3f4f6; color: #374151; padding: 2px 7px; border-radius: 99px; }
+    .gaming-price { font-size: 14px; font-weight: 800; color: var(--red); }
+    .gaming-order-btn { width: 100%; background: #16a34a; color: #fff; border: 0; border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .gaming-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+    .gaming-modal-box { background: #fff; color: var(--text); width: 100%; max-width: 400px; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .gaming-modal-box input { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; }
+
+    /* Modals & Cart */
     .overlay {
       position: fixed;
       inset: 0;
@@ -703,156 +656,52 @@
       z-index: 9990;
       display: none;
       justify-content: center;
-      align-items: flex-end;
+      align-items: stretch;
+      overflow-x: hidden !important;
+      overscroll-behavior-x: contain;
     }
-
-    .overlay.open {
-      display: flex !important;
-    }
-
-    @media (min-width: 768px) {
-      .overlay.center {
-        align-items: center;
-        padding: 20px;
-      }
-      #cartModal.overlay {
-        justify-content: flex-start;
-        align-items: stretch;
-      }
-      #cartModal .sheet {
-        max-width: 440px;
-        max-height: 100vh;
-        height: 100vh;
-        border-radius: 0;
-      }
-    }
-
+    .overlay.open { display: flex !important; }
     .sheet {
       position: relative;
       z-index: 9995;
-      width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
       overflow-y: auto;
+      overflow-x: hidden !important;
+      overscroll-behavior-x: contain;
       background: #fff;
-      border-radius: 22px 22px 0 0;
-      padding: 16px;
+      padding: 16px 16px 32px;
       min-width: 0;
     }
-
-    @media (min-width: 768px) {
-      .overlay.center .sheet {
-        border-radius: 22px;
-      }
-    }
-
     .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      position: sticky;
-      top: -16px;
-      background: #fff;
-      padding-top: 4px;
-      z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+      position: sticky; top: -16px; background: #fff; padding-top: 4px; z-index: 2;
     }
-
     .close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center;
     }
 
-    /* Modal Action Bar & Shake Animation */
-    .tiko-modal-actions {
-      display: flex;
-      gap: 10px;
-      align-items: stretch;
-      margin-bottom: 10px;
-    }
-
+    /* Action Bar & Shake */
+    .tiko-modal-actions { display: flex; gap: 10px; align-items: stretch; margin-bottom: 10px; }
     .tiko-qty-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1.5px solid #111111;
-      border-radius: 12px;
-      background: #fff;
-      height: 46px;
-      min-width: 118px;
-      padding: 0 4px;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: space-between;
+      border: 1.5px solid #111111; border-radius: 12px; background: #fff;
+      height: 46px; min-width: 118px; padding: 0 4px; flex-shrink: 0;
     }
-
-    .tiko-qty-box button {
-      width: 34px;
-      height: 36px;
-      border: 0;
-      background: transparent;
-      color: #111111;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tiko-qty-box span {
-      min-width: 28px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #111111;
-    }
-
+    .tiko-qty-box button { width: 34px; height: 36px; border: 0; background: transparent; color: #111111; font-size: 20px; font-weight: 700; cursor: pointer; }
+    .tiko-qty-box span { min-width: 28px; text-align: center; font-weight: 800; font-size: 15px; color: #111111; }
     .tiko-btn-add-cart {
-      flex: 1;
-      height: 46px;
-      background: #111111;
-      color: #fff;
-      border: 0;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      touch-action: manipulation;
-      will-change: transform;
+      flex: 1; height: 46px; background: #111111; color: #fff; border: 0; border-radius: 12px;
+      font-weight: 800; font-size: 15px; cursor: pointer; touch-action: manipulation; will-change: transform;
     }
-
-    .tiko-btn-add-cart:hover {
-      background: #222222;
-    }
-
     .tiko-btn-buy-now {
-      width: 100%;
-      height: 46px;
-      background: var(--red);
-      color: #fff;
-      border: 0;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      margin-bottom: 14px;
-      touch-action: manipulation;
-      transition: background 0.15s ease;
+      width: 100%; height: 46px; background: var(--red); color: #fff; border: 0; border-radius: 12px;
+      font-weight: 800; font-size: 15px; cursor: pointer; margin-bottom: 14px;
     }
-
-    .tiko-btn-buy-now:hover {
-      background: var(--red-dark);
-    }
-
     @keyframes tikoShake {
       0%   { transform: translate3d(0, 0, 0) scale(1); }
       15%  { transform: translate3d(-9px, 0, 0) rotate(-1.5deg) scale(0.98); }
@@ -863,435 +712,78 @@
       90%  { transform: translate3d(4px, 0, 0) rotate(0.4deg); }
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
-
     .tiko-btn-shake {
       animation: tikoShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
       background: #262626 !important;
       box-shadow: 0 0 0 3px rgba(217, 28, 36, 0.28);
     }
 
-    /* Rich Product Description (Vontx-inspired light theme) */
-    .tiko-spec-box {
-      margin: 0 0 16px;
-      display: grid;
-      gap: 12px;
-      text-align: right;
-      direction: rtl;
-    }
-
-    .tiko-spec-card {
-      background: #f5f6f8;
-      border: 1px solid #e7e9ee;
-      border-radius: 14px;
-      padding: 13px 14px;
-    }
-
-    .tiko-spec-bullet {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-      line-height: 1.65;
-      color: #1f2937;
-    }
-
+    /* Product Specs */
+    .tiko-spec-box { margin: 0 0 16px; display: grid; gap: 12px; text-align: right; }
+    .tiko-spec-card { background: #f5f6f8; border: 1px solid #e7e9ee; border-radius: 14px; padding: 13px 14px; }
+    .tiko-spec-bullet { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.65; color: #1f2937; }
     .tiko-check-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--red);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff;
+      font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
     }
+    .tiko-spec-label { font-size: 14px; font-weight: 800; color: #111827; margin: 0 0 6px; }
+    .tiko-suitable-bar { background: #f5f6f8; border: 1px solid #e7e9ee; border-radius: 14px; padding: 11px 14px; display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; }
+    .tiko-specs-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; background: #fff; }
+    .tiko-specs-table tr:nth-child(even) { background: #fafafa; }
+    .tiko-specs-table td { padding: 10px 12px; border-bottom: 1px solid #eceef2; }
+    .tiko-specs-table tr:last-child td { border-bottom: 0; }
+    .tiko-specs-table td:first-child { color: #4b5563; font-weight: 700; width: 40%; border-left: 1px solid #eceef2; }
+    .tiko-specs-table td:last-child { color: #111827; font-weight: 800; }
 
-    .tiko-spec-label {
-      font-size: 14px;
-      font-weight: 800;
-      color: #111827;
-      margin: 0 0 6px;
-    }
+    /* Related & Modal Shelves */
+    .related-title { margin: 20px 0 10px; font-size: 16px; font-weight: 800; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 100%; overflow-x: hidden; }
+    .related-grid .card, .related-grid .card-body, .related-grid .card-title { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 
-    .tiko-suitable-bar {
-      background: #f5f6f8;
-      border: 1px solid #e7e9ee;
-      border-radius: 14px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #1f2937;
-    }
-
-    .tiko-specs-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 13.5px;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .tiko-specs-table tr:nth-child(even) {
-      background: #fafafa;
-    }
-
-    .tiko-specs-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #eceef2;
-      vertical-align: middle;
-    }
-
-    .tiko-specs-table tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .tiko-specs-table td:first-child {
-      color: #4b5563;
-      font-weight: 700;
-      width: 40%;
-      border-left: 1px solid #eceef2;
-    }
-
-    .tiko-specs-table td:last-child {
-      color: #111827;
-      font-weight: 800;
-    }
-
-    /* Quantity Control */
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .qty-box button {
-      width: 34px;
-      height: 34px;
-      border: 0;
-      background: #f3f4f6;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .qty-box span {
-      min-width: 30px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    /* Related Products inside Modal */
-    .related-title {
-      margin: 20px 0 10px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    /* Horizontal Shelves inside Product Modal */
-    .tiko-shelves-wrap {
-      margin-top: 20px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .tiko-shelf {
-      background: #f8f9fb;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .tiko-shelf-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .tiko-shelf-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #111827;
-    }
-
-    .tiko-shelf-count {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
+    .tiko-shelves-wrap { margin-top: 20px; display: grid; gap: 14px; max-width: 100%; overflow-x: hidden; }
+    .tiko-shelf { background: #f8f9fb; border: 1px solid var(--border); border-radius: 16px; padding: 12px; overflow: hidden; }
+    .tiko-shelf-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .tiko-shelf-title { margin: 0; font-size: 14px; font-weight: 800; color: #111827; }
+    .tiko-shelf-count { font-size: 11px; color: var(--muted); font-weight: 700; white-space: nowrap; }
     .tiko-shelf-track {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      gap: 10px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 4px;
+      display: flex; flex-direction: row; flex-wrap: nowrap; gap: 10px;
+      overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px;
+      max-width: 100%; overscroll-behavior-x: contain; touch-action: pan-x;
     }
+    .tiko-shelf-track::-webkit-scrollbar { display: none; }
+    .tiko-shelf-card { flex: 0 0 144px; scroll-snap-align: start; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+    .tiko-shelf-img { aspect-ratio: 1 / 1; background: #f3f4f6; cursor: pointer; overflow: hidden; position: relative; }
+    .tiko-shelf-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tiko-shelf-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .tiko-shelf-name { font-size: 12px; font-weight: 700; line-height: 1.35; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tiko-shelf-price { color: var(--red); font-weight: 900; font-size: 13px; margin-top: auto; }
 
-    .tiko-shelf-track::-webkit-scrollbar {
-      display: none;
-    }
+    /* Cart & Checkout */
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; flex-shrink: 0; }
+    .qty-box button { width: 34px; height: 34px; border: 0; background: #f3f4f6; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .qty-box span { min-width: 30px; text-align: center; font-weight: 800; font-size: 14px; }
+    .cart-item { display: flex; gap: 10px; align-items: center; border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 10px; min-width: 0; }
+    .cart-item img { width: 58px; height: 58px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .trash-btn { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--red); flex-shrink: 0; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 5px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; background: #fff; }
+    .pay-option { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+    .pay-option.active { border-color: var(--red); background: #fff5f5; }
+    .wallet-note { font-size: 12px; color: var(--muted); margin-top: 5px; overflow-wrap: anywhere; line-height: 1.5; }
+    .summary-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin: 14px 0; }
+    .summary-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 14px; }
+    .summary-total { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 900; font-size: 17px; color: var(--red); border-top: 1px solid var(--border); padding-top: 8px; }
 
-    .tiko-shelf-card {
-      flex: 0 0 148px;
-      scroll-snap-align: start;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .tiko-shelf-img {
-      aspect-ratio: 1 / 1;
-      background: #f3f4f6;
-      cursor: pointer;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .tiko-shelf-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .tiko-shelf-body {
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .tiko-shelf-name {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.35;
-      cursor: pointer;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .tiko-shelf-price {
-      color: var(--red);
-      font-weight: 900;
-      font-size: 13px;
-      margin-top: auto;
-    }
-
-    /* Cart Item */
-    .cart-item {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 10px;
-      min-width: 0;
-    }
-
-    .cart-item img {
-      width: 58px;
-      height: 58px;
-      object-fit: cover;
-      border-radius: 10px;
-      flex-shrink: 0;
-    }
-
-    .cart-item-info {
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .trash-btn {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      width: 34px;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--red);
-      flex-shrink: 0;
-      transition: background 0.15s ease;
-    }
-
-    .trash-btn:hover {
-      background: #fee2e2;
-    }
-
-    /* Checkout & Account Form */
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 14px;
-      background: #fff;
-    }
-
-    .pay-option {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .pay-option.active {
-      border-color: var(--red);
-      background: #fff5f5;
-    }
-
-    .wallet-note {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 5px;
-      overflow-wrap: anywhere;
-      line-height: 1.5;
-    }
-
-    .summary-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin: 14px 0;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-weight: 900;
-      font-size: 17px;
-      color: var(--red);
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-    }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 82px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #111318;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 10000;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      white-space: nowrap;
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #111318; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 10000; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; white-space: nowrap;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .overlay.center .sheet,
-    #cartModal .sheet {
-      width: 100vw !important;
-      max-width: 100vw !important;
-      height: 100dvh !important;
-      max-height: 100dvh !important;
-      border-radius: 0 !important;
-      margin: 0 !important;
-      padding-bottom: 32px;
-    }
-
-    .overlay.center,
-    #cartModal.overlay {
-      padding: 0 !important;
-      align-items: stretch !important;
-    }
-
-    .gaming-section.open {
-      padding: 0 !important;
-      align-items: stretch !important;
-    }
-
-    .gaming-section.open .gaming-panel {
-      width: 100vw !important;
-      max-width: 100vw !important;
-      height: 100dvh !important;
-      max-height: 100dvh !important;
-      border-radius: 0 !important;
-      border: none !important;
-      padding-bottom: 32px;
-    }
-
-    body.app-view-open {
-      overflow: hidden !important;
-      overscroll-behavior-y: none;
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    body.app-view-open { overflow: hidden !important; overscroll-behavior-y: none; }
   </style>
 </head>
 <body>
@@ -1322,8 +814,10 @@
 
   <main class="container">
     <section class="hero-banner">
-      <h1>فئات المنتجات — متجر تيكو</h1>
-      <p>استعرض أحدث إكسسوارات الموبايل واطلب مباشرة عبر واتساب</p>
+      <div class="hero-top-row">
+        <h1>فئات المنتجات</h1>
+        <p>تيكو ستور</p>
+      </div>
       <div class="cats" id="categoriesContainer"></div>
     </section>
 
@@ -1340,6 +834,9 @@
         <div class="progress-fill" id="shippingBar"></div>
       </div>
     </section>
+
+    <!-- أرفف الأقسام الأفقية (تظهر في الأعلى وتلف شمال تلقائياً) -->
+    <section class="home-shelves" id="homeCategoryShelves"></section>
 
     <div class="section-head">
       <h2 id="productsHeading">كل المنتجات</h2>
@@ -1380,16 +877,12 @@
 
       <small style="color:#6b7280;">منتج رقمي: بدون شحن — الدفع أونلاين (InstaPay / محفظة كاش).</small>
 
-      <button type="button" class="gaming-order-btn" onclick="submitGamingOrder()">
-        إرسال الطلب عبر واتساب
-      </button>
-      <button type="button" onclick="closeGamingModal()" style="padding:8px;border:1px solid #d1d5db;border-radius:10px;background:#fff;cursor:pointer;">
-        إلغاء
-      </button>
+      <button type="button" class="gaming-order-btn" onclick="submitGamingOrder()">إرسال الطلب عبر واتساب</button>
+      <button type="button" onclick="closeGamingModal()" style="padding:8px;border:1px solid #d1d5db;border-radius:10px;background:#fff;cursor:pointer;">إلغاء</button>
     </div>
   </div>
 
-  <!-- Product Details Modal + Related Products -->
+  <!-- Product Details Modal -->
   <div class="overlay center" id="productModal" onclick="closeOnBackdrop(event, 'productModal')">
     <div class="sheet" id="productModalContent"></div>
   </div>
@@ -1441,7 +934,6 @@
   </nav>
 
   <script>
-    // ====== إعدادات متجر تيكو ======
     const WHATSAPP_NUMBER = "201121492947";
     const WALLET_INFO = "01018437638 (Vodafone Cash / InstaPay)";
     const FREE_SHIPPING_GOAL = 1200;
@@ -1450,322 +942,62 @@
 
     const CATEGORIES = [
       { id: "all", name: "الكل", icon: "🏪" },
-      { id: "audio", name: "هاند فري ", icon: "🎧" },
-      { id: "cables", name: " كابلات شحن ", icon: "🔌" },
-      { id: "lighting", name: "الإضاءات", icon: "💡" },
+      { id: "audio", name: "هاند فري", icon: "🎧" },
+      { id: "cables", name: "كابلات شحن", icon: "🔌" },
       { id: "chargers", name: "الشواحن", icon: "⚡" },
       { id: "speakers", name: "سبيكر", icon: "🔊" },
       { id: "smartwatches", name: "ساعات ذكية", icon: "⌚" },
       { id: "airpods", name: "ايربودز", icon: "🎧" },
       { id: "headphones", name: "سماعات رأس", icon: "🎧" },
-      { id: "powerbanks", name: "باور بنك", icon: "🔋" }
+      { id: "powerbanks", name: "باور بنك", icon: "🔋" },
+      { id: "phones", name: "موبايلات", icon: "📱" }
+    ];
+
+    // تحكم كامل في تقسيمة الأقسام الأفقية (أضف أو عدّل IDs المنتجات هنا بسهولة)
+    const HOME_SHELF_CONFIG = [
+      { id: "airpods", title: "ايربودز", productIds: [4, 22, 23, 24, 25, 26, 27, 31, 32] },
+      { id: "powerbanks", title: "باور بنك", productIds: [13, 15, 16, 17, 18] },
+      { id: "chargers", title: "الشواحن", productIds: [1, 9, 14] },
+      { id: "smartwatches", title: "ساعات ذكية", productIds: [2, 21] },
+      { id: "speakers", title: "سبيكر", productIds: [3, 8, 19] },
+      { id: "headphones", title: "سماعات رأس", productIds: [28, 29, 30] },
+      { id: "cables", title: "كابلات شحن", productIds: [5, 6, 20] },
+      { id: "audio", title: "هاند فري", productIds: [11, 12] }
     ];
 
     const PRODUCTS = [
-      {
-        "id": 1,
-        "cat": "chargers",
-        "title": "شاحن جداري سريع ANKAR 20W PD + كابل Type-C",
-        "price": 310,
-        "oldPrice": 450,
-        "discount": "31% خصم",
-        "img": "1798481739760.jpg",
-        "desc": "شاحن جداري سريع ANKAR بقدرة 20W PD وحجم مدمج عملي للاستخدام اليومي والسفر، مزوّد بأنظمة حماية متعددة ضد الحرارة الزائدة وارتفاع التيار. يأتي مع كابل Type-C ودليل الاستخدام، ومناسب لشحن أجهزة iPhone وiPad وiPod والأجهزة المتوافقة."
-      },
-      {
-        "id": 2,
-        "cat": "smartwatches",
-        "title": "ساعة ذكية ULTRA (7 في 1) شاشة 2.01 بوصة",
-        "price": 570,
-        "oldPrice": 650,
-        "discount": "12% خصم",
-        "img": "1798455614308.jpg",
-        "desc": "ساعة ذكية ULTRA بشاشة كبيرة 2.01 بوصة، تأتي مع طقم 7 أساور (استرابات) بألوان وتصميمات متنوعة لتناسب كل إطلالاتك اليومية والرياضية. تدعم الإشعارات، متابعة الأنشطة، وتغيير الواجهات، وتأتي في علبة أنيقة مع كابل الشحن اللاسلكي الخاص بها."
-      },
-      {
-        "id": 3,
-        "cat": "speakers",
-        "title": "صب بلوتوث SODA NFD-388 مع إضاءة RGB وحامل هاتف",
-        "price": 380,
-        "oldPrice": 440,
-        "discount": "14% خصم",
-        "img": "1798484444455.jpg",
-        "desc": "سماعة بلوتوث محمولة SODA موديل NFD-388 بتصميم عصري وإضاءة RGB ملونة، مزوّدة بحامل مدمج للموبايل وحزام يد لسهولة الحمل والتنقل. تأتي مع كابل شحن ودليل الاستخدام، ومناسبة للاستخدام اليومي والخروجات."
-      },
-      {
-        "id": 4,
-        "cat": "airpods",
-        "title": "سماعة لاسلكية AirPods Pro تدعم عزل الضوضاء ANC",
-        "price": 425,
-        "oldPrice": 590,
-        "discount": "28% خصم",
-        "img": "1798485270256.jpg",
-        "desc": "سماعة بلوتوث لاسلكية بتصميم AirPods Pro مزوّدة بخاصية عزل الضوضاء النشط (ANC) وعلبة شحن مدمجة. تأتي مع كابل شحن، وسائد أذن سيليكون بمقاسات متعددة، ودليل الاستخدام."
-      },
-      {
-        "id": 5,
-        "cat": "cables",
-        "title": "كابل شحن ANKER USB-C إلى USB-C بقوة 100W بطول 1 متر (3.3ft)",
-        "price": 155,
-        "oldPrice": 210,
-        "discount": "26% خصم",
-        "img": "1798487291202.jpg",
-        "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع بقدرة 100W (USB-C 2.0) وطول 100 سم، مناسب للشحن السريع للأجهزة المتوافقة مع Type-C."
-      },
-      {
-        "id": 6,
-        "cat": "cables",
-        "title": "كابل شحن ANKER PowerLine Select+ USB-C إلى Lightning بطول 1 متر (3.3ft)",
-        "price": 155,
-        "oldPrice": 210,
-        "discount": "26% خصم",
-        "img": "1798488205643.jpg",
-        "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع من USB-C إلى Lightning بطول 100 سم، متوافق مع أجهزة iPhone وiPad وiPod."
-      },
-      {
-        "id": 7,
-        "cat": "phones",
-        "title": "Nokia 105 - هاتف أساسي",
-        "price": 525,
-        "oldPrice": 610,
-        "discount": "خصم %14",
-        "img": "1798439516462.jpg",
-        "desc": "هاتف Nokia 105 عملي وخفيف للمكالمات والرسائل اليومية، بتصميم مدمج وأزرار واضحة وسهلة الاستخدام، مناسب كخط احتياطي أو للاستخدام البسيط. يأتي مع بطارية قابلة للإزالة، شاحن، ودليل التشغيل السريع."
-      },
-      {
-        "id": 8,
-        "cat": "speakers",
-        "title": "سماعة بلوتوث محمولة i-conx I1500 بإضاءة RGB",
-        "price": 590,
-        "oldPrice": 760,
-        "discount": "22% خصم",
-        "img": "1798488876532.jpg",
-        "desc": "سماعة بلوتوث لاسلكية i-conx موديل I1500 بتصميم أسطواني وإضاءة RGB متعددة الألوان، مزودة بحزام يد وأزرار تحكم علوية وتأتي مع كابل شحن."
-      },
-      {
-        "id": 9,
-        "cat": "chargers",
-        "title": "شاحن حائط Peter Power 2.1A بمنفذ USB-A + كابل Lightning",
-        "price": 120,
-        "oldPrice": 155,
-        "discount": "23% خصم",
-        "img": "1798489354646.jpg",
-        "desc": "رأس شحن جداري Peter Power بقدرة 2.1A ومنفذ USB-A واحد مع كابل شحن متوافق مع أجهزة Lightning، مناسب للشحن اليومي الآمن."
-      },
-      {
-        "id": 10,
-        "cat": "accessories",
-        "title": "موبايل نوكيا Nokia 106 (أزرق فاتح) مع شاحن وكابل وبطارية",
-        "price": 525,
-        "oldPrice": 620,
-        "discount": "15% خصم",
-        "img": "1798489750163.jpg",
-        "desc": "هاتف Nokia 106 كلاسيكي للأزرار باللون الأزرق الفاتح، مناسب للمكالمات والاعتمادية العالية، ويأتي مع شاحن جداري وكابل شحن وبطارية قابلة للإزالة وحامل عرض ودليل الاستخدام."
-      },
-      {
-        "id": 11,
-        "cat": "audio",
-        "title": "هاند فري ايفون 7 ANKER بلوتوث جودة عالية",
-        "price": 175,
-        "oldPrice": 220,
-        "discount": "20% خصم",
-        "img": "1798490026120.jpg",
-        "desc": "هاند فري ايفون 7 من ANKER إصدار بلوتوث بجودة صوت عالية، مزود بريموت تحكم وعلبة حفظ شفافة."
-      },
-      {
-        "id": 12,
-        "cat": "audio",
-        "title": "هاند فري VOCO Model 18 سلكية Hi-Fi Stereo Sound",
-        "price": 90,
-        "oldPrice": 125,
-        "discount": "28% خصم",
-        "img": "1798490717938.jpg",
-        "desc": "سماعة أذن سلكية VOCO موديل 18 بموصل 3.5mm وصوت ستيريو نقي، مزودة بمايك وريموت تحكم مدمج على الكابل، مناسبة للمكالمات والموسيقى."
-      },
-      {
-        "id": 13,
-        "cat": "powerbanks",
-        "title": "باور بنك JOYROOM 20000mAh شحن سريع 22.5W (6070) بشاشة LED",
-        "price": 1350,
-        "img": "1798870681669.jpg",
-        "desc": "باور بنك JOYROOM بسعة 20000 مللي أمبير يدعم الشحن السريع 22.5W مع شاشة LED لمتابعة نسبة البطارية وشحن حتى 3 أجهزة في نفس الوقت، ويأتي مع كابل شحن مناسب للاستخدام اليومي والسفر."
-      },
-      {
-        "id": 14,
-        "cat": "chargers",
-        "title": "شاحن سيارة START 4 في 1 (ST-A22) بشاشة فولت وكابل 80 سم",
-        "price": 460,
-        "img": "1798870823235.jpg",
-        "desc": "شاحن سيارة START موديل ST-A22 بتصميم 4 في 1 مزوّد بشاشة رقمية لقياس جهد البطارية، ومنافذ شحن متعددة مع كابل مدمج بطول 80 سم (Type-C وLightning) لشحن أكثر من جهاز بأمان أثناء القيادة."
-      },
-      {
-        "id": 15,
-        "cat": "powerbanks",
-        "title": "باور بنك JOYROOM ميني 10000mAh شحن سريع 22.5W بكابلات مدمجة",
-        "price": 1300,
-        "img": "1798870792657.jpg",
-        "desc": "باور بنك JOYROOM ميني بسعة 10000 مللي أمبير يدعم الشحن السريع 22.5W بشاشة رقمية لنسبة البطارية، مزوّد بكابلات مدمجة (Lightning وType-C) وكابل إضافي لسهولة الاستخدام اليومي والتنقل."
-      },
-      {
-        "id": 16,
-        "cat": "powerbanks",
-        "title": "باور بنك JOYROOM مغناطيسي لاسلكي ميني 10000mAh 20W PD",
-        "price": 1400,
-        "img": "1798870802443.jpg",
-        "desc": "باور بنك JOYROOM ميني بسعة 10000 مللي أمبير يدعم الشحن اللاسلكي المغناطيسي والشحن السريع 20W PD، مزوّد بحلقة معدنية قابلة للطي تعمل كحامل وممسك مريح، ومنافذ USB وType-C مع كابل شحن."
-      },
-      {
-        "id": 17,
-        "cat": "powerbanks",
-        "title": "باور بنك Earldom 10000mAh ليثيوم بوليمر مع مؤشر LED",
-        "price": 480,
-        "img": "1798870788797.jpg",
-        "desc": "باور بنك Earldom بسعة 10000 مللي أمبير ببطارية ليثيوم بوليمر آمنة ومستقرة ومؤشر LED لمتابعة الطاقة، مزوّد بمنافذ شحن متعددة ويأتي مع كابل شحن مناسب للاستخدام اليومي."
-      },
-      {
-        "id": 18,
-        "cat": "powerbanks",
-        "title": "باور بنك DADU 40000mAh 5 في 1 (DP-076) بكشاف LED وكابلات",
-        "price": 1550,
-        "oldPrice": 2000,
-        "discount": "23% خصم",
-        "img": "1798870798437.jpg",
-        "desc": "باور بنك DADU موديل DP-076 بسعة 40000 مللي أمبير بتصميم 5 في 1 يدعم الشحن السريع PD20W و22.5W، مزوّد بشاشة رقمية، 4 كابلات مدمجة، وكشاف LED قوي للرحلات والسفر مع حزام حمل وكابل شحن إضافي."
-      },
-      {
-        "id": 19,
-        "cat": "speakers",
-        "title": "سماعة بلوتوث Sing-e ZQS-L21 BOOMBOX بإضاءة RGB 10W×2",
-        "price": 650,
-        "oldPrice": 850,
-        "discount": "24% خصم",
-        "img": "1798870915239.jpg",
-        "desc": "سماعة بلوتوث محمولة Sing-e موديل ZQS-L21 بتصميم Boombox وإضاءة RGB ملونة حول السماعتين، بقوة 10W×2 ومقبض علوي لسهولة الحمل، وتأتي مع كابل شحن مناسب للخروجات والتجمعات."
-      },
-      {
-        "id": 20,
-        "cat": "cables",
-        "title": "طقم كابلات ومحولات شحن 60W في علبة حفظ متعددة المنافذ",
-        "price": 110,
-        "img": "1798870929157.jpg",
-        "desc": "طقم كابلات ومحولات شحن سريع ونقل بيانات بقدرة 60W داخل علبة حفظ مدمجة، يضم تحويلات USB وType-C وLightning وMicro مع دبوس شريحة، مثالي للسفر والحقيبة اليومية."
-      },
-      {
-        "id": 21,
-        "cat": "smartwatches",
-        "title": "ساعة ذكية Haino Teko RW-58 AMOLED مع 3 أساور ومكالمات",
-        "price": 1950,
-        "oldPrice": 2150,
-        "discount": "9% خصم",
-        "img": "1798870939305.jpg",
-        "desc": "ساعة ذكية Haino Teko موديل RW-58 بشاشة AMOLED ومقاومة للماء 1ATM تدعم المكالمات عبر البلوتوث، وتأتي في علبة فاخرة مع 3 أساور متنوعة (معدن، جلد، سيليكون) وكابل شحن ودليل الاستخدام."
-      },
-      {
-        "id": 22,
-        "cat": "airpods",
-        "title": "سماعة AirPods Pro لاسلكية بشاشة تحكم ذكية ANC/ENC",
-        "price": 590,
-        "oldPrice": 700,
-        "discount": "خصم 16%",
-        "img": "1798874101145.jpg",
-        "desc": "سماعة AirPods Pro لاسلكية تدعم إلغاء الضوضاء ANC/ENC والتحكم باللمس مع علبة شحن بشاشة ملونة للتحكم والموسيقى، وتأتي مع كابل Type-C وقطع سيليكون إضافية."
-      },
-      {
-        "id": 23,
-        "cat": "airpods",
-        "title": "سماعة AirPods Pro 3 لاسلكية مع علبة شحن وكابل",
-        "price": 425,
-        "oldPrice": 590,
-        "discount": "خصم 28%",
-        "img": "1798874109555.jpg",
-        "desc": "سماعة AirPods Pro 3 لاسلكية بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن."
-      },
-      {
-        "id": 24,
-        "cat": "airpods",
-        "title": "سماعة AirPods Pro 2 لاسلكية سوداء مع علبة شحن وكابل وقطع سيليكون",
-        "price": 550,
-        "oldPrice": 660,
-        "discount": "خصم 17%",
-        "img": "1798874121012.jpg",
-        "desc": "سماعة AirPods Pro 2 لاسلكية باللون الأسود مع علبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن وأطراف سيليكون إضافية بمقاسات مختلفة."
-      },
-      {
-        "id": 25,
-        "cat": "airpods",
-        "title": "سماعة AirPods Pro 2 لاسلكية ANC بيضاء مع علبة شحن وكابل وقطع سيليكون",
-        "price": 425,
-        "oldPrice": 590,
-        "discount": "خصم 28%",
-        "img": "1798874126616.jpg",
-        "desc": "سماعة AirPods Pro 2 لاسلكية تدعم إلغاء الضوضاء ANC بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن وأطراف سيليكون إضافية."
-      },
-      {
-        "id": 26,
-        "cat": "airpods",
-        "title": "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل",
-        "price": 550,
-        "oldPrice": 660,
-        "discount": "خصم 17%",
-        "img": "1798874134752.jpg",
-        "desc": "سماعة AirPods Pro 4 لاسلكية بتصميم مريح وعلبة شحن مدمجة للاستخدام اليومي والمكالمات، وتأتي مع كابل شحن."
-      },
-      {
-        "id": 27,
-        "cat": "airpods",
-        "title": "سماعة oraimo SpaceBuds (STW-48) لاسلكية ANC مع علبة شحن وكابل وقطع سيليكون",
-        "price": 1950,
-        "oldPrice": 2200,
-        "discount": "خصم 11%",
-        "img": "1798874142354.jpg",
-        "desc": "سماعة بلوتوث لاسلكية oraimo موديل SpaceBuds STW-48 بتقنية إلغاء الضوضاء ANC وصوت HavyBass قوي، وتأتي مع علبة شحن دائرية، كابل شحن، أطراف سيليكون إضافية، ودليل المستخدم."
-      },
-      {
-        "id": 28,
-        "cat": "headphones",
-        "title": "سماعة رأس لاسلكية Apple AirPods Max مع حافظة حماية وكابل شحن",
-        "price": 780,
-        "oldPrice": 1150,
-        "discount": "خصم 32%",
-        "img": "1798874147507.jpg",
-        "desc": "سماعة رأس لاسلكية Apple AirPods Max بتصميم محيطي ووسائد أذن مريحة للاستخدام الطويل، وتأتي مع حافظة حماية وكابل شحن."
-      },
-      {
-        "id": 29,
-        "cat": "headphones",
-        "title": "سماعة رأس لاسلكية P47M Cat Ear بإضاءة RGB قابلة للطي",
-        "price": 270,
-        "img": "1798874155132.jpg",
-        "desc": "سماعة رأس بلوتوث P47M بتصميم أذن القطة مع إضاءة RGB ملونة، قابلة للطي لسهولة التخزين ووسائد أذن مريحة للاستخدام اليومي."
-      },
-      {
-        "id": 30,
-        "cat": "headphones",
-        "title": "سماعة رأس لاسلكية P9 برسومات كرتونية متعددة الألوان",
-        "price": 340,
-        "img": "1798874165128.jpg",
-        "desc": "سماعة رأس بلوتوث موديل P9 بتصميم عصري برسومات كرتونية ملونة ووسائد أذن مريحة للاستخدام اليومي والمكالمات، متوفرة بعدة ألوان."
-      },
-      {
-        "id": 31,
-        "cat": "airpods",
-        "title": "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية بتصميم معدني لامع مع علبة شحن وكابل Type-C",
-        "price": 625,
-        "oldPrice": 825,
-        "discount": "خصم 24%",
-        "img": "1798874173717.jpg",
-        "desc": "سماعة بلوتوث لاسلكية Haino Teko موديل Golden Pro بتصميم AirPods Pro 2 وتشطيب معدني فضي لامع مع علبة شحن وكابل شحن Type-C للاستخدام اليومي والمكالمات."
-      },
-      {
-        "id": 32,
-        "cat": "airpods",
-        "title": "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية ذهبية مع علبة شحن وكابل USB-A إلى Type-C",
-        "price": 625,
-        "oldPrice": 825,
-        "discount": "خصم 24%",
-        "img": "1798874178882.jpg",
-        "desc": "سماعة بلوتوث لاسلكية Haino Teko موديل Golden Pro بتصميم AirPods Pro 2 وتشطيب معدني ذهبي لامع مع علبة شحن وكابل شحن للاستخدام اليومي والمكالمات."
-      }
+      { "id": 1, "cat": "chargers", "title": "شاحن جداري سريع ANKAR 20W PD + كابل Type-C", "price": 310, "oldPrice": 450, "discount": "31% خصم", "img": "1798481739760.jpg", "desc": "شاحن جداري سريع ANKAR بقدرة 20W PD وحجم مدمج عملي للاستخدام اليومي والسفر، مزوّد بأنظمة حماية متعددة ضد الحرارة الزائدة وارتفاع التيار. يأتي مع كابل Type-C ودليل الاستخدام، ومناسب لشحن أجهزة iPhone وiPad وiPod والأجهزة المتوافقة." },
+      { "id": 2, "cat": "smartwatches", "title": "ساعة ذكية ULTRA (7 في 1) شاشة 2.01 بوصة", "price": 570, "oldPrice": 650, "discount": "12% خصم", "img": "1798455614308.jpg", "desc": "ساعة ذكية ULTRA بشاشة كبيرة 2.01 بوصة، تأتي مع طقم 7 أساور (استرابات) بألوان وتصميمات متنوعة لتناسب كل إطلالاتك اليومية والرياضية." },
+      { "id": 3, "cat": "speakers", "title": "صب بلوتوث SODA NFD-388 مع إضاءة RGB وحامل هاتف", "price": 380, "oldPrice": 440, "discount": "14% خصم", "img": "1798484444455.jpg", "desc": "سماعة بلوتوث محمولة SODA موديل NFD-388 بتصميم عصري وإضاءة RGB ملونة، مزوّدة بحامل مدمج للموبايل وحزام يد." },
+      { "id": 4, "cat": "airpods", "title": "سماعة لاسلكية AirPods Pro تدعم عزل الضوضاء ANC", "price": 425, "oldPrice": 590, "discount": "28% خصم", "img": "1798485270256.jpg", "desc": "سماعة بلوتوث لاسلكية بتصميم AirPods Pro مزوّدة بخاصية عزل الضوضاء النشط (ANC) وعلبة شحن مدمجة." },
+      { "id": 5, "cat": "cables", "title": "كابل شحن ANKER USB-C إلى USB-C بقوة 100W بطول 1 متر (3.3ft)", "price": 155, "oldPrice": 210, "discount": "26% خصم", "img": "1798487291202.jpg", "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع بقدرة 100W وطول 100 سم." },
+      { "id": 6, "cat": "cables", "title": "كابل شحن ANKER PowerLine Select+ USB-C إلى Lightning بطول 1 متر (3.3ft)", "price": 155, "oldPrice": 210, "discount": "26% خصم", "img": "1798488205643.jpg", "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع من USB-C إلى Lightning بطول 100 سم." },
+      { "id": 7, "cat": "phones", "title": "Nokia 105 - هاتف أساسي", "price": 525, "oldPrice": 610, "discount": "خصم %14", "img": "1798439516462.jpg", "desc": "هاتف Nokia 105 عملي وخفيف للمكالمات والرسائل اليومية." },
+      { "id": 8, "cat": "speakers", "title": "سماعة بلوتوث محمولة i-conx I1500 بإضاءة RGB", "price": 590, "oldPrice": 760, "discount": "22% خصم", "img": "1798488876532.jpg", "desc": "سماعة بلوتوث لاسلكية i-conx موديل I1500 بتصميم أسطواني وإضاءة RGB متعددة الألوان." },
+      { "id": 9, "cat": "chargers", "title": "شاحن حائط Peter Power 2.1A بمنفذ USB-A + كابل Lightning", "price": 120, "oldPrice": 155, "discount": "23% خصم", "img": "1798489354646.jpg", "desc": "رأس شحن جداري Peter Power بقدرة 2.1A ومنفذ USB-A واحد مع كابل Lightning." },
+      { "id": 10, "cat": "accessories", "title": "موبايل نوكيا Nokia 106 (أزرق فاتح) مع شاحن وكابل وبطارية", "price": 525, "oldPrice": 620, "discount": "15% خصم", "img": "1798489750163.jpg", "desc": "هاتف Nokia 106 كلاسيكي للأزرار باللون الأزرق الفاتح." },
+      { "id": 11, "cat": "audio", "title": "هاند فري ايفون 7 ANKER بلوتوث جودة عالية", "price": 175, "oldPrice": 220, "discount": "20% خصم", "img": "1798490026120.jpg", "desc": "هاند فري ايفون 7 من ANKER إصدار بلوتوث بجودة صوت عالية." },
+      { "id": 12, "cat": "audio", "title": "هاند فري VOCO Model 18 سلكية Hi-Fi Stereo Sound", "price": 90, "oldPrice": 125, "discount": "28% خصم", "img": "1798490717938.jpg", "desc": "سماعة أذن سلكية VOCO موديل 18 بموصل 3.5mm وصوت ستيريو نقي." },
+      { "id": 13, "cat": "powerbanks", "title": "باور بنك JOYROOM 20000mAh شحن سريع 22.5W (6070) بشاشة LED", "price": 1350, "img": "1798870681669.jpg", "desc": "باور بنك JOYROOM بسعة 20000 مللي أمبير يدعم الشحن السريع 22.5W مع شاشة LED." },
+      { "id": 14, "cat": "chargers", "title": "شاحن سيارة START 4 في 1 (ST-A22) بشاشة فولت وكابل 80 سم", "price": 460, "img": "1798870823235.jpg", "desc": "شاحن سيارة START موديل ST-A22 بتصميم 4 في 1 مزوّد بشاشة رقمية وكابل مدمج بطول 80 سم." },
+      { "id": 15, "cat": "powerbanks", "title": "باور بنك JOYROOM ميني 10000mAh شحن سريع 22.5W بكابلات مدمجة", "price": 1300, "img": "1798870792657.jpg", "desc": "باور بنك JOYROOM ميني بسعة 10000 مللي أمبير يدعم الشحن السريع 22.5W بكابلات مدمجة." },
+      { "id": 16, "cat": "powerbanks", "title": "باور بنك JOYROOM مغناطيسي لاسلكي ميني 10000mAh 20W PD", "price": 1400, "img": "1798870802443.jpg", "desc": "باور بنك JOYROOM ميني بسعة 10000 مللي أمبير يدعم الشحن اللاسلكي المغناطيسي 20W PD." },
+      { "id": 17, "cat": "powerbanks", "title": "باور بنك Earldom 10000mAh ليثيوم بوليمر مع مؤشر LED", "price": 480, "img": "1798870788797.jpg", "desc": "باور بنك Earldom بسعة 10000 مللي أمبير ببطارية ليثيوم بوليمر ومؤشر LED." },
+      { "id": 18, "cat": "powerbanks", "title": "باور بنك DADU 40000mAh 5 في 1 (DP-076) بكشاف LED وكابلات", "price": 1550, "oldPrice": 2000, "discount": "23% خصم", "img": "1798870798437.jpg", "desc": "باور بنك DADU بسعة 40000 مللي أمبير 5 في 1 يدعم PD20W و22.5W وكشاف LED." },
+      { "id": 19, "cat": "speakers", "title": "سماعة بلوتوث Sing-e ZQS-L21 BOOMBOX بإضاءة RGB 10W×2", "price": 650, "oldPrice": 850, "discount": "24% خصم", "img": "1798870915239.jpg", "desc": "سماعة بلوتوث Sing-e موديل ZQS-L21 بتصميم Boombox وإضاءة RGB بقوة 10W×2." },
+      { "id": 20, "cat": "cables", "title": "طقم كابلات ومحولات شحن 60W في علبة حفظ متعددة المنافذ", "price": 110, "img": "1798870929157.jpg", "desc": "طقم كابلات ومحولات شحن سريع 60W داخل علبة حفظ مدمجة." },
+      { "id": 21, "cat": "smartwatches", "title": "ساعة ذكية Haino Teko RW-58 AMOLED مع 3 أساور ومكالمات", "price": 1950, "oldPrice": 2150, "discount": "9% خصم", "img": "1798870939305.jpg", "desc": "ساعة ذكية Haino Teko RW-58 بشاشة AMOLED ومقاومة للماء 1ATM مع 3 أساور." },
+      { "id": 22, "cat": "airpods", "title": "سماعة AirPods Pro لاسلكية بشاشة تحكم ذكية ANC/ENC", "price": 590, "oldPrice": 700, "discount": "خصم 16%", "img": "1798874101145.jpg", "desc": "سماعة AirPods Pro لاسلكية ANC/ENC مع علبة شحن بشاشة ملونة." },
+      { "id": 23, "cat": "airpods", "title": "سماعة AirPods Pro 3 لاسلكية مع علبة شحن وكابل", "price": 425, "oldPrice": 590, "discount": "خصم 28%", "img": "1798874109555.jpg", "desc": "سماعة AirPods Pro 3 لاسلكية بتصميم مريح وعلبة شحن." },
+      { "id": 24, "cat": "airpods", "title": "سماعة AirPods Pro 2 لاسلكية سوداء مع علبة شحن وكابل وقطع سيليكون", "price": 550, "oldPrice": 660, "discount": "خصم 17%", "img": "1798874121012.jpg", "desc": "سماعة AirPods Pro 2 لاسلكية باللون الأسود مع أطراف سيليكون." },
+      { "id": 25, "cat": "airpods", "title": "سماعة AirPods Pro 2 لاسلكية ANC بيضاء مع علبة شحن وكابل وقطع سيليكون", "price": 425, "oldPrice": 590, "discount": "خصم 28%", "img": "1798874126616.jpg", "desc": "سماعة AirPods Pro 2 لاسلكية ANC بيضاء." },
+      { "id": 26, "cat": "airpods", "title": "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل", "price": 550, "oldPrice": 660, "discount": "خصم 17%", "img": "1798874134752.jpg", "desc": "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل." },
+      { "id": 27, "cat": "airpods", "title": "سماعة oraimo SpaceBuds (STW-48) لاسلكية ANC مع علبة شحن وكابل وقطع سيليكون", "price": 1950, "oldPrice": 2200, "discount": "خصم 11%", "img": "1798874142354.jpg", "desc": "سماعة oraimo SpaceBuds STW-48 بتقنية ANC وصوت HavyBass." },
+      { "id": 28, "cat": "headphones", "title": "سماعة رأس لاسلكية Apple AirPods Max مع حافظة حماية وكابل شحن", "price": 780, "oldPrice": 1150, "discount": "خصم 32%", "img": "1798874147507.jpg", "desc": "سماعة رأس لاسلكية بتصميم محيطي مع حافظة حماية وكابل شحن." },
+      { "id": 29, "cat": "headphones", "title": "سماعة رأس لاسلكية P47M Cat Ear بإضاءة RGB قابلة للطي", "price": 270, "img": "1798874155132.jpg", "desc": "سماعة رأس بلوتوث P47M بتصميم أذن القطة وإضاءة RGB قابلة للطي." },
+      { "id": 30, "cat": "headphones", "title": "سماعة رأس لاسلكية P9 برسومات كرتونية متعددة الألوان", "price": 340, "img": "1798874165128.jpg", "desc": "سماعة رأس بلوتوث P9 برسومات كرتونية متعددة الألوان." },
+      { "id": 31, "cat": "airpods", "title": "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية بتصميم معدني لامع مع علبة شحن وكابل Type-C", "price": 625, "oldPrice": 825, "discount": "خصم 24%", "img": "1798874173717.jpg", "desc": "سماعة Haino Teko Golden Pro فضي لامع مع علبة شحن Type-C." },
+      { "id": 32, "cat": "airpods", "title": "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية ذهبية مع علبة شحن وكابل USB-A إلى Type-C", "price": 625, "oldPrice": 825, "discount": "خصم 24%", "img": "1798874178882.jpg", "desc": "سماعة Haino Teko Golden Pro ذهبي لامع مع علبة شحن." }
     ];
 
     const SHIPPING_BY_GOV = {
@@ -1790,7 +1022,6 @@
       { label: "START", terms: ["ستارت", "start", "شاحن سيارة", "car charger", "st-a22"] },
       { label: "Earldom", terms: ["ارلدوم", "earldom", "ليثيوم"] },
       { label: "DADU", terms: ["دادو", "dadu", "40000", "كشاف", "dp-076"] },
-      { label: "inkax", terms: ["انكاكس", "inkax"] },
       { label: "Sing-e", terms: ["سينج", "sing-e", "boombox", "zqs-l21"] },
       { label: "oraimo", terms: ["اورايمو", "أورايمو", "oraimo", "spacebuds", "stw-48", "havybass"] },
       { label: "Apple", terms: ["ابل", "أبل", "apple", "airpods", "ايربودز", "اير ماكس", "max"] },
@@ -1807,29 +1038,19 @@
     let cart = [];
     try {
       const parsed = JSON.parse(localStorage.getItem("tiko_cart") || "[]");
-      if (Array.isArray(parsed)) {
-        cart = parsed.filter(i => i && typeof i.id === "number" && i.qty > 0);
-      }
+      if (Array.isArray(parsed)) cart = parsed.filter(i => i && typeof i.id === "number" && i.qty > 0);
     } catch (e) {
       localStorage.removeItem("tiko_cart");
       cart = [];
     }
 
     function normalizeSearchText(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/[أإآ]/g, "ا")
-        .replace(/ة/g, "ه")
-        .replace(/ى/g, "ي")
-        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+      return String(str || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     }
 
     function levenshteinDist(a, b) {
       const m = a.length, n = b.length;
-      if (!m) return n;
-      if (!n) return m;
+      if (!m) return n; if (!n) return m;
       const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
       for (let j = 1; j <= n; j++) dp[0][j] = j;
       for (let i = 1; i <= m; i++) {
@@ -1846,14 +1067,9 @@
       if (!norm) return [];
       const tokens = norm.split(" ");
       const terms = new Set([norm, ...tokens]);
-
       SEARCH_SYNONYM_GROUPS.forEach((group) => {
         const normTerms = group.terms.map(normalizeSearchText);
-        const hit = normTerms.some((w) =>
-          norm.includes(w) ||
-          w.includes(norm) ||
-          tokens.some((t) => t.length >= 4 && levenshteinDist(t, w) <= 2)
-        );
+        const hit = normTerms.some((w) => norm.includes(w) || w.includes(norm) || tokens.some((t) => t.length >= 4 && levenshteinDist(t, w) <= 2));
         if (hit) normTerms.forEach((w) => terms.add(w));
       });
       return [...terms];
@@ -1862,17 +1078,12 @@
     function findSearchSuggestion(raw) {
       const norm = normalizeSearchText(raw);
       if (norm.length < 3) return "";
-      let best = "";
-      let bestScore = Infinity;
-
+      let best = "", bestScore = Infinity;
       SEARCH_SYNONYM_GROUPS.forEach((group) => {
         group.terms.forEach((w) => {
           const nw = normalizeSearchText(w);
           const d = levenshteinDist(norm, nw);
-          if (d < bestScore && d <= 3) {
-            bestScore = d;
-            best = group.label;
-          }
+          if (d < bestScore && d <= 3) { bestScore = d; best = group.label; }
         });
       });
       return best && normalizeSearchText(best) !== norm ? best : "";
@@ -1888,9 +1099,7 @@
     }
 
     function saveCart() {
-      try {
-        localStorage.setItem("tiko_cart", JSON.stringify(cart));
-      } catch (e) {}
+      try { localStorage.setItem("tiko_cart", JSON.stringify(cart)); } catch (e) {}
       updateCartBadge();
       updateShippingBar();
     }
@@ -1903,25 +1112,14 @@
       if (bottomBadge) bottomBadge.textContent = String(totalQty);
     }
 
-    function getSubtotal() {
-      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    }
+    function getSubtotal() { return cart.reduce((sum, item) => sum + item.price * item.qty, 0); }
 
     function getShippingHTML() {
       const subtotal = getSubtotal();
       const remaining = Math.max(0, FREE_SHIPPING_GOAL - subtotal);
       const pct = Math.min(100, (subtotal / FREE_SHIPPING_GOAL) * 100);
-      const text = remaining === 0
-        ? "مبروك! حصلت على الشحن المجاني 🎉"
-        : `أنت على بُعد ${remaining} ج.م فقط من الشحن المجاني! 🚚`;
-      return `
-        <div class="shipping-box" style="margin-bottom:14px;">
-          <div class="shipping-text">${text}</div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${pct}%"></div>
-          </div>
-        </div>
-      `;
+      const text = remaining === 0 ? "مبروك! حصلت على الشحن المجاني 🎉" : `أنت على بُعد ${remaining} ج.م فقط من الشحن المجاني! 🚚`;
+      return `<div class="shipping-box" style="margin-bottom:14px;"><div class="shipping-text">${text}</div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
     }
 
     function updateShippingBar() {
@@ -1929,185 +1127,108 @@
       const remaining = Math.max(0, FREE_SHIPPING_GOAL - subtotal);
       const pct = Math.min(100, (subtotal / FREE_SHIPPING_GOAL) * 100);
       document.getElementById("shippingBar").style.width = pct + "%";
-      document.getElementById("shippingText").textContent =
-        remaining === 0
-          ? "مبروك! حصلت على الشحن المجاني 🎉"
-          : `أنت على بُعد ${remaining} ج.م فقط من الشحن المجاني! 🚚`;
+      document.getElementById("shippingText").textContent = remaining === 0 ? "مبروك! حصلت على الشحن المجاني 🎉" : `أنت على بُعد ${remaining} ج.م فقط من الشحن المجاني! 🚚`;
     }
 
     function extractTechSpecs(p) {
       const text = `${p.title || ""} ${p.desc || ""}`;
       const rows = [];
-      const add = (label, value) => {
-        if (value && !rows.some(([k]) => k === label)) rows.push([label, value]);
-      };
-
+      const add = (label, value) => { if (value && !rows.some(([k]) => k === label)) rows.push([label, value]); };
       const brandMap = [
-        [/ANKER|ANKAR/i, "ANKER"],
-        [/JOYROOM/i, "JOYROOM"],
-        [/Haino\s*Teko/i, "Haino Teko"],
-        [/oraimo/i, "oraimo"],
-        [/Apple|AirPods/i, "Apple (تصميم متوافق)"],
-        [/DADU/i, "DADU"],
-        [/Earldom/i, "Earldom"],
-        [/START/i, "START"],
-        [/Sing-e/i, "Sing-e"],
-        [/Nokia/i, "Nokia"],
-        [/SODA/i, "SODA"],
-        [/i-conx/i, "i-conx"],
-        [/Peter Power/i, "Peter Power"],
-        [/VOCO/i, "VOCO"]
+        [/ANKER|ANKAR/i, "ANKER"], [/JOYROOM/i, "JOYROOM"], [/Haino\s*Teko/i, "Haino Teko"],
+        [/oraimo/i, "oraimo"], [/Apple|AirPods/i, "Apple (تصميم متوافق)"], [/DADU/i, "DADU"],
+        [/Earldom/i, "Earldom"], [/START/i, "START"], [/Sing-e/i, "Sing-e"], [/Nokia/i, "Nokia"],
+        [/SODA/i, "SODA"], [/i-conx/i, "i-conx"], [/Peter Power/i, "Peter Power"], [/VOCO/i, "VOCO"]
       ];
-      for (const [rx, name] of brandMap) {
-        if (rx.test(text)) { add("البراند", name); break; }
-      }
-
+      for (const [rx, name] of brandMap) { if (rx.test(text)) { add("البراند", name); break; } }
       const modelMatch = text.match(/\b(RW-58|STW-48|DP-076|ST-A22|ZQS-L21|NFD-388|I1500|P47M|P9|Nokia\s*10[56]|Model\s*18|6070|Golden\s*Pro|PowerLine\s*Select\+)\b/i);
       if (modelMatch) add("الموديل", modelMatch[1]);
-
       const wattMatch = text.match(/(\d+(?:\.\d+)?)\s*W(?:\s*[×x]\s*2)?/i);
       if (wattMatch) add("القدرة", `${wattMatch[0].replace(/\s+/g, "")} شحن/صوت قوي`);
-      const ampMatch = text.match(/(\d+(?:\.\d+)?)\s*A\b/i);
-      if (ampMatch) add("شدة التيار", ampMatch[0]);
-
       const mahMatch = text.match(/(\d{4,5})\s*(?:mAh|مللي أمبير)/i);
       if (mahMatch) add("سعة البطارية", `${mahMatch[1]} mAh`);
-
       const lenMatch = text.match(/(?:بطول|طول)\s*(\d+\s*(?:متر|سم))/);
       if (lenMatch) add("الطول", lenMatch[1]);
-
-      const screenMatch = text.match(/(\d+(?:\.\d+)?)\s*بوصة/);
-      if (screenMatch) add("الشاشة", `${screenMatch[1]} بوصة`);
-      else if (/AMOLED/i.test(text)) add("نوع الشاشة", "AMOLED");
-      else if (/شاشة رقمية|شاشة LED|بشاشة ملونة|بشاشة تحكم/i.test(text)) add("الشاشة", "شاشة رقمية مدمجة");
-
       if (/ANC\s*\/\s*ENC/i.test(text)) add("عزل الضوضاء", "ANC / ENC");
-      else if (/ANC|عزل الضوضاء|إلغاء الضوضاء/i.test(text)) add("عزل الضوضاء", "عزل ضوضاء نشط ANC");
-
-      const waterMatch = text.match(/\b(1ATM|IPX\d|IP\d{2})\b/i);
-      if (waterMatch) add("مقاومة الماء", waterMatch[1]);
-
-      const ports = [];
-      if (/Type-C|USB-C/i.test(text)) ports.push("Type-C");
-      if (/Lightning/i.test(text)) ports.push("Lightning");
-      if (/Micro/i.test(text)) ports.push("Micro");
-      if (/3\.5mm/i.test(text)) ports.push("3.5mm");
-      if (/USB-A/i.test(text)) ports.push("USB-A");
-      if (ports.length) add("المنافذ", ports.join(" / "));
-
-      if (/مغناطيسي|لاسلكي/.test(text) && p.cat === "powerbanks") add("الشحن اللاسلكي", "يدعم الشحن المغناطيسي");
-      if (/RGB/i.test(text)) add("الإضاءة", "إضاءة RGB ملونة");
-      if (/كشاف/.test(text)) add("الكشاف", "كشاف LED مدمج");
-      if (/3\s*أساور/.test(text)) add("الملحقات", "3 أساور متنوعة (معدن، جلد، سيليكون)");
-      if (/7\s*أساور|7 في 1/.test(text)) add("الملحقات", "طقم 7 أساور متنوعة");
-      if (/HavyBass/i.test(text)) add("الصوت", "تقنية HavyBass لصوت بيس قوي");
-      if (/مكالمات/.test(text)) add("المكالمات", "يدعم المكالمات بوضوح");
-      if (/كابلات مدمجة/.test(text)) add("السهولة", "كابلات شحن مدمجة");
-      if (/قابلة للطي/.test(text)) add("التصميم", "قابل للطي لسهولة الحمل");
-      if (/حامل/.test(text)) add("الإضافات", "حامل هاتف مدمج");
-
+      else if (/ANC|عزل الضوضاء/i.test(text)) add("عزل الضوضاء", "عزل ضوضاء نشط ANC");
       return rows;
     }
 
     function buildAutoProductSpecs(p) {
-      const catMeta = {
-        chargers: { suitableFor: "الموبايل، التابلت، الشغل، والسفر." },
-        cables: { suitableFor: "الشحن اليومي، نقل البيانات، والسيارة أو المكتب." },
-        powerbanks: { suitableFor: "السفر، الخروجات الطويلة، والطوارئ اليومية." },
-        smartwatches: { suitableFor: "الرياضة، متابعة الإشعارات، والإطلالات اليومية." },
-        airpods: { suitableFor: "المكالمات، الموسيقى، الجيمينج، والتنقل اليومي." },
-        headphones: { suitableFor: "الاستماع الطويل، المذاكرة، السفر، والألعاب." },
-        audio: { suitableFor: "المكالمات، الموسيقى، والاستخدام اليومي العملي." },
-        speakers: { suitableFor: "الخروجات، التجمعات، والمكتب أو المنزل." },
-        phones: { suitableFor: "المكالمات اليومية وكخط احتياطي عملي." },
-        accessories: { suitableFor: "الاستخدام اليومي والهدايا." }
-      };
-
-      const meta = catMeta[p.cat] || { suitableFor: "الاستخدام اليومي." };
       const rows = Array.isArray(p.specs) && p.specs.length ? p.specs : extractTechSpecs(p);
-
       return `
         <div class="tiko-spec-box">
-          <div class="tiko-spec-card">
-            <div class="tiko-spec-bullet">
-              <span class="tiko-check-badge">✓</span>
-              <span>${p.desc || p.title}</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="tiko-spec-label">مناسب لـ</div>
-            <div class="tiko-suitable-bar">
-              <span class="tiko-check-badge">✓</span>
-              <span>${p.suitableFor || meta.suitableFor}</span>
-            </div>
-          </div>
-
-          ${rows.length ? `
-          <div>
-            <div class="tiko-spec-label">المواصفات والمميزات</div>
-            <table class="tiko-specs-table">
-              <tbody>
-                ${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}
-              </tbody>
-            </table>
-          </div>` : ""}
+          <div class="tiko-spec-card"><div class="tiko-spec-bullet"><span class="tiko-check-badge">✓</span><span>${p.desc || p.title}</span></div></div>
+          ${rows.length ? `<div><div class="tiko-spec-label">المواصفات والمميزات</div><table class="tiko-specs-table"><tbody>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table></div>` : ""}
         </div>
       `;
     }
 
     function buildProductModalShelves(currentId) {
       const shelfDefs = [
-        {
-          title: "⚡ عروض وخصومات تيكو",
-          items: PRODUCTS.filter(x => x.id !== currentId && Boolean(x.discount))
-        },
-        {
-          title: "🔋 باور بنك وشواحن سريعة",
-          items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "powerbanks" || x.cat === "chargers"))
-        },
-        {
-          title: "🎧 ايربودز وسماعات رأس وهاند فري",
-          items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "airpods" || x.cat === "headphones" || x.cat === "audio"))
-        },
-        {
-          title: "⌚ ساعات ذكية وسبيكر",
-          items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "smartwatches" || x.cat === "speakers"))
-        },
-        {
-          title: "🔌 كابلات وموبايلات ومستلزمات",
-          items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "cables" || x.cat === "phones" || x.cat === "accessories"))
-        }
+        { title: "⚡ عروض وخصومات تيكو", items: PRODUCTS.filter(x => x.id !== currentId && Boolean(x.discount)) },
+        { title: "🔋 باور بنك وشواحن سريعة", items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "powerbanks" || x.cat === "chargers")) },
+        { title: "🎧 ايربودز وسماعات رأس وهاند فري", items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "airpods" || x.cat === "headphones" || x.cat === "audio")) },
+        { title: "⌚ ساعات ذكية وسبيكر", items: PRODUCTS.filter(x => x.id !== currentId && (x.cat === "smartwatches" || x.cat === "speakers")) }
       ];
+      return `<div class="tiko-shelves-wrap">${shelfDefs.filter(s => s.items.length > 0).map(s => `
+        <section class="tiko-shelf">
+          <div class="tiko-shelf-head"><h4 class="tiko-shelf-title">${s.title}</h4><span class="tiko-shelf-count">${s.items.length} منتج</span></div>
+          <div class="tiko-shelf-track">${s.items.map(item => `
+            <article class="tiko-shelf-card">
+              <div class="tiko-shelf-img" onclick="openProduct(${item.id})">${item.discount ? `<span class="badge-discount" style="font-size:10px;padding:2px 6px;">${item.discount}</span>` : ""}<img src="${item.img}" alt="${item.title}" loading="lazy" /></div>
+              <div class="tiko-shelf-body">
+                <div class="tiko-shelf-name" onclick="openProduct(${item.id})">${item.title}</div>
+                <div class="tiko-shelf-price">${item.price} ج.م</div>
+                <button type="button" class="btn-primary" style="padding:6px;font-size:11.5px;border-radius:9px;" onclick="addToCart(${item.id}, 1, false, false)">أضف</button>
+              </div>
+            </article>
+          `).join("")}</div>
+        </section>
+      `).join("")}</div>`;
+    }
 
-      const shelvesHtml = shelfDefs
-        .filter(s => s.items.length > 0)
-        .map(s => `
-          <section class="tiko-shelf">
-            <div class="tiko-shelf-head">
-              <h4 class="tiko-shelf-title">${s.title}</h4>
-              <span class="tiko-shelf-count">${s.items.length} منتج</span>
+    function renderHomeCategoryShelves() {
+      const wrap = document.getElementById("homeCategoryShelves");
+      const rawQ = (document.getElementById("tikoSearchInput")?.value || "").trim();
+      if (!wrap) return;
+
+      if (rawQ || dealsOnly || activeCat !== "all") {
+        wrap.innerHTML = "";
+        return;
+      }
+
+      const byId = new Map(PRODUCTS.map(p => [p.id, p]));
+      const html = HOME_SHELF_CONFIG.map(cfg => {
+        const items = cfg.productIds.map(id => byId.get(id)).filter(Boolean);
+        if (!items.length) return "";
+        return `
+          <section class="home-shelf" data-shelf-id="${cfg.id}">
+            <div class="home-shelf-head">
+              <h3 class="home-shelf-title">${cfg.title}</h3>
+              <button type="button" class="home-shelf-more" onclick="selectCategory('${cfg.id}'); document.querySelector('.section-head')?.scrollIntoView({ behavior: 'smooth' });">عرض الكل (${items.length})</button>
             </div>
-            <div class="tiko-shelf-track">
-              ${s.items.map(item => `
-                <article class="tiko-shelf-card">
-                  <div class="tiko-shelf-img" onclick="openProduct(${item.id})">
-                    ${item.discount ? `<span class="badge-discount" style="font-size:10px;padding:2px 6px;">${item.discount}</span>` : ""}
+            <div class="home-shelf-track">
+              ${items.map(item => `
+                <article class="home-shelf-card">
+                  <div class="home-shelf-img" onclick="openProduct(${item.id})">
+                    ${item.discount ? `<span class="badge-discount" style="font-size:9.5px;padding:2px 6px;">${item.discount}</span>` : ""}
                     <img src="${item.img}" alt="${item.title}" loading="lazy" />
                   </div>
-                  <div class="tiko-shelf-body">
-                    <div class="tiko-shelf-name" onclick="openProduct(${item.id})">${item.title}</div>
-                    <div class="tiko-shelf-price">${item.price} ج.م</div>
-                    <button type="button" class="btn-primary" style="padding:6px;font-size:11.5px;border-radius:9px;" onclick="addToCart(${item.id}, 1, false, false)">أضف</button>
+                  <div class="home-shelf-body">
+                    <div class="home-shelf-name" onclick="openProduct(${item.id})">${item.title}</div>
+                    <div class="home-shelf-price">${item.price} ج.م</div>
+                    <button type="button" class="btn-primary" style="padding:5px;font-size:11px;border-radius:8px;" onclick="addToCart(${item.id}, 1, false, false)">أضف</button>
                   </div>
                 </article>
               `).join("")}
             </div>
           </section>
-        `)
-        .join("");
+        `;
+      }).join("");
 
-      return `<div class="tiko-shelves-wrap">${shelvesHtml}</div>`;
+      wrap.innerHTML = html;
+      window.dispatchEvent(new CustomEvent("tiko:shelvesRendered"));
     }
 
     function renderCategories() {
@@ -2124,15 +1245,7 @@
       activeCat = catId;
       dealsOnly = false;
       renderCategories();
-      renderProducts();
-    }
-
-    function resetFilters() {
-      activeCat = "all";
-      dealsOnly = false;
-      const sInput = document.getElementById("tikoSearchInput");
-      if (sInput) sInput.value = "";
-      renderCategories();
+      renderHomeCategoryShelves();
       renderProducts();
     }
 
@@ -2144,17 +1257,13 @@
         const matchCat = rawQ ? true : (activeCat === "all" || p.cat === activeCat);
         const matchDeal = !dealsOnly || Boolean(p.discount);
         if (!rawQ) return matchCat && matchDeal;
-
         const catName = CATEGORIES.find(c => c.id === p.cat)?.name || "";
         const hay = normalizeSearchText(`${p.title} ${p.desc} ${p.cat} ${catName}`);
-        const matchSearch = terms.some((t) => t && hay.includes(t));
-        return matchDeal && matchSearch;
+        return matchDeal && terms.some((t) => t && hay.includes(t));
       });
 
       const catObj = CATEGORIES.find(c => c.id === activeCat);
-      document.getElementById("productsHeading").textContent = rawQ
-        ? (dealsOnly ? "عروض البحث" : "نتائج البحث")
-        : (dealsOnly ? "العروض والخصومات" : (catObj ? catObj.name : "المنتجات"));
+      document.getElementById("productsHeading").textContent = rawQ ? "نتائج البحث" : (dealsOnly ? "العروض والخصومات" : (catObj ? catObj.name : "المنتجات"));
       document.getElementById("productsCount").textContent = `${filtered.length} منتج`;
 
       const grid = document.getElementById("productsGrid");
@@ -2162,16 +1271,13 @@
         const suggestion = rawQ ? findSearchSuggestion(rawQ) : "";
         grid.innerHTML = `
           <div style="grid-column: 1 / -1; text-align:center; color:var(--muted); padding:28px 0;">
-            <p style="margin:0 0 10px;">${dealsOnly ? "لا توجد عروض متاحة حالياً." : `لا توجد منتجات مطابقة لـ "${rawQ}".`}</p>
+            <p style="margin:0 0 10px;">لا توجد منتجات مطابقة لـ "${rawQ}".</p>
             ${suggestion ? `<button type="button" class="btn-outline" style="max-width:260px;margin:0 auto;" id="tikoSuggestBtn">هل تقصد: ${suggestion}؟</button>` : ""}
           </div>
         `;
         document.getElementById("tikoSuggestBtn")?.addEventListener("click", () => {
           const inputEl = document.getElementById("tikoSearchInput");
-          if (inputEl) {
-            inputEl.value = suggestion;
-            renderProducts();
-          }
+          if (inputEl) { inputEl.value = suggestion; renderProducts(); }
         });
         return;
       }
@@ -2184,10 +1290,7 @@
           </div>
           <div class="card-body">
             <div class="card-title" onclick="openProduct(${p.id})">${p.title}</div>
-            <div class="prices">
-              <span class="price-now">${p.price} ج.م</span>
-              ${p.oldPrice ? `<span class="price-old">${p.oldPrice} ج.م</span>` : ""}
-            </div>
+            <div class="prices"><span class="price-now">${p.price} ج.م</span>${p.oldPrice ? `<span class="price-old">${p.oldPrice} ج.م</span>` : ""}</div>
             <button type="button" class="btn-primary" onclick="addToCart(${p.id}, 1, false, false)">أضف للسلة</button>
           </div>
         </article>
@@ -2234,65 +1337,29 @@
       const content = document.getElementById("productModalContent");
 
       content.innerHTML = `
-        <div class="sheet-head">
-          <strong>تفاصيل المنتج</strong>
-          <button type="button" class="close-btn" onclick="closeModal('productModal')">×</button>
-        </div>
+        <div class="sheet-head"><strong>تفاصيل المنتج</strong><button type="button" class="close-btn" onclick="closeModal('productModal')">×</button></div>
         <img src="${p.img}" alt="${p.title}" style="width:100%; max-height:290px; object-fit:cover; border-radius:16px; margin-bottom:12px;" />
         ${p.discount ? `<span class="badge-discount" style="position:static; display:inline-block; margin-bottom:8px;">${p.discount}</span>` : ""}
         <h3 style="margin:0 0 8px; font-size:18px; line-height:1.45;">${p.title}</h3>
-        <div class="prices" style="margin-bottom:12px;">
-          <span class="price-now" style="font-size:21px;">${p.price} ج.م</span>
-          ${p.oldPrice ? `<span class="price-old" style="font-size:14px;">${p.oldPrice} ج.م</span>` : ""}
-        </div>
-
+        <div class="prices" style="margin-bottom:12px;"><span class="price-now" style="font-size:21px;">${p.price} ج.م</span>${p.oldPrice ? `<span class="price-old" style="font-size:14px;">${p.oldPrice} ج.م</span>` : ""}</div>
         <div class="tiko-modal-actions">
           <button type="button" id="modalAddCartBtn" class="tiko-btn-add-cart" onclick="addModalToCart(false, this)">أضف إلى السلة</button>
-          <div class="tiko-qty-box">
-            <button type="button" onclick="adjustModalQty(1)">+</button>
-            <span id="modalQtyVal">${modalQty}</span>
-            <button type="button" onclick="adjustModalQty(-1)">-</button>
-          </div>
+          <div class="tiko-qty-box"><button type="button" onclick="adjustModalQty(1)">+</button><span id="modalQtyVal">${modalQty}</span><button type="button" onclick="adjustModalQty(-1)">-</button></div>
         </div>
         <button type="button" class="tiko-btn-buy-now" onclick="addModalToCart(true)">شراء الآن</button>
-
         ${buildAutoProductSpecs(p)}
-
         <div style="margin-top:14px;">${getShippingHTML()}</div>
-
         <div class="related-title">منتجات مشابهة قد تعجبك</div>
-        <div class="related-grid">
-          ${related.map(r => `
-            <div class="card">
-              <div class="card-img" style="aspect-ratio:4/3;" onclick="openProduct(${r.id})">
-                <img src="${r.img}" alt="${r.title}" loading="lazy" />
-              </div>
-              <div class="card-body" style="padding:9px;">
-                <div class="card-title" style="font-size:12px;" onclick="openProduct(${r.id})">${r.title}</div>
-                <div class="price-now" style="font-size:13px;">${r.price} ج.م</div>
-                <button type="button" class="btn-primary" style="padding:7px; font-size:12px;" onclick="addToCart(${r.id}, 1, false, false)">أضف</button>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-
+        <div class="related-grid">${related.map(r => `
+          <div class="card"><div class="card-img" style="aspect-ratio:4/3;" onclick="openProduct(${r.id})"><img src="${r.img}" alt="${r.title}" loading="lazy" /></div>
+          <div class="card-body" style="padding:9px;"><div class="card-title" style="font-size:12px;" onclick="openProduct(${r.id})">${r.title}</div><div class="price-now" style="font-size:13px;">${r.price} ج.م</div><button type="button" class="btn-primary" style="padding:7px; font-size:12px;" onclick="addToCart(${r.id}, 1, false, false)">أضف</button></div></div>
+        `).join("")}</div>
         ${buildProductModalShelves(p.id)}
       `;
 
-      if (modal) {
-        modal.scrollTop = 0;
-        modal.classList.add("open");
-      }
+      if (modal) { modal.scrollTop = 0; modal.classList.add("open"); }
       content.scrollTop = 0;
-      content.scrollTo({ top: 0, behavior: "auto" });
-      requestAnimationFrame(() => {
-        if (modal) modal.scrollTop = 0;
-        content.scrollTop = 0;
-      });
-      setTimeout(() => {
-        if (modal) modal.scrollTop = 0;
-        content.scrollTop = 0;
-      }, 60);
+      content.scrollLeft = 0;
     }
 
     function adjustModalQty(delta) {
@@ -2304,592 +1371,189 @@
     function addModalToCart(goToCheckout, btnEl = null) {
       if (!currentModalProductId) return;
       const targetBtn = btnEl || document.getElementById("modalAddCartBtn");
-
       if (targetBtn && targetBtn.dataset.shaking === "1") return;
-
       const finish = () => {
         if (targetBtn) delete targetBtn.dataset.shaking;
         closeModal("productModal");
         addToCart(currentModalProductId, modalQty, true, goToCheckout);
       };
-
       if (targetBtn && !goToCheckout) {
         targetBtn.dataset.shaking = "1";
         targetBtn.classList.remove("tiko-btn-shake");
         void targetBtn.offsetWidth;
         targetBtn.classList.add("tiko-btn-shake");
         setTimeout(finish, 560);
-      } else {
-        finish();
-      }
-    }
-
-    function getSavedAccount() {
-      try {
-        return JSON.parse(localStorage.getItem("tiko_user_account") || "null");
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function fillCheckoutFromAccount() {
-      const acc = getSavedAccount();
-      if (!acc) return;
-      const nameEl = document.getElementById("custName");
-      const phoneEl = document.getElementById("custPhone");
-      const govEl = document.getElementById("custGov");
-      const areaEl = document.getElementById("custArea");
-      if (nameEl && !nameEl.value && acc.name) nameEl.value = acc.name;
-      if (phoneEl && !phoneEl.value && acc.phone) phoneEl.value = acc.phone;
-      if (govEl && acc.gov && SHIPPING_BY_GOV[acc.gov]) {
-        govEl.value = acc.gov;
-        if (typeof updateCheckoutTotal === "function") updateCheckoutTotal();
-      }
-      if (areaEl && !areaEl.value && acc.area) areaEl.value = acc.area;
+      } else { finish(); }
     }
 
     function openCart(goToCheckout = false) {
-      try {
-        closeModal("productModal");
-        closeModal("accountModal");
-        if (!Array.isArray(cart)) cart = [];
-        checkoutView = Boolean(goToCheckout);
-        renderCartModal();
-        const modal = document.getElementById("cartModal");
-        if (modal) modal.classList.add("open");
-        setTimeout(fillCheckoutFromAccount, 40);
-      } catch (err) {
-        localStorage.removeItem("tiko_cart");
-        cart = [];
-        checkoutView = false;
-        renderCartModal();
-        document.getElementById("cartModal")?.classList.add("open");
-      }
+      closeModal("productModal");
+      closeModal("accountModal");
+      checkoutView = Boolean(goToCheckout);
+      renderCartModal();
+      document.getElementById("cartModal")?.classList.add("open");
     }
 
     function renderCartModal() {
       const subtotal = getSubtotal();
       const shipping = cart.length === 0 ? 0 : (subtotal >= FREE_SHIPPING_GOAL ? 0 : 60);
       const wrap = document.getElementById("cartModalContent");
-
       if (cart.length === 0) {
-        wrap.innerHTML = `
-          <div class="sheet-head">
-            <strong>سلة التسوق</strong>
-            <button type="button" class="close-btn" onclick="closeModal('cartModal')">×</button>
-          </div>
-          <p style="text-align:center; color:var(--muted); padding:36px 0;">السلة فاضية حالياً. أضف منتجاً للبدء.</p>
-          <button type="button" class="btn-primary" onclick="closeModal('cartModal')">تصفح المنتجات</button>
-        `;
+        wrap.innerHTML = `<div class="sheet-head"><strong>سلة التسوق</strong><button type="button" class="close-btn" onclick="closeModal('cartModal')">×</button></div><p style="text-align:center; color:var(--muted); padding:36px 0;">السلة فاضية حالياً.</p><button type="button" class="btn-primary" onclick="closeModal('cartModal')">تصفح المنتجات</button>`;
         return;
       }
-
       if (!checkoutView) {
         wrap.innerHTML = `
-          <div class="sheet-head">
-            <strong>سلة التسوق</strong>
-            <button type="button" class="close-btn" onclick="closeModal('cartModal')">×</button>
-          </div>
+          <div class="sheet-head"><strong>سلة التسوق</strong><button type="button" class="close-btn" onclick="closeModal('cartModal')">×</button></div>
           ${getShippingHTML()}
-          ${cart.map(item => `
-            <div class="cart-item">
-              <img src="${item.img}" alt="${item.title}" />
-              <div class="cart-item-info">
-                <div style="font-size:13px; font-weight:700; line-height:1.35;">${item.title}</div>
-                <div style="color:var(--red); font-weight:800; font-size:13px; margin-top:4px;">${item.price * item.qty} ج.م</div>
-              </div>
-              <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-                <div class="qty-box">
-                  <button type="button" onclick="changeQty(${item.id}, -1)">-</button>
-                  <span>${item.qty}</span>
-                  <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
-                </div>
-                <button type="button" class="trash-btn" title="حذف" aria-label="حذف المنتج" onclick="removeItem(${item.id})">${TRASH_ICON_SVG}</button>
-              </div>
-            </div>
-          `).join("")}
-          <div class="summary-box">
-            <div class="summary-row"><span>إجمالي المنتجات</span><strong>${subtotal} ج.م</strong></div>
-            <div class="summary-row"><span>الشحن التقديري</span><span>${shipping === 0 ? "مجاني" : shipping + " ج.م"}</span></div>
-          </div>
-          <button type="button" class="btn-primary" onclick="checkoutView = true; renderCartModal(); setTimeout(fillCheckoutFromAccount, 30);">إتمام الشراء</button>
+          ${cart.map(item => `<div class="cart-item"><img src="${item.img}" alt="${item.title}" /><div class="cart-item-info"><div style="font-size:13px;font-weight:700;">${item.title}</div><div style="color:var(--red);font-weight:800;font-size:13px;margin-top:4px;">${item.price * item.qty} ج.م</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div class="qty-box"><button type="button" onclick="changeQty(${item.id},-1)">-</button><span>${item.qty}</span><button type="button" onclick="changeQty(${item.id},1)">+</button></div><button type="button" class="trash-btn" onclick="removeItem(${item.id})">${TRASH_ICON_SVG}</button></div></div>`).join("")}
+          <div class="summary-box"><div class="summary-row"><span>إجمالي المنتجات</span><strong>${subtotal} ج.م</strong></div><div class="summary-row"><span>الشحن التقديري</span><span>${shipping === 0 ? "مجاني" : shipping + " ج.م"}</span></div></div>
+          <button type="button" class="btn-primary" onclick="checkoutView = true; renderCartModal();">إتمام الشراء</button>
         `;
-        wrap.scrollTop = 0;
         return;
       }
-
-      const govOptions = Object.keys(SHIPPING_BY_GOV)
-        .map(g => `<option value="${g}">${g} (${SHIPPING_BY_GOV[g]} ج.م)</option>`)
-        .join("");
-
+      const govOptions = Object.keys(SHIPPING_BY_GOV).map(g => `<option value="${g}">${g} (${SHIPPING_BY_GOV[g]} ج.م)</option>`).join("");
       wrap.innerHTML = `
-        <div class="sheet-head">
-          <strong>إتمام الطلب</strong>
-          <button type="button" class="close-btn" onclick="closeModal('cartModal')">×</button>
-        </div>
+        <div class="sheet-head"><strong>إتمام الطلب</strong><button type="button" class="close-btn" onclick="closeModal('cartModal')">×</button></div>
         <button type="button" class="btn-outline" style="margin-bottom:14px;" onclick="checkoutView = false; renderCartModal();">← رجوع للسلة</button>
-        ${getShippingHTML()}
-
-        <div class="field">
-          <label>الاسم بالكامل *</label>
-          <input id="custName" type="text" placeholder="اكتب اسمك" required />
-        </div>
-        <div class="field">
-          <label>رقم الهاتف *</label>
-          <input id="custPhone" type="tel" placeholder="01xxxxxxxxx" required />
-        </div>
-        <div class="field">
-          <label>المحافظة *</label>
-          <select id="custGov" onchange="updateCheckoutTotal()">${govOptions}</select>
-        </div>
-        <div class="field">
-          <label>المنطقة السكنية / العنوان التفصيلي *</label>
-          <input id="custArea" type="text" placeholder="مثال: حدائق أكتوبر - الحي ... عمارة ..." required />
-        </div>
-        <div class="field">
-          <label>رقم هاتف بديل (اختياري)</label>
-          <input id="custAltPhone" type="tel" placeholder="01xxxxxxxxx" />
-        </div>
-        <div class="field">
-          <label>ملاحظات (اختياري)</label>
-          <textarea id="custNotes" rows="2" placeholder="أي ملاحظات للتوصيل..."></textarea>
-        </div>
-
-        <label style="display:block; font-size:13px; font-weight:800; margin-bottom:6px;">اختر وسيلة الدفع</label>
-        <div class="pay-option active" id="payCod" onclick="selectPay('cod')">
-          <input type="radio" name="payMethod" value="دفع عند الاستلام" checked />
-          <div>
-            <strong>دفع عند الاستلام</strong>
-            <div class="wallet-note">ادفع نقداً عند استلام طلبك</div>
-          </div>
-        </div>
-        <div class="pay-option" id="payWallet" onclick="selectPay('wallet')">
-          <input type="radio" name="payMethod" value="محافظ كاش / InstaPay" />
-          <div>
-            <strong>محافظ كاش / InstaPay</strong>
-            <div class="wallet-note">حوّل إلى: <strong>${WALLET_INFO}</strong> وأرفق صورة التحويل في واتساب</div>
-          </div>
-        </div>
-
+        <div class="field"><label>الاسم بالكامل *</label><input id="custName" type="text" placeholder="اكتب اسمك" /></div>
+        <div class="field"><label>رقم الهاتف *</label><input id="custPhone" type="tel" placeholder="01xxxxxxxxx" /></div>
+        <div class="field"><label>المحافظة *</label><select id="custGov" onchange="updateCheckoutTotal()">${govOptions}</select></div>
+        <div class="field"><label>العنوان التفصيلي *</label><input id="custArea" type="text" placeholder="المنطقة - الشارع - العمارة" /></div>
+        <div class="pay-option active" id="payCod" onclick="selectPay('cod')"><input type="radio" name="payMethod" value="دفع عند الاستلام" checked /><div><strong>دفع عند الاستلام</strong></div></div>
+        <div class="pay-option" id="payWallet" onclick="selectPay('wallet')"><input type="radio" name="payMethod" value="محافظ كاش / InstaPay" /><div><strong>محافظ كاش / InstaPay</strong><div class="wallet-note">${WALLET_INFO}</div></div></div>
         <div class="summary-box" id="checkoutSummary"></div>
         <button type="button" class="btn-primary" onclick="submitWhatsAppOrder()">إتمام الطلب عبر واتساب</button>
       `;
-      wrap.scrollTop = 0;
       updateCheckoutTotal();
     }
 
     function selectPay(type) {
       document.getElementById("payCod").classList.toggle("active", type === "cod");
       document.getElementById("payWallet").classList.toggle("active", type === "wallet");
-      const radios = document.getElementsByName("payMethod");
-      radios[0].checked = type === "cod";
-      radios[1].checked = type === "wallet";
     }
 
     function updateCheckoutTotal() {
       const gov = document.getElementById("custGov")?.value || "القاهرة";
       const subtotal = getSubtotal();
       const shipping = subtotal >= FREE_SHIPPING_GOAL ? 0 : (SHIPPING_BY_GOV[gov] || 60);
-      const total = subtotal + shipping;
       const box = document.getElementById("checkoutSummary");
-      if (!box) return;
-      box.innerHTML = `
-        <div class="summary-row"><span>إجمالي المنتجات</span><span>${subtotal} ج.م</span></div>
-        <div class="summary-row"><span>الشحن (${gov})</span><span>${shipping === 0 ? "مجاني" : shipping + " ج.م"}</span></div>
-        <div class="summary-total"><span>الإجمالي النهائي</span><span>${total} ج.م</span></div>
-      `;
+      if (box) box.innerHTML = `<div class="summary-row"><span>المنتجات</span><span>${subtotal} ج.م</span></div><div class="summary-row"><span>الشحن</span><span>${shipping === 0 ? "مجاني" : shipping + " ج.م"}</span></div><div class="summary-total"><span>الإجمالي</span><span>${subtotal + shipping} ج.م</span></div>`;
     }
 
     function submitWhatsAppOrder() {
       const name = (document.getElementById("custName")?.value || "").trim();
-      const phone = (document.getElementById("custPhone")?.value || "").trim();
+      const phone = (document.getElementById("custPhone")?.value || "").trim().replace(/\D/g, "");
       const gov = document.getElementById("custGov")?.value || "القاهرة";
       const area = (document.getElementById("custArea")?.value || "").trim();
-      const altPhone = (document.getElementById("custAltPhone")?.value || "").trim();
-      const notes = (document.getElementById("custNotes")?.value || "").trim();
-      const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "دفع عند الاستلام";
-
-      const cleanPhone = phone.replace(/\D/g, "");
-      if (!name || !area || !/^01[0125]\d{8}$/.test(cleanPhone)) {
-        alert("من فضلك اكتب الاسم، رقم موبايل مصري صحيح (11 رقم)، والعنوان/المنطقة.");
-        return;
-      }
-
+      if (!name || !area || !/^01[0125]\d{8}$/.test(phone)) { alert("اكتب الاسم ورقم موبايل صحيح والعنوان."); return; }
       const subtotal = getSubtotal();
       const shipping = subtotal >= FREE_SHIPPING_GOAL ? 0 : (SHIPPING_BY_GOV[gov] || 60);
-      const total = subtotal + shipping;
-      const itemsLines = cart.map((i, idx) => `${idx + 1}. ${i.title} × ${i.qty} = ${i.price * i.qty} ج.م`).join("\n");
-
-      const msg = [
-        "طلب جديد - متجر تيكو",
-        `الاسم: ${name}`,
-        `الموبايل: ${cleanPhone}`,
-        altPhone ? `موبايل بديل: ${altPhone}` : null,
-        `المحافظة: ${gov}`,
-        `العنوان: ${area}`,
-        `الدفع: ${payMethod}`,
-        notes ? `ملاحظات: ${notes}` : null,
-        "--------------------",
-        itemsLines,
-        "--------------------",
-        `المنتجات: ${subtotal} ج.م`,
-        `الشحن: ${shipping === 0 ? "مجاني" : shipping + " ج.م"}`,
-        `الإجمالي: ${total} ج.م`
-      ].filter(Boolean).join("\n");
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+      const lines = cart.map((i, idx) => `${idx + 1}. ${i.title} × ${i.qty} = ${i.price * i.qty} ج.م`).join("\n");
+      const msg = ["طلب جديد - متجر تيكو", `الاسم: ${name}`, `الموبايل: ${phone}`, `المحافظة: ${gov}`, `العنوان: ${area}`, "----", lines, "----", `الإجمالي: ${subtotal + shipping} ج.م`].join("\n");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function openAccountModal() {
-      closeModal("cartModal");
-      closeModal("productModal");
-      const acc = getSavedAccount();
-      const modal = document.getElementById("accountModal");
+      closeModal("cartModal"); closeModal("productModal");
+      const acc = JSON.parse(localStorage.getItem("tiko_user_account") || "null");
       const box = document.getElementById("accountModalContent");
-      if (!modal || !box) return;
-
-      const govOptions = Object.keys(SHIPPING_BY_GOV)
-        .map(g => `<option value="${g}" ${acc?.gov === g ? "selected" : ""}>${g}</option>`)
-        .join("");
-
-      box.innerHTML = `
-        <div class="sheet-head">
-          <strong>${acc ? "حسابي في تيكو" : "تسجيل الدخول / إنشاء حساب"}</strong>
-          <button type="button" class="close-btn" onclick="closeModal('accountModal')">×</button>
-        </div>
-
-        <div class="field">
-          <label>الاسم بالكامل *</label>
-          <input id="accName" type="text" placeholder="مثال: عبد الرحمن" value="${acc?.name || ""}" />
-        </div>
-        <div class="field">
-          <label>رقم التليفون أو البريد الإلكتروني *</label>
-          <input id="accContact" type="text" placeholder="01xxxxxxxxx أو name@example.com" value="${acc?.contact || ""}" />
-        </div>
-        <div class="field">
-          <label>المحافظة الافتراضية</label>
-          <select id="accGov">${govOptions}</select>
-        </div>
-        <div class="field">
-          <label>العنوان الافتراضي</label>
-          <input id="accArea" type="text" placeholder="مثال: حدائق أكتوبر..." value="${acc?.area || ""}" />
-        </div>
-
-        <button type="button" class="btn-primary" id="saveAccountBtn">حفظ بيانات الحساب</button>
-        ${acc ? `<button type="button" class="btn-outline" id="logoutAccountBtn" style="margin-top:8px;">تسجيل الخروج</button>` : ""}
-
-        <div class="wallet-note" style="margin-top:12px;">
-          يتم حفظ بياناتك على جهازك الحالي لتعبئة بيانات الطلب تلقائياً. للتواصل المباشر:
-          <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">واتساب تيكو</a>
-        </div>
-      `;
-
-      document.getElementById("saveAccountBtn")?.addEventListener("click", () => {
-        const name = (document.getElementById("accName")?.value || "").trim();
-        const contact = (document.getElementById("accContact")?.value || "").trim();
-        const gov = document.getElementById("accGov")?.value || "القاهرة";
-        const area = (document.getElementById("accArea")?.value || "").trim();
-
-        const cleanContactPhone = contact.replace(/\D/g, "");
-        const isPhone = /^01[0125]\d{8}$/.test(cleanContactPhone);
-        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-
-        if (!name || (!isPhone && !isEmail)) {
-          alert("اكتب الاسم ورقم موبايل مصري صحيح أو بريد إلكتروني صحيح.");
-          return;
-        }
-
-        const payload = {
-          name,
-          contact,
-          phone: isPhone ? cleanContactPhone : "",
-          email: isEmail ? contact : "",
-          gov,
-          area
-        };
-        localStorage.setItem("tiko_user_account", JSON.stringify(payload));
-        showToast("تم حفظ بيانات حسابك");
-        closeModal("accountModal");
-      });
-
-      document.getElementById("logoutAccountBtn")?.addEventListener("click", () => {
-        localStorage.removeItem("tiko_user_account");
-        showToast("تم تسجيل الخروج");
-        closeModal("accountModal");
-      });
-
-      modal.classList.add("open");
+      box.innerHTML = `<div class="sheet-head"><strong>حسابي</strong><button type="button" class="close-btn" onclick="closeModal('accountModal')">×</button></div><div class="field"><label>الاسم</label><input id="accName" type="text" value="${acc?.name || ""}" /></div><div class="field"><label>الموبايل</label><input id="accPhone" type="tel" value="${acc?.phone || ""}" /></div><button type="button" class="btn-primary" id="saveAccBtn">حفظ</button>`;
+      document.getElementById("saveAccBtn").onclick = () => {
+        localStorage.setItem("tiko_user_account", JSON.stringify({ name: document.getElementById("accName").value.trim(), phone: document.getElementById("accPhone").value.trim() }));
+        showToast("تم الحفظ"); closeModal("accountModal");
+      };
+      document.getElementById("accountModal").classList.add("open");
     }
 
-    function closeModal(id) {
-      document.getElementById(id)?.classList.remove("open");
+    function closeModal(id) { document.getElementById(id)?.classList.remove("open"); }
+    function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    // Gaming Hub
+    const GAMING_WHATSAPP = "201121492947";
+    const GAMING_CATALOG = {
+      pubg: [{ id: 201, title: "60 شدة ببجي", price: 60 }, { id: 205, title: "660 شدة ببجي", price: 540 }],
+      freefire: [{ id: 301, title: "50 جوهرة فري فاير", price: 40 }, { id: 306, title: "1,060 جوهرة فري فاير", price: 635 }]
+    };
+    let currentGameTab = "pubg", selectedGamingItem = null;
+    function openGamingHub() { renderGamingTabs(); renderGamingGrid(currentGameTab); document.getElementById("gamingSection").classList.add("open"); }
+    function closeGamingHub() { document.getElementById("gamingSection").classList.remove("open"); }
+    function renderGamingTabs() {
+      document.querySelector("#gamingSection .gaming-tabs").innerHTML = Object.keys(GAMING_CATALOG).map(k => `<button type="button" class="gaming-tab-btn ${k === currentGameTab ? "active" : ""}" onclick="currentGameTab='${k}';openGamingHub();">${k === "pubg" ? "ببجي" : "فري فاير"}</button>`).join("");
+    }
+    function renderGamingGrid(k) {
+      document.getElementById("gamingGrid").innerHTML = (GAMING_CATALOG[k] || []).map(item => `<div class="gaming-card"><div class="gaming-thumb">🎮</div><div style="font-weight:700;font-size:13px;">${item.title}</div><div class="gaming-price">${item.price} ج.م</div><button type="button" class="gaming-order-btn" onclick="selectedGamingItem={id:${item.id},title:'${item.title}',price:${item.price}};document.getElementById('modalPkgTitle').textContent='${item.title}';document.getElementById('modalPkgPrice').textContent='${item.price} ج.م';document.getElementById('gamingModal').style.display='flex';">اطلب الآن</button></div>`).join("");
+    }
+    function closeGamingModal() { document.getElementById("gamingModal").style.display = "none"; }
+    function submitGamingOrder() {
+      const id = document.getElementById("gPlayerId").value.trim();
+      if (!id) { alert("اكتب Player ID"); return; }
+      window.open(`https://wa.me/${GAMING_WHATSAPP}?text=${encodeURIComponent(`طلب شحن: ${selectedGamingItem.title}\nID: ${id}`)}`, "_blank");
+      closeGamingModal();
     }
 
-    function closeOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
-
-    closeModal("cartModal");
-    closeModal("productModal");
-    closeModal("accountModal");
     renderCategories();
+    renderHomeCategoryShelves();
     renderProducts();
     updateCartBadge();
     updateShippingBar();
   </script>
 
   <script>
-    const GAMING_WHATSAPP = "201121492947";
-
-    const GAME_LABELS = {
-      pubg: "ببجي موبايل (PUBG)",
-      freefire: "فري فاير (Free Fire)"
-    };
-
-    const GAMING_CATALOG = {
-      pubg: [
-        { id: 201, title: "60 شدة ببجي", price: 60, deliveryMethod: "id" },
-        { id: 202, title: "180 شدة ببجي", price: 170, deliveryMethod: "id" },
-        { id: 203, title: "325 شدة ببجي", price: 275, deliveryMethod: "id" },
-        { id: 204, title: "385 شدة ببجي", price: 330, deliveryMethod: "id" },
-        { id: 205, title: "660 شدة ببجي", price: 540, deliveryMethod: "id" },
-        { id: 206, title: "720 شدة ببجي", price: 600, deliveryMethod: "id" },
-        { id: 207, title: "1,800 شدة ببجي", price: 1350, deliveryMethod: "id" },
-        { id: 208, title: "3,850 شدة ببجي", price: 2600, deliveryMethod: "id" },
-        { id: 209, title: "8,100 شدة ببجي", price: 5500, deliveryMethod: "id" },
-        { id: 210, title: "12,000 شدة ببجي", price: 8000, deliveryMethod: "id" },
-        { id: 211, title: "16,200 شدة ببجي", price: 10100, deliveryMethod: "id" },
-        { id: 212, title: "برايم عادي ببجي", price: 60, deliveryMethod: "id" },
-        { id: 213, title: "برايم بلس ببجي", price: 540, deliveryMethod: "id" }
-      ],
-      freefire: [
-        { id: 301, title: "50 جوهرة فري فاير", price: 40, deliveryMethod: "id" },
-        { id: 302, title: "100 جوهرة فري فاير", price: 75, deliveryMethod: "id" },
-        { id: 303, title: "210 جوهرة فري فاير", price: 140, deliveryMethod: "id" },
-        { id: 304, title: "310 جوهرة فري فاير", price: 200, deliveryMethod: "id" },
-        { id: 305, title: "520 جوهرة فري فاير", price: 325, deliveryMethod: "id" },
-        { id: 306, title: "1,060 جوهرة فري فاير", price: 635, deliveryMethod: "id" },
-        { id: 307, title: "2,200 جوهرة فري فاير", price: 1200, deliveryMethod: "id" },
-        { id: 308, title: "العضوية الأسبوعية فري فاير", price: 130, deliveryMethod: "id" },
-        { id: 309, title: "العضوية الشهرية فري فاير", price: 595, deliveryMethod: "id" }
-      ]
-    };
-
-    let currentGameTab = "pubg";
-    let selectedGamingItem = null;
-
-    function getGamingIconSvg(gameKey) {
-      if (gameKey === "freefire") {
-        return (
-          '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
-          '<polygon points="24,4 42,18 24,44 6,18" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>' +
-          '<polygon points="24,4 33,18 24,44 15,18" fill="#BAE6FD" opacity="0.75"/>' +
-          '<line x1="6" y1="18" x2="42" y2="18" stroke="#E0F2FE" stroke-width="2"/>' +
-          "</svg>"
-        );
-      }
-      return (
-        '<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
-        '<rect x="7" y="9" width="34" height="30" rx="7" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>' +
-        '<rect x="12" y="14" width="24" height="20" rx="4" fill="#FEF3C7" opacity="0.35"/>' +
-        '<text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Arial,sans-serif">UC</text>' +
-        "</svg>"
-      );
-    }
-
-    function renderGamingTabs() {
-      const tabsWrap = document.querySelector("#gamingSection .gaming-tabs");
-      if (!tabsWrap) return;
-      const keys = Object.keys(GAMING_CATALOG);
-      if (!keys.includes(currentGameTab)) currentGameTab = keys[0] || "pubg";
-      tabsWrap.innerHTML = keys.map(function (key) {
-        const active = key === currentGameTab ? "active" : "";
-        const label = GAME_LABELS[key] || key;
-        return '<button type="button" class="gaming-tab-btn ' + active + '" onclick="showGameTab(\'' + key + '\', this)">' + label + "</button>";
-      }).join("");
-    }
-
-    function openGamingHub() {
-      const sec = document.getElementById("gamingSection");
-      if (!sec) return;
-      renderGamingTabs();
-      renderGamingGrid(currentGameTab);
-      sec.classList.add("open");
-    }
-
-    function closeGamingHub() {
-      document.getElementById("gamingSection")?.classList.remove("open");
-    }
-
-    function renderGamingGrid(gameKey) {
-      const grid = document.getElementById("gamingGrid");
-      if (!grid) return;
-      const items = GAMING_CATALOG[gameKey] || [];
-      grid.innerHTML = "";
-      items.forEach(function (item) {
-        const modeLabel = item.deliveryMethod === "account" ? "شحن بالأكونت" : "شحن بالـ ID";
-        const card = document.createElement("div");
-        card.className = "gaming-card";
-        card.innerHTML =
-          '<div class="gaming-thumb">' + getGamingIconSvg(gameKey) + "</div>" +
-          '<div style="font-weight:700;font-size:14px;">' + item.title + "</div>" +
-          '<div class="gaming-price">' + item.price + " ج.م</div>" +
-          '<span class="gaming-badge">' + modeLabel + "</span>" +
-          '<button type="button" class="gaming-order-btn" onclick="openGamingModal(\'' + gameKey + "'," + item.id + ')">اطلب الآن</button>';
-        grid.appendChild(card);
-      });
-    }
-
-    function showGameTab(gameKey, btn) {
-      currentGameTab = gameKey;
-      document.querySelectorAll(".gaming-tab-btn").forEach(function (b) {
-        b.classList.remove("active");
-      });
-      if (btn) btn.classList.add("active");
-      renderGamingGrid(gameKey);
-    }
-
-    function openGamingModal(gameKey, itemId) {
-      const item = (GAMING_CATALOG[gameKey] || []).find(function (x) {
-        return x.id === itemId;
-      });
-      if (!item) return;
-      selectedGamingItem = item;
-
-      document.getElementById("modalPkgTitle").textContent = item.title;
-      document.getElementById("modalPkgPrice").textContent = item.price + " ج.م";
-
-      const isAccount = item.deliveryMethod === "account";
-      document.getElementById("gIdField").style.display = isAccount ? "none" : "block";
-      document.getElementById("gAccountField").style.display = isAccount ? "block" : "none";
-      document.getElementById("gamingModal").style.display = "flex";
-    }
-
-    function closeGamingModal() {
-      document.getElementById("gamingModal").style.display = "none";
-    }
-
-    function submitGamingOrder() {
-      if (!selectedGamingItem) return;
-      const name = document.getElementById("gCustName").value.trim();
-      const phone = document.getElementById("gCustPhone").value.trim();
-      const playerId = document.getElementById("gPlayerId").value.trim();
-      const accountInfo = document.getElementById("gAccountInfo").value.trim();
-      const isAccount = selectedGamingItem.deliveryMethod === "account";
-
-      if (!isAccount && !playerId) {
-        alert("من فضلك اكتب رقم اللاعب (Player ID / UID)");
-        document.getElementById("gPlayerId").focus();
-        return;
-      }
-
-      const parts = [
-        "طلب شحن ألعاب - متجر تيكو",
-        "الباقة: " + selectedGamingItem.title,
-        "السعر: " + selectedGamingItem.price + " ج.م",
-        "طريقة الشحن: " + (isAccount ? "بالأكونت" : "بالـ ID"),
-        isAccount
-          ? "تفاصيل الأكونت: " + (accountInfo || "سيتم إرسالها في الشات")
-          : "Player ID / UID: " + playerId,
-        "الاسم: " + (name || "-"),
-        "الموبايل: " + (phone || "-"),
-        "الدفع: أونلاين (InstaPay / محفظة كاش) - بدون شحن أو دفع عند الاستلام."
-      ];
-
-      const url = "https://wa.me/" + GAMING_WHATSAPP + "?text=" + encodeURIComponent(parts.join("\n"));
-      window.open(url, "_blank", "noopener");
-      closeGamingModal();
-    }
-
-    renderGamingTabs();
-    renderGamingGrid(currentGameTab);
-  </script>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-  </script>
-
-  <script>
+    // دوران تلقائي للأقسام العلوية + كل رف قسم يلف شمال لوحده
     (function () {
-      let viewDepth = 0;
-      let handlingPopState = false;
+      const timers = new Map();
 
-      function isAnyFullViewOpen() {
-        return Boolean(
-          document.getElementById("productModal")?.classList.contains("open") ||
-          document.getElementById("cartModal")?.classList.contains("open") ||
-          document.getElementById("accountModal")?.classList.contains("open") ||
-          document.getElementById("gamingSection")?.classList.contains("open") ||
-          (document.getElementById("gamingModal")?.style.display === "flex")
-        );
-      }
+      function setupAutoTrack(el, intervalMs, stepFallback = 148) {
+        if (!el) return;
+        if (timers.has(el)) clearInterval(timers.get(el));
 
-      function syncBodyLock(justOpened = false) {
-        const open = isAnyFullViewOpen();
-        document.body.classList.toggle("app-view-open", open);
+        let pausedUntil = 0;
+        const pause = (ms = 4500) => { pausedUntil = Date.now() + ms; };
 
-        if (open && justOpened && !handlingPopState && viewDepth === 0) {
-          history.pushState({ tikoView: true }, "", location.href);
-          viewDepth = 1;
-        } else if (!open) {
-          viewDepth = 0;
+        if (!el.dataset.tikoBound) {
+          el.dataset.tikoBound = "1";
+          el.addEventListener("pointerdown", () => pause(6000), { passive: true });
+          el.addEventListener("touchstart", () => pause(6000), { passive: true });
+          el.addEventListener("wheel", () => pause(4500), { passive: true });
+          el.addEventListener("mouseenter", () => pause(999999));
+          el.addEventListener("mouseleave", () => pause(400));
         }
+
+        const id = setInterval(() => {
+          if (document.hidden || Date.now() < pausedUntil) return;
+          if (el.scrollWidth <= el.clientWidth + 4) return;
+
+          const maxScroll = el.scrollWidth - el.clientWidth;
+          const current = Math.abs(el.scrollLeft);
+
+          if (current >= maxScroll - 8) {
+            el.classList.add("is-auto-scrolling");
+            el.scrollTo({ left: 0, behavior: "auto" });
+            requestAnimationFrame(() => el.classList.remove("is-auto-scrolling"));
+            return;
+          }
+
+          const firstCard = el.firstElementChild;
+          const gap = parseFloat(getComputedStyle(el).gap) || 10;
+          const step = firstCard ? firstCard.offsetWidth + gap : stepFallback;
+          const dir = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+          el.scrollBy({ left: dir * step, behavior: "smooth" });
+        }, intervalMs);
+
+        timers.set(el, id);
       }
 
-      function wrapOpen(fnName) {
-        const orig = window[fnName];
-        if (typeof orig !== "function") return;
-        window[fnName] = function (...args) {
-          const wasOpen = isAnyFullViewOpen();
-          const res = orig.apply(this, args);
-          syncBodyLock(!wasOpen);
-          return res;
-        };
+      function initAllTracks() {
+        setupAutoTrack(document.getElementById("categoriesContainer"), 2400, 90);
+        document.querySelectorAll(".home-shelf-track").forEach((track, idx) => {
+          setupAutoTrack(track, 2800 + (idx % 3) * 350, 148);
+        });
       }
 
-      wrapOpen("openProduct");
-      wrapOpen("openCart");
-      wrapOpen("openAccountModal");
-      wrapOpen("openGamingHub");
-
-      const origCloseModal = window.closeModal;
-      if (typeof origCloseModal === "function") {
-        window.closeModal = function (id) {
-          origCloseModal(id);
-          syncBodyLock(false);
-        };
-      }
-
-      const origCloseGamingHub = window.closeGamingHub;
-      if (typeof origCloseGamingHub === "function") {
-        window.closeGamingHub = function () {
-          origCloseGamingHub();
-          syncBodyLock(false);
-        };
-      }
-
-      window.addEventListener("popstate", () => {
-        if (!isAnyFullViewOpen()) {
-          viewDepth = 0;
-          return;
-        }
-        handlingPopState = true;
-        if (typeof closeGamingModal === "function") closeGamingModal();
-        if (typeof closeGamingHub === "function") closeGamingHub();
-        if (typeof closeModal === "function") {
-          closeModal("productModal");
-          closeModal("cartModal");
-          closeModal("accountModal");
-        }
-        viewDepth = 0;
-        document.body.classList.remove("app-view-open");
-        handlingPopState = false;
-      });
+      window.addEventListener("tiko:shelvesRendered", initAllTracks);
+      window.addEventListener("load", () => setTimeout(initAllTracks, 700));
+      initAllTracks();
     })();
   </script>
 
@@ -2897,139 +1561,20 @@
     (function () {
       const input = document.getElementById("tikoSearchInput");
       const form = document.getElementById("tikoSearchForm");
-      const menuBtn = document.getElementById("tikoMenuBtn");
-      const headerCartBtn = document.getElementById("tikoHeaderCart");
-
-      function runSearch() {
-        dealsOnly = false;
-        if (typeof renderProducts === "function") renderProducts();
-        document.getElementById("productsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-
-      form?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        runSearch();
-      });
-
-      input?.addEventListener("input", () => {
-        if (typeof renderProducts === "function") renderProducts();
-      });
-
-      menuBtn?.addEventListener("click", () => {
-        document.getElementById("categoriesContainer")?.scrollIntoView({ behavior: "smooth" });
-      });
-
-      headerCartBtn?.addEventListener("click", () => {
-        if (typeof openCart === "function") openCart(false);
-      });
-
+      form?.addEventListener("submit", (e) => { e.preventDefault(); renderHomeCategoryShelves(); renderProducts(); });
+      input?.addEventListener("input", () => { renderHomeCategoryShelves(); renderProducts(); });
+      document.getElementById("tikoHeaderCart")?.addEventListener("click", () => openCart(false));
       document.querySelectorAll(".tiko-nav-item").forEach((btn) => {
         btn.addEventListener("click", () => {
           const action = btn.dataset.action;
           document.querySelectorAll(".tiko-nav-item").forEach((b) => b.classList.remove("is-active"));
           btn.classList.add("is-active");
-
-          if (action === "search") {
-            dealsOnly = false;
-            renderProducts();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            setTimeout(() => input?.focus(), 250);
-          } else if (action === "categories") {
-            dealsOnly = false;
-            renderProducts();
-            document.getElementById("categoriesContainer")?.scrollIntoView({ behavior: "smooth" });
-          } else if (action === "deals") {
-            dealsOnly = true;
-            renderProducts();
-            document.querySelector(".section-head")?.scrollIntoView({ behavior: "smooth", block: "start" });
-          } else if (action === "cart") {
-            if (typeof openCart === "function") openCart(false);
-          } else if (action === "account") {
-            if (typeof openAccountModal === "function") openAccountModal();
-          }
+          if (action === "search") { activeCat = "all"; dealsOnly = false; renderCategories(); renderHomeCategoryShelves(); renderProducts(); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => input?.focus(), 200); }
+          else if (action === "categories") { activeCat = "all"; dealsOnly = false; renderCategories(); renderHomeCategoryShelves(); renderProducts(); document.getElementById("homeCategoryShelves")?.scrollIntoView({ behavior: "smooth" }); }
+          else if (action === "deals") { dealsOnly = true; renderHomeCategoryShelves(); renderProducts(); document.querySelector(".section-head")?.scrollIntoView({ behavior: "smooth" }); }
+          else if (action === "cart") { openCart(false); }
+          else if (action === "account") { openAccountModal(); }
         });
-      });
-
-      window.syncTikoCartBadge = function (count) {
-        const safeCount = Number(count) || 0;
-        ["tikoCartCount", "tikoBottomCartCount"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = String(safeCount);
-        });
-      };
-    })();
-  </script>
-
-  <script>
-    (function () {
-      const catsEl = document.getElementById("categoriesContainer");
-      if (!catsEl) return;
-
-      let timer = null;
-      let pauseTimeout = null;
-      let pausedByUser = false;
-
-      function getStepSize() {
-        const card = catsEl.querySelector(".cat-card");
-        const gap = parseFloat(getComputedStyle(catsEl).gap) || 10;
-        return card ? card.offsetWidth + gap : 140;
-      }
-
-      function isAtEndRTL() {
-        const maxScroll = catsEl.scrollWidth - catsEl.clientWidth;
-        if (maxScroll <= 4) return true;
-        return Math.abs(catsEl.scrollLeft) >= maxScroll - 6;
-      }
-
-      function stepCats() {
-        if (pausedByUser || document.hidden) return;
-        if (catsEl.scrollWidth <= catsEl.clientWidth + 4) return;
-
-        if (isAtEndRTL()) {
-          catsEl.classList.add("is-auto-scrolling");
-          catsEl.scrollTo({ left: 0, behavior: "auto" });
-          requestAnimationFrame(() => catsEl.classList.remove("is-auto-scrolling"));
-          return;
-        }
-
-        const step = getStepSize();
-        const dirFactor = document.dir === "rtl" || getComputedStyle(catsEl).direction === "rtl" ? -1 : 1;
-        catsEl.scrollBy({ left: dirFactor * step, behavior: "smooth" });
-      }
-
-      function startAutoCats() {
-        stopAutoCats();
-        timer = setInterval(stepCats, 2400);
-      }
-
-      function stopAutoCats() {
-        if (timer) {
-          clearInterval(timer);
-          timer = null;
-        }
-      }
-
-      function tempPause(ms = 4500) {
-        pausedByUser = true;
-        clearTimeout(pauseTimeout);
-        pauseTimeout = setTimeout(() => {
-          pausedByUser = false;
-        }, ms);
-      }
-
-      catsEl.addEventListener("pointerdown", () => tempPause(6000), { passive: true });
-      catsEl.addEventListener("touchstart", () => tempPause(6000), { passive: true });
-      catsEl.addEventListener("wheel", () => tempPause(4500), { passive: true });
-      catsEl.addEventListener("mouseenter", () => { pausedByUser = true; });
-      catsEl.addEventListener("mouseleave", () => { pausedByUser = false; });
-
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopAutoCats();
-        else startAutoCats();
-      });
-
-      window.addEventListener("load", () => {
-        setTimeout(startAutoCats, 1200);
       });
     })();
   </script>
