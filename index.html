@@ -40,7 +40,7 @@
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
-      overscroll-behavior: none;
+      overscroll-behavior-x: contain;
       max-width: 100%;
       padding-bottom: 84px;
     }
@@ -270,7 +270,7 @@
       border: 1.5px solid transparent;
       min-width: 0;
       transition: transform 0.15s;
-      touch-action: pan-x pan-y;
+      touch-action: auto;
     }
 
     .cat-card.active { border-color: #111318; transform: translateY(-1px); }
@@ -410,7 +410,7 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      touch-action: pan-x pan-y;
+      touch-action: auto;
     }
 
     .home-shelf-img {
@@ -419,7 +419,7 @@
       background: #f3f4f6;
       cursor: pointer;
       overflow: hidden;
-      touch-action: pan-x pan-y;
+      touch-action: auto;
     }
 
     .home-shelf-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -477,7 +477,7 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      touch-action: pan-y;
+      touch-action: auto;
     }
 
     .card-img {
@@ -486,10 +486,10 @@
       background: #f3f4f6;
       cursor: pointer;
       overflow: hidden;
-      touch-action: pan-y;
+      touch-action: auto;
     }
 
-    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; touch-action: pan-y; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; touch-action: auto; }
 
     .badge-discount {
       position: absolute;
@@ -547,7 +547,7 @@
       touch-action: manipulation;
     }
 
-    /* Gaming Hub */
+    /* Gaming Hub (الأصل) */
     .gaming-section {
       display: none;
       position: fixed;
@@ -555,7 +555,7 @@
       z-index: 9992;
       background: rgba(0, 0, 0, 0.65);
       overflow-y: auto;
-      overscroll-behavior: none;
+      overscroll-behavior-x: contain;
     }
 
     .gaming-section.open { display: flex; align-items: stretch; }
@@ -569,7 +569,7 @@
       color: #fff;
       transition: transform 0.22s ease, opacity 0.22s ease;
       will-change: transform;
-      overscroll-behavior: contain;
+      overscroll-behavior-x: contain;
     }
 
     .gaming-panel.is-dragging { transition: none !important; }
@@ -591,7 +591,8 @@
       position: relative; background: #fff; color: #16181d; border-radius: 16px;
       padding: 26px 8px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
-    .gaming-thumb { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+    .gaming-thumb { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+    .gaming-thumb img { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; }
     .gaming-badge { position: absolute; top: 8px; inset-inline-start: 8px; font-size: 10px; background: #f3f4f6; color: #374151; padding: 2px 7px; border-radius: 99px; }
     .gaming-price { font-size: 14px; font-weight: 800; color: var(--red); }
     .gaming-order-btn { width: 100%; background: #16a34a; color: #fff; border: 0; border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -609,7 +610,7 @@
       justify-content: center;
       align-items: stretch;
       overflow-x: hidden !important;
-      overscroll-behavior: none;
+      overscroll-behavior-x: contain;
     }
     .overlay.open { display: flex !important; }
     .sheet {
@@ -621,7 +622,7 @@
       max-height: 100dvh;
       overflow-y: auto;
       overflow-x: hidden !important;
-      overscroll-behavior: contain;
+      overscroll-behavior-x: contain;
       background: #fff;
       padding: 16px 16px 32px;
       min-width: 0;
@@ -701,8 +702,8 @@
     .tiko-shelf-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .tiko-shelf-title { margin: 0; font-size: 14px; font-weight: 800; color: #111827; }
     .tiko-shelf-count { font-size: 11px; color: var(--muted); font-weight: 700; white-space: nowrap; }
-    .tiko-shelf-card { flex: 0 0 144px; scroll-snap-align: start; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; touch-action: pan-x pan-y; }
-    .tiko-shelf-img { aspect-ratio: 1 / 1; background: #f3f4f6; cursor: pointer; overflow: hidden; position: relative; touch-action: pan-x pan-y; }
+    .tiko-shelf-card { flex: 0 0 144px; scroll-snap-align: start; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; touch-action: auto; }
+    .tiko-shelf-img { aspect-ratio: 1 / 1; background: #f3f4f6; cursor: pointer; overflow: hidden; position: relative; touch-action: auto; }
     .tiko-shelf-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tiko-shelf-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .tiko-shelf-name { font-size: 12px; font-weight: 700; line-height: 1.35; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -732,7 +733,7 @@
       font-size: 13px; font-weight: 700; z-index: 10000; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    body.app-view-open { overflow: hidden !important; overscroll-behavior: none; }
+    body.app-view-open { overflow: hidden !important; overscroll-behavior-x: contain; }
   </style>
 </head>
 <body>
@@ -913,38 +914,38 @@
     ];
 
     const PRODUCTS = [
-      { "id": 1, "cat": "chargers", "title": "شاحن جداري سريع ANKAR 20W PD + كابل Type-C", "price": 310, "oldPrice": 450, "discount": "31% خصم", "img": "1798481739760.jpg", "desc": "شاحن جداري سريع ANKAR بقدرة 20W PD وحجم مدمج عملي للاستخدام اليومي والسفر، مزوّد بأنظمة حماية متعددة ضد الحرارة الزائدة وارتفاع التيار. يأتي مع كابل Type-C ودليل الاستخدام، ومناسب لشحن أجهزة iPhone وiPad وiPod والأجهزة المتوافقة." },
-      { "id": 2, "cat": "smartwatches", "title": "ساعة ذكية ULTRA (7 في 1) شاشة 2.01 بوصة", "price": 570, "oldPrice": 650, "discount": "12% خصم", "img": "1798455614308.jpg", "desc": "ساعة ذكية ULTRA بشاشة كبيرة 2.01 بوصة، تأتي مع طقم 7 أساور (استرابات) بألوان وتصميمات متنوعة لتناسب كل إطلالاتك اليومية والرياضية." },
-      { "id": 3, "cat": "speakers", "title": "صب بلوتوث SODA NFD-388 مع إضاءة RGB وحامل هاتف", "price": 380, "oldPrice": 440, "discount": "14% خصم", "img": "1798484444455.jpg", "desc": "سماعة بلوتوث محمولة SODA موديل NFD-388 بتصميم عصري وإضاءة RGB ملونة، مزوّدة بحامل مدمج للموبايل وحزام يد." },
-      { "id": 4, "cat": "airpods", "title": "سماعة لاسلكية AirPods Pro تدعم عزل الضوضاء ANC", "price": 425, "oldPrice": 590, "discount": "28% خصم", "img": "1798485270256.jpg", "desc": "سماعة بلوتوث لاسلكية بتصميم AirPods Pro مزوّدة بخاصية عزل الضوضاء النشط (ANC) وعلبة شحن مدمجة." },
-      { "id": 5, "cat": "cables", "title": "كابل شحن ANKER USB-C إلى USB-C بقوة 100W بطول 1 متر (3.3ft)", "price": 155, "oldPrice": 210, "discount": "26% خصم", "img": "1798487291202.jpg", "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع بقدرة 100W وطول 100 سم." },
-      { "id": 6, "cat": "cables", "title": "كابل شحن ANKER PowerLine Select+ USB-C إلى Lightning بطول 1 متر (3.3ft)", "price": 155, "oldPrice": 210, "discount": "26% خصم", "img": "1798488205643.jpg", "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع من USB-C إلى Lightning بطول 100 سم." },
-      { "id": 7, "cat": "phones", "title": "Nokia 105 - هاتف أساسي", "price": 525, "oldPrice": 610, "discount": "خصم %14", "img": "1798439516462.jpg", "desc": "هاتف Nokia 105 عملي وخفيف للمكالمات والرسائل اليومية." },
-      { "id": 8, "cat": "speakers", "title": "سماعة بلوتوث محمولة i-conx I1500 بإضاءة RGB", "price": 590, "oldPrice": 760, "discount": "22% خصم", "img": "1798488876532.jpg", "desc": "سماعة بلوتوث لاسلكية i-conx موديل I1500 بتصميم أسطواني وإضاءة RGB متعددة الألوان." },
-      { "id": 9, "cat": "chargers", "title": "شاحن حائط Peter Power 2.1A بمنفذ USB-A + كابل Lightning", "price": 120, "oldPrice": 155, "discount": "23% خصم", "img": "1798489354646.jpg", "desc": "رأس شحن جداري Peter Power بقدرة 2.1A ومنفذ USB-A واحد مع كابل Lightning." },
-      { "id": 10, "cat": "accessories", "title": "موبايل نوكيا Nokia 106 (أزرق فاتح) مع شاحن وكابل وبطارية", "price": 525, "oldPrice": 620, "discount": "15% خصم", "img": "1798489750163.jpg", "desc": "هاتف Nokia 106 كلاسيكي للأزرار باللون الأزرق الفاتح." },
-      { "id": 11, "cat": "audio", "title": "هاند فري ايفون 7 ANKER بلوتوث جودة عالية", "price": 175, "oldPrice": 220, "discount": "20% خصم", "img": "1798490026120.jpg", "desc": "هاند فري ايفون 7 من ANKER إصدار بلوتوث بجودة صوت عالية." },
-      { "id": 12, "cat": "audio", "title": "هاند فري VOCO Model 18 سلكية Hi-Fi Stereo Sound", "price": 90, "oldPrice": 125, "discount": "28% خصم", "img": "1798490717938.jpg", "desc": "سماعة أذن سلكية VOCO موديل 18 بموصل 3.5mm وصوت ستيريو نقي." },
-      { "id": 13, "cat": "powerbanks", "title": "باور بنك JOYROOM 20000mAh شحن سريع 22.5W (6070) بشاشة LED", "price": 1350, "img": "1798870681669.jpg", "desc": "باور بنك JOYROOM بسعة 20000 مللي أمبير يدعم الشحن السريع 22.5W مع شاشة LED." },
-      { "id": 14, "cat": "chargers", "title": "شاحن سيارة START 4 في 1 (ST-A22) بشاشة فولت وكابل 80 سم", "price": 460, "img": "1798870823235.jpg", "desc": "شاحن سيارة START موديل ST-A22 بتصميم 4 في 1 مزوّد بشاشة رقمية وكابل مدمج بطول 80 سم." },
-      { "id": 15, "cat": "powerbanks", "title": "باور بنك JOYROOM ميني 10000mAh شحن سريع 22.5W بكابلات مدمجة", "price": 1300, "img": "1798870792657.jpg", "desc": "باور بنك JOYROOM ميني بسعة 10000 مللي أمبير يدعم الشحن السريع 22.5W بكابلات مدمجة." },
-      { "id": 16, "cat": "powerbanks", "title": "باور بنك JOYROOM مغناطيسي لاسلكي ميني 10000mAh 20W PD", "price": 1400, "img": "1798870802443.jpg", "desc": "باور بنك JOYROOM ميني بسعة 10000 مللي أمبير يدعم الشحن اللاسلكي المغناطيسي 20W PD." },
-      { "id": 17, "cat": "powerbanks", "title": "باور بنك Earldom 10000mAh ليثيوم بوليمر مع مؤشر LED", "price": 480, "img": "1798870788797.jpg", "desc": "باور بنك Earldom بسعة 10000 مللي أمبير ببطارية ليثيوم بوليمر ومؤشر LED." },
-      { "id": 18, "cat": "powerbanks", "title": "باور بنك DADU 40000mAh 5 في 1 (DP-076) بكشاف LED وكابلات", "price": 1550, "oldPrice": 2000, "discount": "23% خصم", "img": "1798870798437.jpg", "desc": "باور بنك DADU بسعة 40000 مللي أمبير 5 في 1 يدعم PD20W و22.5W وكشاف LED." },
-      { "id": 19, "cat": "speakers", "title": "سماعة بلوتوث Sing-e ZQS-L21 BOOMBOX بإضاءة RGB 10W×2", "price": 650, "oldPrice": 850, "discount": "24% خصم", "img": "1798870915239.jpg", "desc": "سماعة بلوتوث Sing-e موديل ZQS-L21 بتصميم Boombox وإضاءة RGB بقوة 10W×2." },
-      { "id": 20, "cat": "cables", "title": "طقم كابلات ومحولات شحن 60W في علبة حفظ متعددة المنافذ", "price": 110, "img": "1798870929157.jpg", "desc": "طقم كابلات ومحولات شحن سريع 60W داخل علبة حفظ مدمجة." },
-      { "id": 21, "cat": "smartwatches", "title": "ساعة ذكية Haino Teko RW-58 AMOLED مع 3 أساور ومكالمات", "price": 1950, "oldPrice": 2150, "discount": "9% خصم", "img": "1798870939305.jpg", "desc": "ساعة ذكية Haino Teko RW-58 بشاشة AMOLED ومقاومة للماء 1ATM مع 3 أساور." },
-      { "id": 22, "cat": "airpods", "title": "سماعة AirPods Pro لاسلكية بشاشة تحكم ذكية ANC/ENC", "price": 590, "oldPrice": 700, "discount": "خصم 16%", "img": "1798874101145.jpg", "desc": "سماعة AirPods Pro لاسلكية ANC/ENC مع علبة شحن بشاشة ملونة." },
-      { "id": 23, "cat": "airpods", "title": "سماعة AirPods Pro 3 لاسلكية مع علبة شحن وكابل", "price": 425, "oldPrice": 590, "discount": "خصم 28%", "img": "1798874109555.jpg", "desc": "سماعة AirPods Pro 3 لاسلكية بتصميم مريح وعلبة شحن." },
-      { "id": 24, "cat": "airpods", "title": "سماعة AirPods Pro 2 لاسلكية سوداء مع علبة شحن وكابل وقطع سيليكون", "price": 550, "oldPrice": 660, "discount": "خصم 17%", "img": "1798874121012.jpg", "desc": "سماعة AirPods Pro 2 لاسلكية باللون الأسود مع أطراف سيليكون." },
-      { "id": 25, "cat": "airpods", "title": "سماعة AirPods Pro 2 لاسلكية ANC بيضاء مع علبة شحن وكابل وقطع سيليكون", "price": 425, "oldPrice": 590, "discount": "خصم 28%", "img": "1798874126616.jpg", "desc": "سماعة AirPods Pro 2 لاسلكية ANC بيضاء." },
-      { "id": 26, "cat": "airpods", "title": "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل", "price": 550, "oldPrice": 660, "discount": "خصم 17%", "img": "1798874134752.jpg", "desc": "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل." },
-      { "id": 27, "cat": "airpods", "title": "سماعة oraimo SpaceBuds (STW-48) لاسلكية ANC مع علبة شحن وكابل وقطع سيليكون", "price": 1950, "oldPrice": 2200, "discount": "خصم 11%", "img": "1798874142354.jpg", "desc": "سماعة oraimo SpaceBuds STW-48 بتقنية ANC وصوت HavyBass." },
-      { "id": 28, "cat": "headphones", "title": "سماعة رأس لاسلكية Apple AirPods Max مع حافظة حماية وكابل شحن", "price": 780, "oldPrice": 1150, "discount": "خصم 32%", "img": "1798874147507.jpg", "desc": "سماعة رأس لاسلكية بتصميم محيطي مع حافظة حماية وكابل شحن." },
-      { "id": 29, "cat": "headphones", "title": "سماعة رأس لاسلكية P47M Cat Ear بإضاءة RGB قابلة للطي", "price": 270, "img": "1798874155132.jpg", "desc": "سماعة رأس بلوتوث P47M بتصميم أذن القطة وإضاءة RGB قابلة للطي." },
-      { "id": 30, "cat": "headphones", "title": "سماعة رأس لاسلكية P9 برسومات كرتونية متعددة الألوان", "price": 340, "img": "1798874165128.jpg", "desc": "سماعة رأس بلوتوث P9 برسومات كرتونية متعددة الألوان." },
-      { "id": 31, "cat": "airpods", "title": "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية بتصميم معدني لامع مع علبة شحن وكابل Type-C", "price": 625, "oldPrice": 825, "discount": "خصم 24%", "img": "1798874173717.jpg", "desc": "سماعة Haino Teko Golden Pro فضي لامع مع علبة شحن Type-C." },
-      { "id": 32, "cat": "airpods", "title": "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية ذهبية مع علبة شحن وكابل USB-A إلى Type-C", "price": 625, "oldPrice": 825, "discount": "خصم 24%", "img": "1798874178882.jpg", "desc": "سماعة Haino Teko Golden Pro ذهبي لامع مع علبة شحن." }
+      { "id": 1, "cat": "chargers", "title": "شاحن جداري سريع ANKAR 20W PD + كابل Type-C", "price": 310, "oldPrice": 450, "discount": "31% خصم", "img": "1798481739760.jpg", "desc": "شاحن جداري سريع ANKAR بقدرة 20W PD وحجم مدمج عملي للاستخدام اليومي والسفر، مزوّد بأنظمة حماية متعددة ضد الحرارة الزائدة وارتفاع التيار والماس الكهربائي. يأتي مع كابل Type-C ودليل الاستخدام، ومناسب لشحن أجهزة iPhone وiPad وiPod والأجهزة المتوافقة." },
+      { "id": 2, "cat": "smartwatches", "title": "ساعة ذكية ULTRA (7 في 1) شاشة 2.01 بوصة", "price": 570, "oldPrice": 650, "discount": "12% خصم", "img": "1798455614308.jpg", "desc": "ساعة ذكية ULTRA بشاشة كبيرة 2.01 بوصة واضحة في الإضاءة، تأتي مع طقم 7 أساور (استرابات) بألوان وتصميمات متنوعة لتناسب كل إطلالاتك اليومية والرياضية مع دعم الإشعارات ومتابعة النشاط." },
+      { "id": 3, "cat": "speakers", "title": "صب بلوتوث SODA NFD-388 مع إضاءة RGB وحامل هاتف", "price": 380, "oldPrice": 440, "discount": "14% خصم", "img": "1798484444455.jpg", "desc": "سماعة بلوتوث محمولة SODA موديل NFD-388 بتصميم عصري وإضاءة RGB ملونة، مزوّدة بحامل مدمج للموبايل وحزام يد لسهولة الحمل وصوت واضح في الجلسات والرحلات." },
+      { "id": 4, "cat": "airpods", "title": "سماعة لاسلكية AirPods Pro تدعم عزل الضوضاء ANC", "price": 425, "oldPrice": 590, "discount": "28% خصم", "img": "1798485270256.jpg", "desc": "سماعة بلوتوث لاسلكية بتصميم AirPods Pro مزوّدة بخاصية عزل الضوضاء النشط (ANC) وعلبة شحن مدمجة، توفر صوتاً متوازناً واتصالاً سريعاً ومستقراً للمكالمات والموسيقى." },
+      { "id": 5, "cat": "cables", "title": "كابل شحن ANKER USB-C إلى USB-C بقوة 100W بطول 1 متر (3.3ft)", "price": 155, "oldPrice": 210, "discount": "26% خصم", "img": "1798487291202.jpg", "desc": "كابل شحن ونقل بيانات ANKER مجدول مقاوم للقطع والانحناء بقدرة 100W وطول 100 سم، مثالي لشحن الهواتف والأجهزة اللوحية واللابتوب الداعمة لمنفذ USB-C." },
+      { "id": 6, "cat": "cables", "title": "كابل شحن ANKER PowerLine Select+ USB-C إلى Lightning بطول 1 متر (3.3ft)", "price": 155, "oldPrice": 210, "discount": "26% خصم", "img": "1798488205643.jpg", "desc": "كابل شحن ونقل بيانات ANKER PowerLine Select+ مجدول مقاوم للقطع من USB-C إلى Lightning بطول 100 سم، مصمم للشحن السريع الآمن لأجهزة آيفون المتوافقة." },
+      { "id": 7, "cat": "phones", "title": "Nokia 105 - هاتف أساسي", "price": 525, "oldPrice": 610, "discount": "خصم %14", "img": "1798439516462.jpg", "desc": "هاتف Nokia 105 عملي وخفيف للأزرار للمكالمات والرسائل اليومية، يتميز ببطارية تدوم طويلاً، راديو FM، وكشاف مدمج مع سهولة استخدام فائقة." },
+      { "id": 8, "cat": "speakers", "title": "سماعة بلوتوث محمولة i-conx I1500 بإضاءة RGB", "price": 590, "oldPrice": 760, "discount": "22% خصم", "img": "1798488876532.jpg", "desc": "سماعة بلوتوث لاسلكية i-conx موديل I1500 بتصميم أسطواني وإضاءة RGB متعددة الألوان، تقدم جهير (Bass) قوياً ومنافذ تشغيل متعددة." },
+      { "id": 9, "cat": "chargers", "title": "شاحن حائط Peter Power 2.1A بمنفذ USB-A + كابل Lightning", "price": 120, "oldPrice": 155, "discount": "23% خصم", "img": "1798489354646.jpg", "desc": "رأس شحن جداري Peter Power بقدرة 2.1A ومنفذ USB-A واحد مع كابل Lightning مرفق، مناسب للشحن اليومي المستقر والآمن." },
+      { "id": 10, "cat": "phones", "title": "موبايل نوكيا Nokia 106 (أزرق فاتح) مع شاحن وكابل وبطارية", "price": 525, "oldPrice": 620, "discount": "15% خصم", "img": "1798489750163.jpg", "desc": "هاتف Nokia 106 كلاسيكي للأزرار باللون الأزرق الفاتح يأتي كاملاً مع البطارية والشاحن والكابل، مثالي كخط ثانوي أو للاستخدام اليومي البسيط." },
+      { "id": 11, "cat": "audio", "title": "هاند فري ايفون 7 ANKER بلوتوث جودة عالية", "price": 175, "oldPrice": 220, "discount": "20% خصم", "img": "1798490026120.jpg", "desc": "هاند فري ايفون 7 من ANKER إصدار بلوتوث بجودة صوت عالية ووضوح ممتاز في المكالمات مع أزرار تحكم مدمجة وراحة في الأذن." },
+      { "id": 12, "cat": "audio", "title": "هاند فري VOCO Model 18 سلكية Hi-Fi Stereo Sound", "price": 90, "oldPrice": 125, "discount": "28% خصم", "img": "1798490717938.jpg", "desc": "سماعة أذن سلكية VOCO موديل 18 بموصل 3.5mm وصوت ستيريو نقي Hi-Fi، كابل مرن مقاوم للتشابك ومايك مدمج للمكالمات." },
+      { "id": 13, "cat": "powerbanks", "title": "باور بنك JOYROOM 20000mAh شحن سريع 22.5W (6070) بشاشة LED", "price": 1350, "img": "1798870681669.jpg", "desc": "باور بنك JOYROOM بسعة 20000 مللي أمبير يدعم الشحن السريع 22.5W مع شاشة LED رقمية لمعرفة نسبة البطارية بدقة، يكفي لشحن هاتفك عدة مرات." },
+      { "id": 14, "cat": "chargers", "title": "شاحن سيارة START 4 في 1 (ST-A22) بشاشة فولت وكابل 80 سم", "price": 460, "img": "1798870823235.jpg", "desc": "شاحن سيارة START موديل ST-A22 بتصميم 4 في 1 مزوّد بشاشة رقمية لقياس الفولت وكابل مدمج بطول 80 سم لشحن أكثر من جهاز أثناء القيادة بأمان." },
+      { "id": 15, "cat": "powerbanks", "title": "باور بنك JOYROOM ميني 10000mAh شحن سريع 22.5W بكابلات مدمجة", "price": 1300, "img": "1798870792657.jpg", "desc": "باور بنك JOYROOM ميني بسعة 10000 مللي أمبير يدعم الشحن السريع 22.5W بكابلات مدمجة تغنيك عن حمل الأسلاك الإضافية في الجيب أو الحقيبة." },
+      { "id": 16, "cat": "powerbanks", "title": "باور بنك JOYROOM مغناطيسي لاسلكي ميني 10000mAh 20W PD", "price": 1400, "img": "1798870802443.jpg", "desc": "باور بنك JOYROOM ميني بسعة 10000 مللي أمبير يدعم الشحن اللاسلكي المغناطيسي 20W PD للالتصاق المباشر بظهر الهاتف وشحن سريع بدون أسلاك." },
+      { "id": 17, "cat": "powerbanks", "title": "باور بنك Earldom 10000mAh ليثيوم بوليمر مع مؤشر LED", "price": 480, "img": "1798870788797.jpg", "desc": "باور بنك Earldom بسعة 10000 مللي أمبير ببطارية ليثيوم بوليمر ومؤشر LED، تصميم نحيف واقتصادي للاستخدام اليومي." },
+      { "id": 18, "cat": "powerbanks", "title": "باور بنك DADU 40000mAh 5 في 1 (DP-076) بكشاف LED وكابلات", "price": 1550, "oldPrice": 2000, "discount": "23% خصم", "img": "1798870798437.jpg", "desc": "باور بنك DADU بسعة 40000 مللي أمبير 5 في 1 يدعم PD20W و22.5W وكشاف LED قوي وكابلات مدمجة، مثالي للسفر الطويل وانقطاع الكهرباء." },
+      { "id": 19, "cat": "speakers", "title": "سماعة بلوتوث Sing-e ZQS-L21 BOOMBOX بإضاءة RGB 10W×2", "price": 650, "oldPrice": 850, "discount": "24% خصم", "img": "1798870915239.jpg", "desc": "سماعة بلوتوث Sing-e موديل ZQS-L21 بتصميم Boombox وإضاءة RGB بقوة 10W×2 لصوت جهير مرتفع وواضح في التجمعات والحفلات." },
+      { "id": 20, "cat": "cables", "title": "طقم كابلات ومحولات شحن 60W في علبة حفظ متعددة المنافذ", "price": 110, "img": "1798870929157.jpg", "desc": "طقم كابلات ومحولات شحن سريع 60W داخل علبة حفظ مدمجة تضم الوصلات الأساسية وإبرة الشريحة ومكان لحفظ الكروت." },
+      { "id": 21, "cat": "smartwatches", "title": "ساعة ذكية Haino Teko RW-58 AMOLED مع 3 أساور ومكالمات", "price": 1950, "oldPrice": 2150, "discount": "9% خصم", "img": "1798870939305.jpg", "desc": "ساعة ذكية Haino Teko RW-58 بشاشة AMOLED زاهية ومقاومة للماء 1ATM مع 3 أساور ودعم إجراء واستقبال المكالمات والإشعارات." },
+      { "id": 22, "cat": "airpods", "title": "سماعة AirPods Pro لاسلكية بشاشة تحكم ذكية ANC/ENC", "price": 590, "oldPrice": 700, "discount": "خصم 16%", "img": "1798874101145.jpg", "desc": "سماعة AirPods Pro لاسلكية ANC/ENC مع علبة شحن بشاشة ملونة للتحكم في الصوت، العزل، والوضعيات مباشرة بدون فتح الموبايل." },
+      { "id": 23, "cat": "airpods", "title": "سماعة AirPods Pro 3 لاسلكية مع علبة شحن وكابل", "price": 425, "oldPrice": 590, "discount": "خصم 28%", "img": "1798874109555.jpg", "desc": "سماعة AirPods Pro 3 لاسلكية بتصميم مريح وعلبة شحن وكابل مرفق، صوت نقي واستجابة سريعة للألعاب والمكالمات." },
+      { "id": 24, "cat": "airpods", "title": "سماعة AirPods Pro 2 لاسلكية سوداء مع علبة شحن وكابل وقطع سيليكون", "price": 550, "oldPrice": 660, "discount": "خصم 17%", "img": "1798874121012.jpg", "desc": "سماعة AirPods Pro 2 لاسلكية باللون الأسود مع أطراف سيليكون بأحجام مختلفة وكابل شحن، عزل مريح وصوت غني." },
+      { "id": 25, "cat": "airpods", "title": "سماعة AirPods Pro 2 لاسلكية ANC بيضاء مع علبة شحن وكابل وقطع سيليكون", "price": 425, "oldPrice": 590, "discount": "خصم 28%", "img": "1798874126616.jpg", "desc": "سماعة AirPods Pro 2 لاسلكية ANC بيضاء مع علبة شحن وكابل وقطع سيليكون إضافية لثبات أفضل وصوت أوضح." },
+      { "id": 26, "cat": "airpods", "title": "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل", "price": 550, "oldPrice": 660, "discount": "خصم 17%", "img": "1798874134752.jpg", "desc": "سماعة AirPods Pro 4 لاسلكية مع علبة شحن وكابل، تصميم خفيف واقتران سريع مع أجهزة أندرويد وآيفون." },
+      { "id": 27, "cat": "airpods", "title": "سماعة oraimo SpaceBuds (STW-48) لاسلكية ANC مع علبة شحن وكابل وقطع سيليكون", "price": 1950, "oldPrice": 2200, "discount": "خصم 11%", "img": "1798874142354.jpg", "desc": "سماعة oraimo SpaceBuds STW-48 الأصلية بتقنية ANC وصوت HavyBass قوي، بطارية طويلة وعلبة شحن مع قطع سيليكون." },
+      { "id": 28, "cat": "headphones", "title": "سماعة رأس لاسلكية Apple AirPods Max مع حافظة حماية وكابل شحن", "price": 780, "oldPrice": 1150, "discount": "خصم 32%", "img": "1798874147507.jpg", "desc": "سماعة رأس لاسلكية بتصميم محيطي مريح مع حافظة حماية وكابل شحن، مناسبة للمشاهدة الطويلة والعمل والتركيز." },
+      { "id": 29, "cat": "headphones", "title": "سماعة رأس لاسلكية P47M Cat Ear بإضاءة RGB قابلة للطي", "price": 270, "img": "1798874155132.jpg", "desc": "سماعة رأس بلوتوث P47M بتصميم أذن القطة وإضاءة RGB قابلة للطي، تدعم البلوتوث وكارت الميموري والراديو." },
+      { "id": 30, "cat": "headphones", "title": "سماعة رأس لاسلكية P9 برسومات كرتونية متعددة الألوان", "price": 340, "img": "1798874165128.jpg", "desc": "سماعة رأس بلوتوث P9 برسومات كرتونية متعددة الألوان، وسائد أذن ناعمة وصوت واضح مع إمكانية الطي والتخزين." },
+      { "id": 31, "cat": "airpods", "title": "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية بتصميم معدني لامع مع علبة شحن وكابل Type-C", "price": 625, "oldPrice": 825, "discount": "خصم 24%", "img": "1798874173717.jpg", "desc": "سماعة Haino Teko Golden Pro فضي لامع بتصميم معدني أنيق مع علبة شحن Type-C وصوت نقي ومكالمات واضحة." },
+      { "id": 32, "cat": "airpods", "title": "سماعة Haino Teko Golden Pro (Pro 2) لاسلكية ذهبية مع علبة شحن وكابل USB-A إلى Type-C", "price": 625, "oldPrice": 825, "discount": "خصم 24%", "img": "1798874178882.jpg", "desc": "سماعة Haino Teko Golden Pro ذهبي لامع بتصميم معدني فاخر مع علبة شحن وكابل USB-A إلى Type-C." }
     ];
 
     const SHIPPING_BY_GOV = {
@@ -1473,27 +1474,27 @@
 
     function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
-    // Gaming Hub (الأسعار الكاملة لببجي وفري فاير)
+    // Gaming Hub (نفس الباقات والأسعار والشكل الأصلي)
     const GAMING_WHATSAPP = "201121492947";
     const GAMING_CATALOG = {
       pubg: [
-        { id: 201, title: "60 شدة ببجي", price: 60, badge: "ID فوري" },
-        { id: 202, title: "120 شدة ببجي", price: 120, badge: "ID فوري" },
-        { id: 203, title: "180 شدة ببجي", price: 175, badge: "ID فوري" },
-        { id: 204, title: "325 شدة ببجي", price: 295, badge: "الأكثر طلباً" },
-        { id: 205, title: "660 شدة ببجي", price: 540, badge: "الأكثر طلباً" },
-        { id: 206, title: "1,800 شدة ببجي", price: 1420, badge: "توفير" },
-        { id: 207, title: "3,850 شدة ببجي", price: 2980, badge: "توفير" },
-        { id: 208, title: "8,100 شدة ببجي", price: 5950, badge: "VIP" }
+        { id: 201, title: "60 شدة ببجي", price: 60, img: "./pubg-uc.png", fallback: "🎯", badge: "شحن ID فوري" },
+        { id: 202, title: "120 شدة ببجي", price: 120, img: "./pubg-uc.png", fallback: "🎯", badge: "شحن ID فوري" },
+        { id: 203, title: "180 شدة ببجي", price: 175, img: "./pubg-uc.png", fallback: "🎯", badge: "شحن ID فوري" },
+        { id: 204, title: "325 شدة ببجي", price: 295, img: "./pubg-uc.png", fallback: "🎯", badge: "الأكثر طلباً" },
+        { id: 205, title: "660 شدة ببجي", price: 540, img: "./pubg-uc.png", fallback: "🎯", badge: "الأكثر طلباً" },
+        { id: 206, title: "1,800 شدة ببجي", price: 1420, img: "./pubg-uc.png", fallback: "🎯", badge: "توفير" },
+        { id: 207, title: "3,850 شدة ببجي", price: 2980, img: "./pubg-uc.png", fallback: "🎯", badge: "توفير" },
+        { id: 208, title: "8,100 شدة ببجي", price: 5950, img: "./pubg-uc.png", fallback: "🎯", badge: "VIP" }
       ],
       freefire: [
-        { id: 301, title: "50 جوهرة فري فاير", price: 40, badge: "ID فوري" },
-        { id: 302, title: "100 جوهرة فري فاير", price: 75, badge: "ID فوري" },
-        { id: 303, title: "210 جوهرة فري فاير", price: 150, badge: "ID فوري" },
-        { id: 304, title: "310 جوهرة فري فاير", price: 215, badge: "الأكثر طلباً" },
-        { id: 305, title: "530 جوهرة فري فاير", price: 345, badge: "الأكثر طلباً" },
-        { id: 306, title: "1,060 جوهرة فري فاير", price: 635, badge: "توفير" },
-        { id: 307, title: "2,180 جوهرة فري فاير", price: 1290, badge: "توفير" }
+        { id: 301, title: "50 جوهرة فري فاير", price: 40, img: "./ff-diamonds.png", fallback: "🔥", badge: "شحن ID فوري" },
+        { id: 302, title: "100 جوهرة فري فاير", price: 75, img: "./ff-diamonds.png", fallback: "🔥", badge: "شحن ID فوري" },
+        { id: 303, title: "210 جوهرة فري فاير", price: 150, img: "./ff-diamonds.png", fallback: "🔥", badge: "شحن ID فوري" },
+        { id: 304, title: "310 جوهرة فري فاير", price: 215, img: "./ff-diamonds.png", fallback: "🔥", badge: "الأكثر طلباً" },
+        { id: 305, title: "530 جوهرة فري فاير", price: 345, img: "./ff-diamonds.png", fallback: "🔥", badge: "الأكثر طلباً" },
+        { id: 306, title: "1,060 جوهرة فري فاير", price: 635, img: "./ff-diamonds.png", fallback: "🔥", badge: "توفير" },
+        { id: 307, title: "2,180 جوهرة فري فاير", price: 1290, img: "./ff-diamonds.png", fallback: "🔥", badge: "توفير" }
       ]
     };
 
@@ -1530,7 +1531,7 @@
       document.getElementById("gamingGrid").innerHTML = items.map(item => `
         <div class="gaming-card">
           ${item.badge ? `<span class="gaming-badge">${item.badge}</span>` : ""}
-          <div class="gaming-thumb">${k === "pubg" ? "🎯" : "🔥"}</div>
+          <div class="gaming-thumb"><img src="${item.img}" alt="${item.title}" onerror="this.replaceWith(document.createTextNode('${item.fallback}'))" /></div>
           <div style="font-weight:700;font-size:13px;">${item.title}</div>
           <div class="gaming-price">${item.price} ج.م</div>
           <button type="button" class="gaming-order-btn" onclick="openGamingOrderModal(${item.id}, '${item.title.replace(/'/g, "\\'")}', ${item.price})">اطلب الآن</button>
