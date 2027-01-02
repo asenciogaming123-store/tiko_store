@@ -2240,6 +2240,90 @@
         });
         return best;
       }
+  <script>
+    (function () {
+      const input = document.getElementById("tikoSearchInput");
+      const form = document.getElementById("tikoSearchForm");
+      const grid = document.getElementById("productsGrid");
+      if (!input || !grid || typeof PRODUCTS === "undefined") return;
+
+      const SYNONYM_GROUPS = [
+        ["ايربودز", "ايريودز", "ايربود", "سماعة لاسلكية", "airpods", "airpod", "earbuds", "tws"],
+        ["انكر", "انكار", "anker", "ankar"],
+        ["باور بنك", "باوربنك", "بور بنك", "powerbank", "power bank"],
+        ["هاند فري", "هاندفري", "handsfree", "earphone"],
+        ["ساعة ذكية", "ساعه ذكيه", "ساعة", "ساعه", "smartwatch", "ultra"],
+        ["شاحن", "شواحن", "charger", "pd", "20w"],
+        ["كابل", "كابلات", "وصلة", "cable", "type-c", "lightning"],
+        ["سبيكر", "صب", "speaker", "rgb"],
+        ["نوكيا", "nokia", "موبايل"]
+      ];
+
+      function normalizeText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[أإآ]/g, "ا")
+          .replace(/ة/g, "ه")
+          .replace(/ى/g, "ي")
+          .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function expandQuery(raw) {
+        const norm = normalizeText(raw);
+        if (!norm) return [];
+        const tokens = norm.split(" ");
+        const terms = new Set([norm, ...tokens]);
+
+        SYNONYM_GROUPS.forEach((group) => {
+          const normGroup = group.map(normalizeText);
+          const matched = normGroup.some((word) =>
+            norm.includes(word) ||
+            word.includes(norm) ||
+            tokens.some((t) => t.length >= 4 && levenshtein(t, word) <= 2)
+          );
+          if (matched) normGroup.forEach((word) => terms.add(word));
+        });
+
+        return [...terms];
+      }
+
+      function findSuggestion(raw) {
+        const norm = normalizeText(raw);
+        if (norm.length < 3) return "";
+        const labels = ["ايربودز", "ساعة ذكية", "شاحن", "كابل", "سبيكر", "هاند فري", "نوكيا", "ANKER"];
+        let best = "";
+        let bestScore = Infinity;
+
+        SYNONYM_GROUPS.forEach((group, idx) => {
+          group.forEach((word) => {
+            const nw = normalizeText(word);
+            const d = levenshtein(norm, nw);
+            if (d < bestScore && d <= 3) {
+              bestScore = d;
+              best = labels[idx] || word;
+            }
+          });
+        });
+
+        return best && normalizeText(best) !== norm ? best : "";
+      }
 
       const baseRender = window.renderProducts;
       window.renderProducts = function () {
@@ -2248,17 +2332,15 @@
 
         const terms = expandQuery(rawQ);
         const filtered = PRODUCTS.filter((p) => {
-          const matchCat = activeCat === "all" || p.cat === activeCat;
           const matchDeal = !dealsOnly || Boolean(p.discount);
           const hay = normalizeText(`${p.title} ${p.desc} ${p.cat}`);
-          const matchSmart = terms.some((t) => hay.includes(t));
-          return matchCat && matchDeal && matchSmart;
+          const matchSmart = terms.some((t) => t && hay.includes(t));
+          return matchDeal && matchSmart;
         });
 
-        const catObj = CATEGORIES.find((c) => c.id === activeCat);
         document.getElementById("productsHeading").textContent = dealsOnly
           ? "العروض والخصومات"
-          : (catObj ? catObj.name : "المنتجات");
+          : "نتائج البحث";
         document.getElementById("productsCount").textContent = `${filtered.length} منتج`;
 
         if (filtered.length === 0) {
@@ -2294,6 +2376,10 @@
         `).join("");
       };
 
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        window.renderProducts();
+      });
       input.addEventListener("input", () => window.renderProducts());
     })();
   </script>
