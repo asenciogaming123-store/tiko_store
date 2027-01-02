@@ -903,23 +903,26 @@ body.app-view-open {
   </style>
 </head>
 <body>
-  <div class="topbar">توصيل سريع داخل مصر • الدفع عند الاستلام أو InstaPay / محافظ كاش</div>
+ <header class="tiko-header" dir="rtl">
+  <div class="tiko-header-top">
+    <button type="button" class="tiko-icon-btn" id="tikoMenuBtn" aria-label="القائمة">☰</button>
 
-  <header>
-    <div class="header-row">
-      <div class="brand" onclick="resetFilters()">
-        <div class="brand-badge">T</div>
-        <span>تيكو</span>
-      </div>
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="ماذا تبحث عنه؟ (سماعة، كابل، شاحن...)" oninput="renderProducts()" />
-      </div>
-      <button type="button" class="cart-btn" id="headerCartBtn" onclick="openCart(false)">
-        <span>السلة</span>
-        <span id="cartCount" class="cart-count">0</span>
-      </button>
-    </div>
-  </header>
+    <a href="./" class="tiko-brand" aria-label="متجر تيكو">
+      <img src="./icon-512.png.jpg" alt="تيكو">
+      <span>تيكو</span>
+    </a>
+
+    <button type="button" class="tiko-icon-btn tiko-cart-btn" id="tikoHeaderCart" aria-label="السلة">
+      🛒
+      <span class="tiko-badge" id="tikoCartCount">0</span>
+    </button>
+  </div>
+
+  <form class="tiko-search-box" id="tikoSearchForm">
+    <button type="submit" aria-label="بحث">🔍</button>
+    <input type="search" id="tikoSearchInput" placeholder="ابحث عن باور بنك، سماعة، ساعة..." autocomplete="off">
+  </form>
+</header>
 
   <main class="container">
     <section class="hero-banner">
